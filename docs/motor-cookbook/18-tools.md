@@ -8,7 +8,7 @@
 | tool | what it simulates | batching | fit for robot joints |
 |---|---|---|---|
 | **gym-electric-motor (GEM)** 3.0.3 | supply → converter → motor (DC, PMSM, SynRM, induction, EESM, six-phase) → mechanical load, as a Gymnasium env; ODE solvers (Euler, scipy) at 1e-4 s; reference generators, rewards, classic and MPC controllers | none (one numpy instance) | electrical drive research; good reference equations |
-| **MuJoCo `dcmotor`** (MuJoCo ≥ 4.1) | DC-motor actuator: stateless $\tau = K/R\,(v - K\omega)$ or with current state, current and voltage limits, gear, cogging, LuGre, thermal state, built-in PID | MJX / MuJoCo Warp | DC-equivalent; no dq, no FOC voltage ellipse |
+| **MuJoCo `dcmotor`** (MuJoCo ≥ 4.1) | DC-motor actuator: stateless $`\tau = K/R\,(v - K\omega)`$ or with current state, current and voltage limits, gear, cogging, LuGre, thermal state, built-in PID | MJX / MuJoCo Warp | DC-equivalent; no dq, no FOC voltage ellipse |
 | **Isaac Lab actuators** | `IdealPD`, `DCMotor` (linear torque-speed clip), `DelayedPD`, `ActuatorNetMLP/LSTM` | GPU | standard for RL; DCMotor is the R-only line |
 | **PACE** | ideal PD + armature, viscous, Coulomb, bias, delay (identified) | GPU (Isaac) | identified effective model, no electrical state |
 | Simscape Electrical, PLECS | switching-level drives | – | drive design, not robot learning |
@@ -64,7 +64,7 @@ Design rules:
   numpy and torch backends agree to 6e-14 N m.
 - **Co-simulation interface**: `step(tau_ref, joint_speed, dt) -> joint_torque`, run once per physics step; inside, the
   FOC loop runs `round(dt · f_pwm)` periods with the speed frozen (chapter 17 shows this costs nothing).
-- **Rotor inertia goes to the physics engine** as armature $N^2J_r$; joint friction stays the engine's.
+- **Rotor inertia goes to the physics engine** as armature $`N^2J_r`$; joint friction stays the engine's.
 - **Pluggable plant**: `DqPlant` (built-in) or `GemPlant` (GEM's motor), same interface.
 
 **MuJoCo** ([`mujoco_adapter.py`](code/motorsim/mujoco_adapter.py)): writes torques to `qfrc_applied` (no MJCF changes)
@@ -90,7 +90,7 @@ equals the numpy drive within 8e-5 N m, `reset(env_ids)` clears only those robot
 formula. **Not yet checked: a full Isaac Sim scene** with an articulation using these actuators.
 
 **MuJoCo's own `dcmotor`**: checked in MuJoCo 4.1.0 that the stateless voltage-input motor with `gear` follows
-$N K/R\,(v - K N\omega)$ to 1e-14. It is the right choice for DC-equivalent modelling in pure MuJoCo; for FOC, set
+$`N K/R\,(v - K N\omega)`$ to 1e-14. It is the right choice for DC-equivalent modelling in pure MuJoCo; for FOC, set
 `input` to a current or torque command and use motorsim's envelope, or use motorsim directly.
 
 ## Cost on a GPU (4096 robots × 12 joints, float32, RTX 3070, eager PyTorch)

@@ -15,8 +15,8 @@
 
 ## Speed from position: differences are noisy
 
-Quantization error is uniform over one count $\Delta$, so a finite difference over $T_s$ has noise
-$\sigma = \Delta/(T_s\sqrt6)$. A 14-bit encoder at 10 kHz: 0.383 mrad per count, **1.57 rad/s** of noise (measured
+Quantization error is uniform over one count $`\Delta`$, so a finite difference over $`T_s`$ has noise
+$`\sigma = \Delta/(T_s\sqrt6)`$. A 14-bit encoder at 10 kHz: 0.383 mrad per count, **1.57 rad/s** of noise (measured
 1.58). That is a lot for a damping term.
 
 A **tracking observer** (a type-2 phase-locked loop) estimates angle and speed together: at 200 Hz bandwidth the noise
@@ -27,7 +27,7 @@ if the robot's damping uses the drive's speed estimate.** ANYdrive logs a speed 
 
 ## Which side of the gear
 
-A motor-side encoder seen at the joint is $N$ times finer (0.043 mrad at 9:1), but it measures the motor. Backlash,
+A motor-side encoder seen at the joint is $`N`$ times finer (0.043 mrad at 9:1), but it measures the motor. Backlash,
 gear compliance and a slipping belt are invisible to it (chapters 10 and 11). Many legged robots fuse both sides, or
 calibrate the offset between them at start-up. A wrong offset is a constant **position bias**, which PACE identifies
 per joint (chapter 19).

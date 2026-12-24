@@ -6,21 +6,21 @@
 
 An electric motor turns electrical power into mechanical power with two effects that are really one:
 
-1. **Force on a current in a magnetic field** (Lorentz): a wire of length $\ell$ carrying current $i$ across a field
-   $B$ feels a force $F = B\,i\,\ell$. Put the wire on a rotor of radius $r$ and you get torque $\tau = B\,i\,\ell\,r$.
-   Collect the geometry into one number and **torque is proportional to current**: $\tau = K_t\, i$.
+1. **Force on a current in a magnetic field** (Lorentz): a wire of length $`\ell`$ carrying current $`i`$ across a field
+   $`B`$ feels a force $`F = B\,i\,\ell`$. Put the wire on a rotor of radius $`r`$ and you get torque $`\tau = B\,i\,\ell\,r`$.
+   Collect the geometry into one number and **torque is proportional to current**: $`\tau = K_t\, i`$.
 2. **Voltage from a moving conductor** (Faraday): the same wire moving through the field generates a voltage, the
-   **back-EMF**, $e = K_e\,\omega$. It opposes the supply, so a spinning motor draws less current.
+   **back-EMF**, $`e = K_e\,\omega`$. It opposes the supply, so a spinning motor draws less current.
 
-In SI units $K_t = K_e$ (chapter 3 shows why: power in equals power out). This single constant links the electrical
+In SI units $`K_t = K_e`$ (chapter 3 shows why: power in equals power out). This single constant links the electrical
 side (volts, amps) and the mechanical side (newton-metres, rad/s). Everything else in this book refines this picture.
 
 ## The energy view
 
-Electrical power in is $v\,i$. Part is lost as heat in the winding, $i^2R$; the rest, $e\,i = K\omega i = \tau\omega$,
+Electrical power in is $`v\,i`$. Part is lost as heat in the winding, $`i^2R`$; the rest, $`e\,i = K\omega i = \tau\omega`$,
 becomes mechanical power. So:
 
-- **Torque costs current, and current costs heat** ($i^2R$), even when nothing moves. A robot standing still heats its
+- **Torque costs current, and current costs heat** ($`i^2R`$), even when nothing moves. A robot standing still heats its
   knee motors. This is the main limit of legged robots (chapter 12).
 - **Speed costs voltage.** The back-EMF grows with speed; when it reaches the supply voltage, the motor cannot push
   current in, and torque falls to zero. This is the speed limit (chapters 2 and 9).

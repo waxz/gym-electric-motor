@@ -21,7 +21,7 @@ motor model differs. All run with semi-implicit Euler mechanics at 1 kHz, like M
 
 ## Results
 
-**A chirp, 0.5–10 Hz, 0.8 rad, $k_p$ = 300, $k_d$ = 5.** Peak speed 39.3 rad/s; the voltage limit never binds.
+**A chirp, 0.5–10 Hz, 0.8 rad, $`k_p`$ = 300, $`k_d`$ = 5.** Peak speed 39.3 rad/s; the voltage limit never binds.
 
 | level | angle RMSE vs L3 | max error | torque RMSE | cost per simulated second |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ motor model differs. All run with semi-implicit Euler mechanics at 1 kHz, like M
 | L2b FOC envelope | 0.012° | 0.04° | 0.02 N m | 15.5 ms |
 | L3 FOC drive | – | – | – | 361 ms |
 
-**A fast 1.5 rad step, $k_p$ = 400, $k_d$ = 3.** Peak speed 44.4 rad/s (no-load 46.2); voltage-limited 3.7 % of the time.
+**A fast 1.5 rad step, $`k_p`$ = 400, $`k_d`$ = 3.** Peak speed 44.4 rad/s (no-load 46.2); voltage-limited 3.7 % of the time.
 
 | level | angle RMSE vs L3 | max error | torque RMSE |
 |---|---|---|---|
@@ -61,10 +61,10 @@ it counts for 0.05 ms (chapter 14).
 
 ## Recommendation
 
-1. **Always**: armature $N^2J_r$ in the rigid-body model (it is mechanics, not actuator), friction, the torque limit,
+1. **Always**: armature $`N^2J_r`$ in the rigid-body model (it is mechanics, not actuator), friction, the torque limit,
    and the real control timing (PD rate, communication delay). These dominate.
 2. **When the task reaches top speed** (sprinting, jumping, fast swing, recovery): a voltage envelope. Use the
-   quasi-static FOC envelope with $v_d$ kept (L2b): same cost class as Isaac's `DCMotor`, closer to the real drive
+   quasi-static FOC envelope with $`v_d`$ kept (L2b): same cost class as Isaac's `DCMotor`, closer to the real drive
    (0.17° vs 0.21° here; 6 N m less error in torque near top speed on this motor, 67 N m on GEM's high-inductance
    motor, chapter 9).
 3. **The full FOC drive (L3)** only to validate cheaper models, to study the drive itself (saturation strategy, field
@@ -75,4 +75,4 @@ it counts for 0.05 ms (chapter 14).
 
 **Scope.** These numbers come from one illustrative QDD joint and one link. Before applying them to ANYmal (SEA) or a
 humanoid, re-run [`ch17_full_stack.py`](code/ch17_full_stack.py) with that robot's motor and drive values: the inductive
-term $\omega_e L I / V_{max}$ decides how far L2 and L2b drift apart.
+term $`\omega_e L I / V_{max}`$ decides how far L2 and L2b drift apart.

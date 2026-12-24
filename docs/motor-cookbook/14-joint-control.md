@@ -12,9 +12,9 @@ policy / planner (50-400 Hz)  ->  joint controller (1-10 kHz, in the drive)  -> 
 
 Three modes, all the same law with different gains:
 
-- **Position control** of a QDD robot is really **impedance control**: a virtual spring $k_p$ and damper $k_d$ around
-  $q^*$. Legged-robot policies (PACE, Isaac Lab) send $q^*$ and fixed gains.
-- **Torque (force) control**: $k_p = k_d = 0$, $\tau^* = \tau_{ff}$. On a QDD robot without torque sensors, torque comes
+- **Position control** of a QDD robot is really **impedance control**: a virtual spring $`k_p`$ and damper $`k_d`$ around
+  $`q^*`$. Legged-robot policies (PACE, Isaac Lab) send $`q^*`$ and fixed gains.
+- **Torque (force) control**: $`k_p = k_d = 0`$, $`\tau^* = \tau_{ff}`$. On a QDD robot without torque sensors, torque comes
   from current ("proprioceptive" actuation).
 - **Industrial position control**: cascaded position P → speed PI → current PI, with high gains: stiff, and not what a
   legged robot wants at the ground.
@@ -47,14 +47,14 @@ low (0.122 N m). Sensorless force control is as good as your friction model.
 
 ## (c) Impedance with friction has a dead band
 
-Friction $f_c$ holds the joint anywhere within $\pm f_c/k_p$ of the target: ±1.15° at $k_p$ = 20 N m/rad, ±0.23° at 100.
+Friction $`f_c`$ holds the joint anywhere within $`\pm f_c/k_p`$ of the target: ±1.15° at $`k_p`$ = 20 N m/rad, ±0.23° at 100.
 Low-gain policies on robots with gear friction see this as a steady position error, and a simulator without friction
 does not.
 
 ## Disturbance observers (DOB)
 
 A DOB estimates the unknown torque (friction, load) as the difference between the commanded torque and
-$J\ddot q$ from the encoder, low-pass filtered, and feeds it back. It improves stiffness and force accuracy without a
+$`J\ddot q`$ from the encoder, low-pass filtered, and feeds it back. It improves stiffness and force accuracy without a
 torque sensor; its bandwidth is limited by speed-estimate noise (chapter 7). Not demonstrated here.
 
 ## For simulation

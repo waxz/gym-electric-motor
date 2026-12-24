@@ -27,7 +27,7 @@ physics step (no PWM sub-steps). Then gradients through the drive for identifica
 ## 5. Thermal-aware and energy-aware control
 Heat limits standing and long missions (chapter 12) but our data have no temperatures. *Experiment:* log winding
 temperature (or estimate it with a two-node model from current), add it to the simulator, and test whether policies
-with an energy reward based on copper loss $(\tau/(NK_m))^2$ run cooler on the robot. Include regeneration on the bus.
+with an energy reward based on copper loss $`(\tau/(NK_m))^2`$ run cooler on the robot. Include regeneration on the bus.
 
 ## 6. Envelope-aware gait and command design
 Tao et al. raised a quadruped's top speed by modelling the electrical envelope and scheduling commands. *Experiment:*

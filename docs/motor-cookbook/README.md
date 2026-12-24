@@ -94,16 +94,16 @@ gym-electric-motor mujoco`).
 
 | symbol | meaning | unit |
 |---|---|---|
-| $K$, $K_t$, $K_e$ | torque constant, back-EMF constant (equal in SI for a DC motor) | N m/A, V s/rad |
-| $R$, $L$ | resistance, inductance (per phase for three-phase motors) | Ω, H |
-| $p$, $\psi$ | pole pairs, magnet flux linkage amplitude | –, Wb |
-| $i_d, i_q$, $v_d, v_q$ | currents and voltages in the rotor (dq) frame, amplitude-invariant | A, V |
-| $\omega_m$, $\omega_e = p\,\omega_m$ | mechanical and electrical speed | rad/s |
-| $J_r$, $N$ | rotor inertia, gear ratio | kg m², – |
-| $N^2 J_r$ | reflected rotor inertia = **armature** in MuJoCo and Isaac | kg m² |
-| $V_{dc}$, $V_{max}=V_{dc}/\sqrt3$ | bus voltage, largest dq voltage (SVPWM) | V |
-| $K_m = K_t/\sqrt{R}$ | motor constant | N m/√W |
+| $`K`$, $`K_t`$, $`K_e`$ | torque constant, back-EMF constant (equal in SI for a DC motor) | N m/A, V s/rad |
+| $`R`$, $`L`$ | resistance, inductance (per phase for three-phase motors) | Ω, H |
+| $`p`$, $`\psi`$ | pole pairs, magnet flux linkage amplitude | –, Wb |
+| $`i_d, i_q`$, $`v_d, v_q`$ | currents and voltages in the rotor (dq) frame, amplitude-invariant | A, V |
+| $`\omega_m`$, $`\omega_e = p\,\omega_m`$ | mechanical and electrical speed | rad/s |
+| $`J_r`$, $`N`$ | rotor inertia, gear ratio | kg m², – |
+| $`N^2 J_r`$ | reflected rotor inertia = **armature** in MuJoCo and Isaac | kg m² |
+| $`V_{dc}`$, $`V_{max}=V_{dc}/\sqrt3`$ | bus voltage, largest dq voltage (SVPWM) | V |
+| $`K_m = K_t/\sqrt{R}`$ | motor constant | N m/√W |
 
-**The example motor** used throughout (`code/motorsim/params.py: example_qdd`): 48 V, 14 pole pairs, $K_t$ = 0.1 N m/A,
-$R$ = 0.17 Ω, $L$ = 60 µH, $J_r$ = 1e-4 kg m², 40 A, 9:1 gear: 36 N m peak and about 46 rad/s no-load at the joint.
+**The example motor** used throughout (`code/motorsim/params.py: example_qdd`): 48 V, 14 pole pairs, $`K_t`$ = 0.1 N m/A,
+$`R`$ = 0.17 Ω, $`L`$ = 60 µH, $`J_r`$ = 1e-4 kg m², 40 A, 9:1 gear: 36 N m peak and about 46 rad/s no-load at the joint.
 It is illustrative, not a product.

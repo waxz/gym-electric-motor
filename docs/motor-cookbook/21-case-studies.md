@@ -38,7 +38,7 @@ step test) and fix what it determines ([`real2sim_report.md`](https://github.com
 7.5 + 0.5 ms) fit trajectories equally. *Truth:* they change touchdown timing (gate 81 % vs 94 %) and may matter in
 closed loop. *Lesson:* an unidentifiable split is a modelling decision; choose it explicitly and test both downstream.
 
-**8. A free gain hides a mass error.** *Symptom:* with $K_p$ free, fits put it at 0.97–0.98 of the commanded value.
+**8. A free gain hides a mass error.** *Symptom:* with $`K_p`$ free, fits put it at 0.97–0.98 of the commanded value.
 *Truth:* it can hide leg-mass error. *Lesson:* fix what you know (commanded gains, URDF mass) and let the fit explain the
 rest.
 
@@ -59,7 +59,7 @@ coincide; the voltage limit never bound. A fast step bound it 3.7 % of the time 
 choose test motions that reach the regime the model is about.
 
 **12. A sign in the three-phase torque.** *Symptom:* the abc and dq simulations of the same motor diverged.
-*Truth:* the shaft power is $+\sum e_k i_k$; the code had $-$. The dq-vs-abc check caught it. *Lesson:* simulate the
+*Truth:* the shaft power is $`+\sum e_k i_k`$; the code had $`-`$. The dq-vs-abc check caught it. *Lesson:* simulate the
 same physics two ways when you can.
 
 **13. Saturation strategy is part of the model.** *Symptom:* the FOC drive gave 2 N m less than the analytic envelope near
@@ -82,7 +82,7 @@ datasheet's 1.04 Ω than with a fit. *Truth:* the fit gives a phase resistance o
 
 **17. A speed limit the motor cannot reach.** *Symptom:* the datasheet and the authors' simulation limit say 94 rad/s
 at the motor. *Truth:* the back-EMF constant and the 48 V bus allow 74.5 rad/s; the robot reached 71.4 rad/s while
-voltage-saturated. *Lesson:* derive the speed envelope from $k_t$, pole pairs and the measured bus voltage
+voltage-saturated. *Lesson:* derive the speed envelope from $`k_t`$, pole pairs and the measured bus voltage
 (chapter 19).
 
 ## From validating the simulator against real motors (chapters 3, 18, 19, 23)
@@ -109,7 +109,7 @@ the parallel path for small batches (68–82 ns after the fix); measure the sing
 and an ideal FOC drive, the U8Lite KV100 dyno map was predicted with an RMSE of 118 % of the RMS torque. *Truth:* the
 motor made no torque above about 1,400 rpm at 24 V, not 2,400; its flux corresponds to Kv 114, not 100; and the drive
 turns the current off the torque axis at speed. Robot-actuator datasheets also compute no-load speed as Kv·V/N and mix
-$K_t$ conventions. *Lesson:* a datasheet is a starting point for identification, never a simulation model.
+$`K_t`$ conventions. *Lesson:* a datasheet is a starting point for identification, never a simulation model.
 
 **23. A good fit with the wrong parameters.** *Symptom:* a model with a fitted current-vector lag (535 µs) fitted the 24 V
 map well (0.13 N m) but not 36 V (0.23 N m). *Belief:* the model structure was missing a voltage effect. *Test:* 12
@@ -120,11 +120,11 @@ was measured (≤ 10 A), measured and fitted lag transfer equally well (0.038 vs
 fitting range changes is absorbing something else.
 
 **24. A measurement that only works where the signal is large.** *Symptom:* at 30 and 50 A the measured current angles
-were offset and unstable. *Truth:* the back-EMF is computed as $V - (R + j\omega L)I$; when $R|I|$ is comparable to
-$|E|$, ±30 % in R or L moves the angle by more than 10°. *Lesson:* run a sensitivity test before trusting a derived
+were offset and unstable. *Truth:* the back-EMF is computed as $`V - (R + j\omega L)I`$; when $`R|I|`$ is comparable to
+$`|E|`$, ±30 % in R or L moves the angle by more than 10°. *Lesson:* run a sensitivity test before trusting a derived
 quantity; report the robust range (10 A, 300–1,500 rpm) and mark the rest.
 
-**25. Two delays that look like one.** *Symptom:* the U8's current vector lagged by $\omega_e \times 0.39$ ms. *Truth:* in
+**25. Two delays that look like one.** *Symptom:* the U8's current vector lagged by $`\omega_e \times 0.39`$ ms. *Truth:* in
 steady state only the difference between the angle delay and the current-sampling delay is visible (they cancel when
 equal); a 0.4 ms current-path delay would make a fast current loop unstable (simulated: 83 A for 10 A), so the lag is on
 the angle path. *Lesson:* use the transient consequences of a hypothesis to attribute what the steady state cannot.

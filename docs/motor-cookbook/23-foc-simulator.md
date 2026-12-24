@@ -38,8 +38,8 @@ saturated machines (arXiv:2607.08528); a nonlinear inverter raising current THD 
 | level | compared with | result | verdict |
 |---|---|---|---|
 | numerics | GEM (Python) on 7 open-loop scenarios + closed-loop FOC | 1e-13 to 8e-6 relative; 1e-6 A closed loop | exact port |
-| datasheet consistency | 5 commercial sheets | maxon internally exact with the DC model; robot-actuator sheets compute no-load speed as Kv·V/N, mix $K_t$ conventions (Kt/Ke 0.91–1.10) | sheets are partly circular; conventions ±10 % |
-| electrical model, real drive | Tytan: voltages → currents replay | fitted R, L, ψ: $i_q$ RMSE 2.03 A on 6.79 A RMS (30 %); datasheet values (R read as line-to-line) 2.26 A | limited by the log, see below |
+| datasheet consistency | 5 commercial sheets | maxon internally exact with the DC model; robot-actuator sheets compute no-load speed as Kv·V/N, mix $`K_t`$ conventions (Kt/Ke 0.91–1.10) | sheets are partly circular; conventions ±10 % |
+| electrical model, real drive | Tytan: voltages → currents replay | fitted R, L, ψ: $`i_q`$ RMSE 2.03 A on 6.79 A RMS (30 %); datasheet values (R read as line-to-line) 2.26 A | limited by the log, see below |
 | current loop, real drive | Tytan 1–1250 Hz chirp | PI + delay model: −3 dB at 369 Hz (measured 371); max error 0.97 dB, 6.3° over 2–1250 Hz; the loop settles at 0.888 of the command | **good** with fitted gains |
 | torque-speed envelope, real drive | Tytan: 193,842 operating points | 0 % outside the fitted physics envelope; datasheet speed line 94 rad/s vs physics 74.5 vs measured 71.4 | **good** with fitted R, L, ψ |
 | torque-speed map, robot motor | U8Lite KV100 dyno, fit 24 V, test 36 V | datasheet only: RMSE 1.42 N m (118 % of RMS torque); + fitted k_t and drag: 0.39 (33 %); + current-vector lag: 0.23 (19 %); up to 10 A with the **measured** 0.39 ms lag: 0.038 N m (13 %) | datasheet model fails; the cause is the drive's current-vector lag, measured from the raw logs (below) |
@@ -54,20 +54,20 @@ speed and reaches zero near 1,400 rpm (24 V) and 1,600 rpm (36 V), at every curr
 
 **The raw logs explain it** ([`code/ch23_u8_raw.py`](code/ch23_u8_raw.py); 192 logs of 10, 30 and 50 A at all
 speeds, 40 kHz phase currents and line voltages, no rotor angle). At steady speed, the fundamental phasors of current
-and voltage give the back-EMF $E = V - (R + j\omega_e L)I$ (R, L from Lee et al.), and $E$ lies on the q axis, so the
+and voltage give the back-EMF $`E = V - (R + j\omega_e L)I`$ (R, L from Lee et al.), and $`E`$ lies on the q axis, so the
 current's angle from the q axis is measured without an encoder. Results:
 
 - **The drive delivers the commanded amplitude** (|I| = 9.6–10.0 A peak for 10 A, 46–50 A for 50 A): the setpoint is
   in peak amperes.
 - **The current vector lags the q axis in proportion to electrical speed:** at 10 A the angle is
-  $-2.4^\circ - \omega_e \times 400\,\mu s$ at 24 V and $+2.3^\circ - \omega_e \times 385\,\mu s$ at 36 V, with fit
+  $`-2.4^\circ - \omega_e \times 400\,\mu s`$ at 24 V and $`+2.3^\circ - \omega_e \times 385\,\mu s`$ at 36 V, with fit
   residuals of 0.2° and 0.4° over 13 and 16 speeds: a pure time delay of about 0.39 ms, the same on both buses, as from
   a lagging rotor-angle signal in the drive (cause not determined; the drive's current loop runs at 50 kHz).
 - **Torque budget at 10 A, 1,000 rpm (24 V):** the full current on the q axis would give 0.71 N m; the lagging current
   gives 0.43 N m electromagnetic (−0.28 N m from the angle); the sensor reads 0.32 N m (−0.12 N m speed-dependent
   losses). The phasor torque agrees with the sensor to a median ratio 0.91 at 300–800 rpm.
 - **Back-EMF:** flux 2.31 mWb, an equivalent Kv of 114 rpm/V instead of the nominal 100.
-- **Limits of the method:** at 30 and 50 A, $R|I|$ is comparable to $|E|$, so the angle changes by more than 10° for
+- **Limits of the method:** at 30 and 50 A, $`R|I|`$ is comparable to $`|E|`$, so the angle changes by more than 10° for
   ±30 % in R or L; those angles are not used (open markers below). They run parallel to the 10 A line with an offset,
   as a resistance error would cause.
 
@@ -88,7 +88,7 @@ error from log error.
 
 **The verdict.** Our FOC simulator is exact as a numerical model and good where its parameters come from the real
 drive (current loop to 1 dB, envelope with 0 % violations). From **datasheet values alone it is not accurate** for
-robot motors: Kv, $K_t$ and resistance conventions shift predictions by 10–50 %, and the drive's own behaviour at
+robot motors: Kv, $`K_t`$ and resistance conventions shift predictions by 10–50 %, and the drive's own behaviour at
 speed (the U8 case) can halve the torque there. The datasheet is a starting point for parameter identification, not
 a substitute for it.
 
@@ -102,12 +102,12 @@ GEM fork's C++ core `SensorModel::encoder_delay_steps` / `current_delay_steps`.*
 | delay | effect at steady speed | effect in transients | in our simulators |
 |---|---|---|---|
 | computation + PWM update (1–1.5 periods) | none: the integrator removes it | limits current-loop bandwidth (chapter 8) | `delay_periods`, `dead_time_steps` |
-| rotor angle (encoder read-out, filter, transport): $\tau_\theta$ | true current lags the q axis by $\omega_e\tau_\theta$: torque falls with speed | adds no loop delay | `encoder_delay` / `encoder_delay_steps` |
-| current sampling (ADC timing, filters): $\tau_i$ | true current **leads** by $\omega_e\tau_i$ | adds delay inside the current loop | `current_delay` / `current_delay_steps` |
+| rotor angle (encoder read-out, filter, transport): $`\tau_\theta`$ | true current lags the q axis by $`\omega_e\tau_\theta`$: torque falls with speed | adds no loop delay | `encoder_delay` / `encoder_delay_steps` |
+| current sampling (ADC timing, filters): $`\tau_i`$ | true current **leads** by $`\omega_e\tau_i`$ | adds delay inside the current loop | `current_delay` / `current_delay_steps` |
 | current-loop dynamics | gain at DC (Tytan: 0.888) | bandwidth (Tytan: 369 Hz) | PI gains |
 | command / communication | none | delay of the joint response (PACE: about 7.5 ms) | `DelayedPDActuator`, PACE delay |
 
-In steady state the controller's frame is rotated by $\omega_e(\tau_\theta - \tau_i)$, so **only the difference of
+In steady state the controller's frame is rotated by $`\omega_e(\tau_\theta - \tau_i)`$, so **only the difference of
 angle and current delays is visible**, and equal delays cancel. The two differ in transients: a 0.4 ms late current
 sample makes a 3 kHz current loop unstable (|i| swings to 83 A for 10 A commanded), a 0.4 ms late encoder does not.
 
@@ -158,18 +158,18 @@ sensor models ── encoder resolution and offset, current offset/gain/noise/qu
 | effect | include when | evidence in this book |
 |---|---|---|
 | computation delay (≥ 1 period) | always | a 3 kHz loop looks fine without it and rings at 89 % overshoot with it (chapter 8) |
-| voltage limit $V_{dc}/\sqrt3$ with the real bus voltage and saturation strategy | always near top speed | 2 N m of 36 at the limit depends on the strategy (chapter 17); bus sag 48 → 40.7 V shrinks the Tytan envelope |
-| abc voltage hold (real inverter) | $\omega_e T_s \gtrsim 0.05$ | without 1.5-period angle advance the example motor brakes at −10.8 N m near top speed (chapter 8) |
+| voltage limit $`V_{dc}/\sqrt3`$ with the real bus voltage and saturation strategy | always near top speed | 2 N m of 36 at the limit depends on the strategy (chapter 17); bus sag 48 → 40.7 V shrinks the Tytan envelope |
+| abc voltage hold (real inverter) | $`\omega_e T_s \gtrsim 0.05`$ | without 1.5-period angle advance the example motor brakes at −10.8 N m near top speed (chapter 8) |
 | the drive's rotor-angle delay | high pole counts, fast motion | U8: a measured 0.39 ms delay turns the current 53° off the q axis at 1,000 rpm and costs 40 % of the torque (this chapter) |
 | current-loop gains and steady-state gain | torque accuracy | Tytan settles at 0.888 of the command |
-| magnetic saturation of $K_t$ | above ~half peak current | U8: torque per ampere falls from 0.073 (10 A) to 0.063 N m/A (50 A) |
+| magnetic saturation of $`K_t`$ | above ~half peak current | U8: torque per ampere falls from 0.073 (10 A) to 0.063 N m/A (50 A) |
 | dead time / device drops | low speed, small currents, sensorless | 2 % of the bus in chapter 4's example; not visible in the Tytan replay |
 | sensor offsets and resolution | firmware tests | a 0.2 A offset gives 0.024 N m ripple at the electrical frequency (C++ tests) |
 | thermal R(T), magnet flux drift | long runs | 17 % continuous-current error if R(T) is ignored (chapter 12) |
 | PWM switching, ripple | power electronics only | averaged = switching mean within 1 % (chapter 4) |
 
 **Calibration order** (cheapest first, each step with its own test):
-1. Conventions: pole pairs, which current $K_t$ refers to, phase vs line resistance (chapter 3).
+1. Conventions: pole pairs, which current $`K_t`$ refers to, phase vs line resistance (chapter 3).
 2. Back-EMF constant from a spin-down or voltage regression; R and L from the voltage equations (chapter 19).
 3. Current-loop gains and delay from a current chirp (this chapter: 1 dB with four parameters).
 4. Torque at speed from a dyno sweep at two bus voltages: fit on one, test on the other.

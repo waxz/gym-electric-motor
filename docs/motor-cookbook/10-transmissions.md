@@ -2,18 +2,18 @@
 
 *Level: intermediate. Needs: chapter 2. Code: [`code/ch10_gearbox.py`](code/ch10_gearbox.py).*
 
-## What a gear ratio $N$ does
-- Torque at the joint: $N$ times the motor torque (times efficiency).
-- Speed at the joint: $1/N$ of the motor speed.
-- **Reflected inertia**: the rotor seen from the joint is $N^2 J_r$. This is the **armature** term in MuJoCo
+## What a gear ratio $`N`$ does
+- Torque at the joint: $`N`$ times the motor torque (times efficiency).
+- Speed at the joint: $`1/N`$ of the motor speed.
+- **Reflected inertia**: the rotor seen from the joint is $`N^2 J_r`$. This is the **armature** term in MuJoCo
   (`armature`) and Isaac (`armature`), and one of PACE's identified parameters.
-- Friction of the motor and gear, seen from the joint, also grows with $N$.
+- Friction of the motor and gear, seen from the joint, also grows with $`N`$.
 
 ## The best ratio for acceleration
 
-A torque-limited motor accelerates a load $J_L$ fastest when $N^2 J_r = J_L$, i.e. $N^* = \sqrt{J_L/J_r}$, **inertia
-matching**. Demo: $J_L$ = 0.02, $J_r$ = 1e-4 → $N^*$ = 14.1. At $N$ = 50 the armature is 93 % of the total and the
-load accelerates at 741 rad/s² instead of the peak. Legged robots usually choose $N$ below $N^*$ (6–10, "quasi-direct
+A torque-limited motor accelerates a load $`J_L`$ fastest when $`N^2 J_r = J_L`$, i.e. $`N^* = \sqrt{J_L/J_r}`$, **inertia
+matching**. Demo: $`J_L`$ = 0.02, $`J_r`$ = 1e-4 → $`N^*`$ = 14.1. At $`N`$ = 50 the armature is 93 % of the total and the
+load accelerates at 741 rad/s² instead of the peak. Legged robots usually choose $`N`$ below $`N^*`$ (6–10, "quasi-direct
 drive"): they give up some acceleration to stay back-drivable and to soften impacts (chapter 13).
 
 ## Efficiency and back-driving

@@ -6,7 +6,7 @@
 
 | strategy | example | what it needs | risk |
 |---|---|---|---|
-| physics model + limits | Tan et al. 2018 (DC motor, back-EMF, nonlinear torque-current); Tao et al. 2026 (voltage envelope with $v_d$) | motor constants, drive behaviour | missing effects (friction, firmware) |
+| physics model + limits | Tan et al. 2018 (DC motor, back-EMF, nonlinear torque-current); Tao et al. 2026 (voltage envelope with $`v_d`$) | motor constants, drive behaviour | missing effects (friction, firmware) |
 | identified effective model | PACE (armature, damping, friction, bias, delay; no dynamics randomization) | encoder data on the robot | identifiability (chapter 19) |
 | learned actuator model | Hwangbo et al. 2019 actuator network for ANYmal; Isaac Lab `ActuatorNetMLP/LSTM` | data covering the operating range, torque labels or trajectory loss | extrapolation |
 | randomization | ranges over gains, delays, friction, strength | nothing specific | conservative policies; covers what you think of |
@@ -34,8 +34,8 @@ A physics core (envelope) with a learned residual keeps the limits right outside
    the robot cannot do; too pessimistic limits waste performance (the speed gains of Tao et al.).
 2. **The timing**: PD rate, communication delay, speed filtering (chapter 14).
 3. **Back-drivability and friction** where the policy relies on compliance.
-4. **Energy**: a copper-loss term $(\tau/(N K_m))^2$ per joint gives an energy reward with motor physics (PACE's
-   Eq. 12; for ANYmal the project reads $R/(r k_i)^2 \approx 0.019$ W/(N m)² from the paper's figure, see
+4. **Energy**: a copper-loss term $`(\tau/(N K_m))^2`$ per joint gives an energy reward with motor physics (PACE's
+   Eq. 12; for ANYmal the project reads $`R/(r k_i)^2 \approx 0.019`$ W/(N m)² from the paper's figure, see
    `pace_reproduction_plan.md` (robot_world, not published)).
 5. **Temperature**, for long tasks (Disney's Olaf work feeds temperatures to the policy).
 

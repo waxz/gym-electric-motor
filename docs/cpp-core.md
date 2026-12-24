@@ -50,10 +50,10 @@ plant:          ContPMSMSystem with Load::robot_joint (gear, link, gravity, fric
 ```
 
 Joint controllers implement `gem::JointController::torque(measurement, command, dt)` and return a joint torque;
-`JointBench` converts it to $i_q^* = \tau/(N k_t \eta)$ for the current loop and runs the joint controller every
+`JointBench` converts it to $`i_q^* = \tau/(N k_t \eta)`$ for the current loop and runs the joint controller every
 `outer_divider` control periods. `tests/test_joint_control.cpp` checks each mode against theory: the cascade settles on
-target under gravity (0.2 mrad), MIT mode renders $k_p$ (deflection τ/kp within 2 %) and sags under gravity by
-$g\sin q/k_p$, impedance with gravity compensation renders K, compliance follows its virtual mass-spring-damper, force
+target under gravity (0.2 mrad), MIT mode renders $`k_p`$ (deflection τ/kp within 2 %) and sags under gravity by
+$`g\sin q/k_p`$, impedance with gravity compensation renders K, compliance follows its virtual mass-spring-damper, force
 control holds 5 N m against walls of 500–10,000 N m/rad (with enough damping; too little damping chatters at 1 kHz and
 is stable at 4 kHz), and a current-based force estimate is biased by the gravity torque.
 `examples/joint_control_demo.cpp` runs all modes on one joint with a wall and a push.
@@ -61,7 +61,7 @@ is stable at 4 kHz), and a current-based force estimate is biased by the gravity
 ## Sensor delays
 
 `SensorModel::encoder_delay_steps` and `current_delay_steps` delay the angle (and speed) and the phase currents by
-whole control periods. At steady speed the controller sees its dq currents rotated by $\omega_e(\tau_\theta - \tau_i)$:
+whole control periods. At steady speed the controller sees its dq currents rotated by $`\omega_e(\tau_\theta - \tau_i)`$:
 a late encoder makes the true current vector lag the q axis (torque falls with speed), a late current sample makes it
 lead, and equal delays cancel in steady state. A late current sample also adds delay inside the current loop (0.4 ms
 destabilizes a 3 kHz loop), a late encoder does not. A T-motor U8Lite KV100 on its drive showed a net 0.39 ms lag,

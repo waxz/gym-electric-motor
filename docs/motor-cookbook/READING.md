@@ -21,7 +21,7 @@
 - J. Tan et al., *Sim-to-Real: Learning Agile Locomotion For Quadruped Robots*, RSS 2018,
   [arXiv:1804.10332](https://arxiv.org/abs/1804.10332). DC motor model with back-EMF; nonlinear torque-current. *Checked (search).*
 - Y. Tao et al., *Extending the Speed Limit of Quadrupedal Locomotion via Refined Actuator Modeling and Adaptive
-  Command Scheduling*, RA-L 2026, [arXiv:2609.13289](https://arxiv.org/abs/2609.13289). Keeps $v_d$ in the voltage
+  Command Scheduling*, RA-L 2026, [arXiv:2609.13289](https://arxiv.org/abs/2609.13289). Keeps $`v_d`$ in the voltage
   limit; 9.4 → 12.4 m/s in simulation, 13.2 m/s on a treadmill. *Checked (abstract and equations).* Chapter 9
   reproduces the qualitative point on another motor.
 - V. Kovalev et al., *Achieving Precise and Reliable Locomotion with Differentiable Simulation-Based System

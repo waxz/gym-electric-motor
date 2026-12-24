@@ -21,7 +21,7 @@ every number is printed by a script in `code/` (`python code/run_all.py`: 29/29 
 |---|---|---|
 | how much of a motor must a robot simulator model? | torque limit always; voltage envelope near top speed; the current loop almost never (it settles in 0.25 ms) | 17 |
 | is the simulator's numerics right? | equals GEM to 1e-9 (C++ and Python) | 18 |
-| do datasheets agree with themselves? | maxon exactly; robot-actuator sheets compute no-load speed as Kv·V/N and mix $K_t$ conventions | 3 |
+| do datasheets agree with themselves? | maxon exactly; robot-actuator sheets compute no-load speed as Kv·V/N and mix $`K_t`$ conventions | 3 |
 | does a datasheet-only simulator predict a real motor? | **no**: U8 map RMSE 118 % of RMS torque | 23 |
 | with identified parameters? | Tytan current loop within 1 dB / 6°; Tytan envelope 0 % violations; U8 ≤ 10 A within 13 % on held-out voltage | 19, 23 |
 | why does the U8 lose torque at speed? | the drive's current vector lags the q axis by a measured 0.39 ms (53° and 40 % of the torque at 1,000 rpm), plus about 0.12 N m losses; the lag is on the angle path | 23 |

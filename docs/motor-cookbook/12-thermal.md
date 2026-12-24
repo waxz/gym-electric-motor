@@ -8,21 +8,21 @@ Copper loss heats the winding; it cools to ambient through a thermal resistance:
 
 $$ C\,\frac{dT}{dt} = i^2 R(T) - \frac{T - T_a}{R_{th}}, \qquad R(T) = R_0\,(1 + \alpha\,(T - T_0)),\ \alpha \approx 0.0039/\mathrm{K}. $$
 
-Example: $R_{th}$ = 2 K/W, $C$ = 60 J/K (time constant 120 s), $T_{max}$ = 120 °C, ambient 25 °C.
+Example: $`R_{th}`$ = 2 K/W, $`C`$ = 60 J/K (time constant 120 s), $`T_{max}`$ = 120 °C, ambient 25 °C.
 
 ## Continuous current, done right
 
-Steady state at $T_{max}$: $I_c = \sqrt{\Delta T / (R_{th}\,R(T_{max}))}$ = **11.77 A**. Taking $R$ at 25 °C gives
-13.78 A, **17 % too optimistic**. The demo checks that 1 % above $I_c$ does reach $T_{max}$.
+Steady state at $`T_{max}`$: $`I_c = \sqrt{\Delta T / (R_{th}\,R(T_{max}))}`$ = **11.77 A**. Taking $`R`$ at 25 °C gives
+13.78 A, **17 % too optimistic**. The demo checks that 1 % above $`I_c`$ does reach $`T_{max}`$.
 
-Two more effects run in the same direction as the temperature rises: magnets weaken (lower $K_t$, so more current for
-the same torque), and $R$ grows. Hot motors are weak motors.
+Two more effects run in the same direction as the temperature rises: magnets weaken (lower $`K_t`$, so more current for
+the same torque), and $`R`$ grows. Hot motors are weak motors.
 
 ## Peak duration
 
 From 25 °C with one node:
 
-| current | time to 120 °C | constant-R formula $-\tau\ln(1-\Delta T/(I^2RR_{th}))$ |
+| current | time to 120 °C | constant-R formula $`-\tau\ln(1-\Delta T/(I^2RR_{th}))`$ |
 |---|---|---|
 | 20 A | 60.2 s | 77.3 s |
 | 30 A | 23.6 s | 28.5 s |

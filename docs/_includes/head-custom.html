@@ -1,4 +1,22 @@
+<!-- Math: inline math is written $`...`$ (GitHub's syntax; the code span protects it from Markdown), display math as
+     $$...$$. Before MathJax starts, each inline code span between two $ signs becomes \( ... \). -->
 <script>
-  window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]] } };
+  window.MathJax = {
+    tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]] },
+    startup: {
+      pageReady: function () {
+        document.querySelectorAll("code").forEach(function (c) {
+          if (c.closest("pre")) return;
+          var p = c.previousSibling, n = c.nextSibling;
+          if (p && n && p.nodeType === 3 && n.nodeType === 3 && /\$$/.test(p.nodeValue) && /^\$/.test(n.nodeValue)) {
+            p.nodeValue = p.nodeValue.slice(0, -1);
+            n.nodeValue = n.nodeValue.slice(1);
+            c.replaceWith(document.createTextNode("\\(" + c.textContent + "\\)"));
+          }
+        });
+        return MathJax.startup.defaultPageReady();
+      }
+    }
+  };
 </script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
