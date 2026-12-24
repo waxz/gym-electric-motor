@@ -1,0 +1,16 @@
+title: gym-electric-motor (waxz fork)
+description: Motor control, simulation and the motor cookbook
+theme: jekyll-theme-primer
+kramdown:
+  input: GFM
+# Sphinx sources stay in this folder for the API documentation; Jekyll serves only the Markdown pages.
+exclude:
+  - conf.py
+  - Makefile
+  - make.bat
+  - constraints.txt
+  - "*.rst"
+  - parts_gc
+  - parts_gem
+  - JOSS
+  - diagrams

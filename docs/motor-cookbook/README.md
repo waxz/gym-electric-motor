@@ -1,6 +1,6 @@
 # The motor cookbook
 
-*This copy lives in the gym-electric-motor fork, next to the package it uses (`src/`) and the C++ core (`cpp/`). The
+*This copy lives in the gym-electric-motor fork (`docs/motor-cookbook/`, published on GitHub Pages), next to the package it uses (`src/`) and the C++ core (`cpp/`). The
 original is in [waxz/robot_world](https://github.com/waxz/robot_world/tree/main/motor-cookbook), whose project code
 the Mirror tables refer to. Data: [`data/README.md`](data/README.md).*
 

@@ -1,6 +1,6 @@
 """Chapter 24: joint control on top of the FOC drive (C++ core in the gym-electric-motor fork, cpp/joint_control.hpp).
 Builds and runs cpp/examples/joint_control_traces, checks each mode's defining number from the traces and draws
-figures/joint_*.png. Finds the C++ core at $GEM_CPP_DIR or ../../cpp (the fork layout); skipped if absent."""
+figures/joint_*.png. Finds the C++ core at $GEM_CPP_DIR or the fork's cpp/ (docs/motor-cookbook/code -> ../../../cpp); skipped if absent."""
 import csv
 import os
 import subprocess
@@ -11,7 +11,9 @@ import numpy as np
 from common import check, done, header
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CPP = os.environ.get("GEM_CPP_DIR", os.path.join(HERE, "..", "..", "cpp"))
+CPP = os.environ.get("GEM_CPP_DIR") or next(
+    (c for c in (os.path.join(HERE, "..", "..", "..", "cpp"), os.path.join(HERE, "..", "..", "cpp"))
+     if os.path.exists(os.path.join(c, "include", "gem", "joint_control.hpp"))), "")
 if not os.path.exists(os.path.join(CPP, "include", "gem", "joint_control.hpp")):
     print("skipped: the C++ core with joint_control.hpp was not found (run inside the gym-electric-motor fork or set "
           "GEM_CPP_DIR)")

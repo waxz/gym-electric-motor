@@ -108,7 +108,9 @@ gettext_compact = False
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path .
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store',
+                    # GitHub Pages (Jekyll) content, not part of the Sphinx API documentation
+                    'motor-cookbook', 'index.md', 'cpp-core.md', 'foc-test-bench.md', '_config.yml', '_includes']
 
 # The name of the Pygments (syntax highlighting) style to use.
 pygments_style = 'sphinx'

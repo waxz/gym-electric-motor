@@ -71,7 +71,7 @@ jobs:
         python -m pip install --upgrade pip
         python -m pip install --prefer-binary . mujoco
     - name: Run the motor-cookbook demos (each checks its own claims)
-      run: python motor-cookbook/code/run_all.py
+      run: python docs/motor-cookbook/code/run_all.py
   build-doc:
     runs-on: ubuntu-latest
     permissions:
