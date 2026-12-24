@@ -9,6 +9,7 @@ The presented examples can be classified either as classical control approaches,
 ### Classical Control
 - [Classic controller suite](classic_controllers/classic_controllers.py): a control algorithm library using standard, expert-driven techniques with automatic and manual controller tuning for an increasingly growing number of motor and inverter combinations
 - [Classic controller examples](classic_controllers): a set of examples applying the classic controller suite (e.g., field-oriented control for permanent synchronous motors)
+- [C++ core](../cpp/README.md): the synchronous-motor simulation in header-only C++ with a firmware-style controller interface, for testing C++ FOC code; checked against this package
 - [FOC test bench](foc_test_bench/foc_test_bench.py): a workflow for testing your own field-oriented current controller on one PMSM, with the simulation step equal to the control step, the speed held as on a dynamometer and the one-period computation delay of real firmware; self-checking (rise time, overshoot, voltage-limited torque)
 
 ### Advanced Control

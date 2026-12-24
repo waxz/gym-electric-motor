@@ -1,0 +1,57 @@
+# gym-electric-motor core in C++
+
+A header-only C++17 port of gym-electric-motor's synchronous-motor simulation, made for testing **C++ current
+controllers (FOC firmware code)** at the control rate: one `simulate()` call is one control period, as `env.step()`.
+
+| header | contents | GEM counterpart |
+|---|---|---|
+| `gem/transforms.hpp` | Clarke, Park (amplitude-invariant), angle wrapping | `ThreePhaseMotor.t_23/t_32/q/q_inv` |
+| `gem/motor.hpp` | PMSM in dq; SynRM as `psi_p = 0` | `PermanentMagnetSynchronousMotor`, `SynchronousReluctanceMotor` |
+| `gem/converter.hpp` | `ContB6Bridge` (averaged, interlocking time), `FiniteB6Bridge` (8 switching states, interlocking) | `ContB6BridgeConverter`, `FiniteB6BridgeConverter` |
+| `gem/load.hpp` | constant speed, polynomial static, external speed profile | `ConstantSpeedLoad`, `PolynomialStaticLoad`, `ExternalSpeedLoad` |
+| `gem/system.hpp` | `SynchronousMotorSystem<Converter>`: ideal supply, step semantics, `DeadTimeProcessor` | `SynchronousMotorSystem`, `IdealVoltageSupply`, `DeadTimeProcessor` |
+| `gem/controller.hpp` | `CurrentController`, `Measurement`, `Duty`: the firmware-facing interface | – |
+| `gem/sensors.hpp` | encoder resolution, current offset, noise, quantization | – |
+| `gem/foc_pi.hpp` | a reference FOC (the algorithm of `examples/foc_test_bench`) | – |
+| `gem/bench.hpp` | runs a controller against the plant through the sensors, records a trace | – |
+
+**Beyond GEM.** `VoltageHold::Abc` holds the phase voltages over a period, as a real inverter does, so that the angle
+advance a firmware needs at high electrical speed (about 1.5 periods) can be tested; `VoltageHold::GemDq` (default)
+reproduces GEM exactly. The plant also integrates the mechanical angle for encoder models.
+
+## Test your own FOC
+
+```cpp
+#include "gem/bench.hpp"
+struct MyFoc : gem::CurrentController {
+  gem::Duty update(const gem::Measurement& m, const gem::CurrentReference& ref) override { /* your code */ }
+};
+gem::SystemConfig cfg;  cfg.tau = 50e-6;  cfg.u_sup = 48;  cfg.dead_time_steps = 1;  cfg.hold = gem::VoltageHold::Abc;
+gem::ContPMSMSystem plant({14, 0.17, 6e-5, 6e-5, 0.1 / 21, 1e-4}, gem::ContB6Bridge(cfg.tau), gem::Load::constant_speed(300), cfg);
+gem::Bench bench(plant, gem::SensorModel{/*encoder_bits=*/14});
+MyFoc foc;
+auto trace = bench.run(foc, [](double t) { return gem::CurrentReference{0, t > 0.01 ? 20.0 : 0.0}; }, 400);
+```
+
+Duties are in [-1, 1] per leg (leg voltage = duty · u_dc / 2, GEM's convention). The controller receives the sample
+of period k and its output acts in period k + 1 with `dead_time_steps = 1`. A C function can be wrapped in a
+`CurrentController` the same way. See `examples/foc_bench.cpp` and `tests/test_foc.cpp`.
+
+## Build and test
+
+```bash
+cmake -S cpp -B build/cpp && cmake --build build/cpp -j
+python cpp/tools/make_golden.py build/golden          # needs gym_electric_motor installed
+GEM_GOLDEN_DIR=build/golden ctest --test-dir build/cpp --output-on-failure
+```
+
+`test_gem_golden` replays trajectories written by the Python package (7 open-loop scenarios: PMSM and SynRM, constant,
+polynomial and external-speed loads, interlocking times, dead time, the finite B6 bridge) and a closed-loop FOC run.
+Agreement: 1e-9 relative or better in most scenarios, 1e-5 for a free-running polynomial load (GEM's adaptive solver
+tolerance), 1e-6 A in closed loop. Without golden files the test is skipped.
+
+## Not ported (yet)
+
+DC motors, induction motors (SCIM, DFIM), externally excited synchronous and six-phase motors; one- to four-quadrant
+DC converters; RC and AC supplies; random initialization; the Gymnasium environment layer (references, rewards,
+constraints, visualization). The plant uses fixed-step RK4 (`substeps` per period) instead of an adaptive solver.

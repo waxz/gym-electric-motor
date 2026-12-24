@@ -32,6 +32,31 @@ jobs:
         PY_VER: ${{ matrix.python-version }}
       run: |
         pytest
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install the Python package (for the golden trajectories)
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install --prefer-binary .
+    - name: Build
+      run: |
+        cmake -S cpp -B build/cpp -DCMAKE_BUILD_TYPE=Release
+        cmake --build build/cpp -j 4
+    - name: Golden trajectories from the Python package
+      run: python cpp/tools/make_golden.py build/golden
+    - name: Test
+      env:
+        GEM_GOLDEN_DIR: ${{ github.workspace }}/build/golden
+      run: |
+        ctest --test-dir build/cpp --output-on-failure
+        ./build/cpp/test_gem_golden build/golden   # run directly: exit code 77 (skipped) fails this step
+    - name: Run the example
+      run: ./build/cpp/foc_bench | tail -3
   build-doc:
     runs-on: ubuntu-latest
     permissions:
