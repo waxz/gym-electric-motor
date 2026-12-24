@@ -6,8 +6,7 @@ settled here.*
 ## 1. Which actuator detail does a policy actually use?
 Chapter 17 measured model differences on fixed controllers. A policy adapts to its simulator and may exploit the exact
 shape of an envelope or a friction model. *Experiment:* train with L1, L2, L2b and L3 (chapter 17) and cross-test each
-policy on all four and on the robot; compare tracking, falls and energy. This is the actuator version of the planned
-4×5 table in `pace_reproduction_plan.md` (robot_world, not published).
+policy on all four and on the robot; compare tracking, falls and energy. Report it as a table: training model × test model.
 
 ## 2. Identifiability by design
 Delay, armature and damping trade (chapter 19, case 6). *Experiment:* compute the Fisher information of the parameters
@@ -35,8 +34,7 @@ for ANYmal's SEAs and a QDD robot, find which joint hits the voltage limit first
 load away from it.
 
 ## 7. Transfer across units of one robot type
-PACE found HFE armature about twice as high on ANYmal's left legs as on the right, for motors of the same type
-(`pace_reproduction_plan.md` (robot_world, not published)). *Experiment:* identify the same robot type on
+PACE found HFE armature about twice as high on ANYmal's left legs as on the right, for motors of the same type. *Experiment:* identify the same robot type on
 several units (or after maintenance) and separate unit-specific from type-specific parameters; decide which belong in
 randomization.
 

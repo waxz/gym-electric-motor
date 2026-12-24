@@ -1,8 +1,7 @@
 # The motor cookbook
 
-*This copy lives in the gym-electric-motor fork (`docs/motor-cookbook/`, published on GitHub Pages), next to the package it uses (`src/`) and the C++ core (`cpp/`). The
-original is in [waxz/robot_world](https://github.com/waxz/robot_world/tree/main/motor-cookbook), whose project code
-the Mirror tables refer to. Data: [`data/README.md`](data/README.md).*
+*Part of this repository (`docs/motor-cookbook/`, published on GitHub Pages), next to the package it uses (`src/`)
+and the C++ core (`cpp/`). Data: [`data/README.md`](data/README.md).*
 
 How electric motors in robot joints work, how to drive them, and how to simulate them: electrical, mechanical and
 control, from "what is back-EMF?" to identifying actuators for sim-to-real. 24 chapters, beginner to PhD level.
@@ -16,14 +15,14 @@ control, from "what is back-EMF?" to identifying actuators for sim-to-real. 24 c
 - **The question behind it:** *how much of the motor do we need to simulate for a legged robot?* Answered with
   measurements in [chapter 17](17-simulating-a-motor.md): for most of the time, a torque limit; near top speed, the
   voltage envelope; the current loop, almost never.
-- **Our own mistakes.** [Chapter 21](21-case-studies.md) collects the actuator mistakes made in this project (PACE
-  reproduction, GrandTour real-to-sim) and in writing this book.
+- **Our own mistakes.** [Chapter 21](21-case-studies.md) collects actuator mistakes from a PACE reproduction, a
+  GrandTour real-to-sim study and the writing of this book.
 
-## The book and the project mirror each other
+## The book and the code mirror each other
 
 ```
-        theory, guidance                          experiments, project code
-   motor-cookbook/  ───────────────►  real2sim/ (actuator, SEA), pace_repro/ (PACE), code/motorsim/
+        theory, guidance                          experiments, code
+   docs/motor-cookbook/  ───────────►  code/motorsim/, cpp/ (C++ core), src/ (gym_electric_motor)
         ▲                                                  │
         └────────── results correct the text ◄─────────────┘
 ```
@@ -78,17 +77,16 @@ results and open questions: [PROGRESS.md](PROGRESS.md).
 ## Run the code
 
 ```bash
-cd motor-cookbook/code
+cd docs/motor-cookbook/code
 python run_all.py                       # about 2 minutes; each demo checks itself
 # also the GEM and Isaac Lab checks, each in its own environment:
 GEM_PYTHON=/path/to/venv-with-gym-electric-motor/bin/python \
 ISAAC_PYTHON=/path/to/isaaclab/python python run_all.py
 ```
 
-The demos need NumPy and SciPy. MuJoCo (chapter 18), gym-electric-motor and Isaac Lab are optional; without them those
-demos print `skipped`. On w1: `~/.venv-mujoco4` (numpy, scipy, mujoco 4.1), `~/.venv-isaac` (torch, Isaac Lab).
-gym-electric-motor 3.0.3 was installed in a scratch venv for the checks (`uv venv -p 3.12 && uv pip install
-gym-electric-motor mujoco`).
+The demos need NumPy and SciPy; `pip install . mujoco` from the repository root installs everything the CI job uses
+(gym_electric_motor with matplotlib, MuJoCo). Isaac Lab (torch) is optional; demos without their dependency or data
+print `skipped`.
 
 ## Notation
 

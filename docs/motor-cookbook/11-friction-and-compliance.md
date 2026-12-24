@@ -22,14 +22,14 @@ start-up and in stance.
 
 Simulators and fits often replace $`\mathrm{sign}(\omega)`$ with $`\tanh(\omega/\epsilon)`$ to stay differentiable. With
 $`\epsilon`$ = 0.05 rad/s, only 76 % of the friction acts at 0.05 rad/s and 20 % at 0.01 rad/s, which is the speed range
-of a standing robot's joints. [`real2sim/sea.py`](https://github.com/waxz/robot_world/blob/main/real2sim/sea.py) uses $`\epsilon`$ = 0.05. A friction value fitted
+of a standing robot's joints. The ANYdrive SEA fit used here uses $`\epsilon`$ = 0.05. A friction value fitted
 with one $`\epsilon`$ is not the same parameter with another.
 
 ## Compliance: series-elastic actuators
 
 An SEA puts a spring of stiffness $`k`$ between gear and joint. The spring's deflection measures torque, softens impacts
 and stores energy. The price is a resonance: with the output locked, motor-side inertia $`J`$ on the spring oscillates at
-$`\sqrt{k/J}/(2\pi)`$. From this project's ANYdrive fit ([`real2sim/sea_params_anydrive_grandtour.json`](https://github.com/waxz/robot_world/blob/main/real2sim/sea_params_anydrive_grandtour.json)):
+$`\sqrt{k/J}/(2\pi)`$. From an ANYdrive fit on GrandTour recordings ([`data/anydrive/sea_params_anydrive_grandtour.json`](data/anydrive/sea_params_anydrive_grandtour.json)):
 
 | joint | $`k`$ (N m/rad) | $`J`$ motor side (kg m²) | locked-output mode |
 |---|---|---|---|
@@ -38,7 +38,7 @@ $`\sqrt{k/J}/(2\pi)`$. From this project's ANYdrive fit ([`real2sim/sea_params_a
 | KFE | 1300 | 0.0921 | 18.9 Hz |
 
 At 19–27 Hz these modes are well inside the reach of a 400 Hz joint controller and a 2.5 ms simulator step. **An
-SEA cannot be simulated as a rigid joint with a PD law** without losing this mode; [`real2sim/sea.py`](https://github.com/waxz/robot_world/blob/main/real2sim/sea.py)
+SEA cannot be simulated as a rigid joint with a PD law** without losing this mode; the SEA fit above
 models it explicitly (motor side, spring, torque controller). PACE's simpler model (armature, damping, friction,
 delay) absorbs it into effective values.
 
@@ -46,6 +46,6 @@ delay) absorbs it into effective values.
 
 | idea | project code | result |
 |---|---|---|
-| Coulomb + viscous per joint | PACE model, `pace_repro/` | identified; friction poorly determined (pilot S: 0.20 N m RMS error) |
-| SEA motor side + spring | `real2sim/sea.py` | fitted on GrandTour torque data; modes above |
-| tanh smoothing | `real2sim/sea.py` (ε = 0.05) | the parameter depends on ε; keep ε fixed across fits |
+| Coulomb + viscous per joint | PACE model (a PACE reproduction) | identified; friction poorly determined (0.20 N m RMS error with known values) |
+| SEA motor side + spring | `data/anydrive/sea_params_anydrive_grandtour.json` | fitted on GrandTour torque data; modes above |
+| tanh smoothing | the SEA fit (ε = 0.05) | the parameter depends on ε; keep ε fixed across fits |

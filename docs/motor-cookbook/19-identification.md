@@ -1,7 +1,6 @@
 # 19. Identifying an actuator
 
-*Level: advanced +. Needs: chapters 11, 14 and 17. Code: [`code/ch19_ident.py`](code/ch19_ident.py). Project:
-`pace_repro/` (robot_world, not published), [`real2sim/ident.py`](https://github.com/waxz/robot_world/blob/main/real2sim/ident.py).*
+*Level: advanced +. Needs: chapters 11, 14 and 17. Code: [`code/ch19_ident.py`](code/ch19_ident.py), [`code/ch19_real_drive.py`](code/ch19_real_drive.py).*
 
 ## Three routes
 
@@ -31,12 +30,12 @@ The correct delay stands out well above the noise, and all values are recovered 
 0.005° noise; across the profile the armature drifts from 0.0074 to 0.0086 and damping from 0.143 to 0.155. **The
 delay, armature and damping trade against each other**, and nothing in the data decides between them.
 
-## Lessons (shared with this project's own fits)
+## Lessons (shared with a PACE reproduction)
 1. **Excite above the closed-loop bandwidth** to separate delay from inertia; slow motions cannot.
 2. **A low error does not mean the parameters are right.** PACE pilot S (known true values) fitted to 0.29° with the
-   delay at 1.04 steps instead of 3 and armature off by 0.037 kg m² (`pace_reproduction_plan.md` (robot_world, not published)).
+   delay at 1.04 steps instead of 3 and armature off by 0.037 kg m².
 3. **Keep an independent check** for what trajectories cannot separate: a torque sensor, a step test that shows dead
-   time vs rise, or a bench test. Then fix what it determines and fit the rest ([`real2sim_report.md`](https://github.com/waxz/robot_world/blob/main/docs/real2sim_report.md), lessons 7 and 9).
+   time vs rise, or a bench test. Then fix what it determines and fit the rest.
 4. **Identified values are effective.** PACE's armature absorbs SEA spring dynamics and filters; its delay absorbs
    sampling, communication and the speed filter (chapter 14). Use them in the same simulator, with the same step and
    conventions, as they were fitted in.

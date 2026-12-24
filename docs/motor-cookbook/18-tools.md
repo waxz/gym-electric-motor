@@ -33,8 +33,8 @@ equations equal motorsim's at 1,000 random states (relative 1.6e-12, float round
    is added; voltage held constant in dq over a step (so angle-compensation bugs are invisible); and a **bug in 3.0.3**:
    `MechanicalLoad` shallow-copies its default initializer, so `ConstantSpeedLoad` instances share the nested `states`
    dict and a load with `omega_fixed=0` created after one with 300 rad/s runs at 300 rad/s. Workaround: pass
-   `load_initializer={"states": {"omega": w}}`. Fixed (deep copy, with regression tests) on the fork's branch
-   `fix/load-initializer-and-deps`, which also adds `examples/foc_test_bench/`.
+   `load_initializer={"states": {"omega": w}}`. Fixed (deep copy, with regression tests) in this repository, which also adds
+   `examples/foc_test_bench/`.
 
 **How to run GEM without its Gymnasium environment.** Keep gymnasium installed (an import-time dependency) but use only
 the motor object: `electrical_ode(state, u_dq, omega)` and `torque(currents)`. They are pure numpy functions of the

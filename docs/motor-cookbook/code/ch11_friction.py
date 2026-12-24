@@ -55,7 +55,7 @@ if os.path.exists(path):
     p = json.load(open(path))
     for name, k, J in zip(["HAA", "HFE", "KFE"], p["k"], p["J"]):
         f = np.sqrt(k / J) / (2 * np.pi)
-        print(f"  ANYdrive {name} (fitted in real2sim): k {k:.0f} N m/rad, motor side J {J:.4f} kg m^2 -> "
+        print(f"  ANYdrive {name} (fitted on GrandTour data): k {k:.0f} N m/rad, motor side J {J:.4f} kg m^2 -> "
               f"locked-output mode {f:.1f} Hz")
     check("the identified SEA modes lie at 15-30 Hz, within reach of a 400 Hz controller and a 2.5 ms simulator",
           all(15 < np.sqrt(k / J) / (2 * np.pi) < 30 for k, J in zip(p["k"], p["J"])))

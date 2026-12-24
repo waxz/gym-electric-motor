@@ -66,5 +66,5 @@ torque sensor; its bandwidth is limited by speed-estimate noise (chapter 7). Not
 
 | idea | project code | result |
 |---|---|---|
-| ideal PD + delay | PACE in `pace_repro/`; `IdealPD` in `real2sim/actuator.py` | PACE fit: delays of 1–4 physics steps across fits (not reliable; chapter 21) |
-| delay split (dead time vs filter) | `real2sim/ident.py`, `torque_free.py` | split unresolved; it changes touchdown timing (chapter 21) |
+| ideal PD + delay | `motorsim.pd_torque`; `cpp/` `MitController`; PACE's actuator model | PACE fits: delays of 1–4 physics steps across fits (not reliable; chapter 21) |
+| delay split (dead time vs filter) | – | not identifiable from trajectories; it changes touchdown timing (chapter 21) |

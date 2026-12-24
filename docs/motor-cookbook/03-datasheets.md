@@ -84,7 +84,7 @@ That agreement is partly circular: the sheets' speeds are themselves $`K_v V/N`$
 ![Datasheet points against the simulator's torque-speed curve for five commercial motors](figures/datasheets_vs_simulator.png)
 
 *Figure: [`code/ch03_plots.py`](code/ch03_plots.py). Blue: motorsim's full FOC drive (equal to the C++ core in the GEM
-fork) at held speeds with datasheet parameters. maxon's plateau sits below its stall torque because maxon's $`K_t`$ is
+repository) at held speeds with datasheet parameters. maxon's plateau sits below its stall torque because maxon's $`K_t`$ is
 per DC ampere ($`K_t = K_e`$) while the simulator counts peak phase amperes ($`0.866\,K_e`$). For MyActuator no peak current
 is published, so only the voltage limit is drawn.* **No sheet publishes a measured
 voltage-limited torque-speed curve**, so the high-speed part of the model is only tested against real data

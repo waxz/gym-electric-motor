@@ -1,15 +1,14 @@
 # 21. Case studies: what went wrong here
 
 *Level: all. Each case: symptom, what we believed first, the test that settled it, the truth, the lesson. Cases 1–8 come
-from this project's actuator work (sources linked); cases 9–13 from writing this book.*
+from a PACE reproduction and a GrandTour real-to-sim study of ANYmal; the others from writing this book.*
 
-## From the project
+## From a PACE reproduction and a real-to-sim study
 
 **1. Friction units in Isaac Sim 5.0.** *Symptom:* PACE's friction values and Isaac's joint friction might not mean the
 same thing. *Belief:* unclear (unitless coefficient or N m?). *Test:* gravity and motor torque off, a knee with 1 kg m²
 of armature, watch it slow down. *Truth:* N m; all five friction values agree with the prediction within 0.0001 rad/s;
-viscous damping behaves as N m s/rad. *Lesson:* check simulator units with a free-decay test before fitting
-(`pace_reproduction_plan.md` (robot_world, not published)).
+viscous damping behaves as N m s/rad. *Lesson:* check simulator units with a free-decay test before fitting.
 
 **2. The sign of the joint bias.** *Symptom:* the released code and the authors' saved ANYmal fit disagree. *Test:* for
 all 12 joints the saved bias has the opposite sign to the torque offset (largest difference 0.00025 rad), and replaying
@@ -32,7 +31,7 @@ self-collisions off → 0.51°. *Lesson:* before blaming (or crediting) an actua
 **6. Delay and armature trade.** *Symptom:* trajectory fits with free timing pick almost no lag and add armature;
 swing angles improve, swing torque gets 13–22 % worse. *Belief:* the bug explained it. *Truth:* the trade is real (also
 PACE pilot S: 0.29° with the delay at 1.04 steps instead of 3). *Lesson:* keep an independent check (torque sensor,
-step test) and fix what it determines ([`real2sim_report.md`](https://github.com/waxz/robot_world/blob/main/docs/real2sim_report.md), lessons 7 and 9; chapter 19).
+step test) and fix what it determines (chapter 19).
 
 **7. A split that trajectories cannot see.** *Symptom:* dead time + filter splits of the same total lag (0 + 8 ms vs
 7.5 + 0.5 ms) fit trajectories equally. *Truth:* they change touchdown timing (gate 81 % vs 94 %) and may matter in
@@ -91,7 +90,7 @@ voltage-saturated. *Lesson:* derive the speed envelope from $`k_t`$, pole pairs 
 finite converter kept both transistors off for the entire step after an interlocked switch. *Belief:* fix the
 comparison in the converter. *Test:* that change broke 14 existing converter tests, which assume `convert(t)` gets the
 **end** of a sub-interval. *Truth:* the physical systems passed the start time; the fix belongs in the six call sites
-(fork commit 57d0630). *Lesson:* when a fix breaks tests, find out which side of an interface holds the contract.
+(commit 57d0630). *Lesson:* when a fix breaks tests, find out which side of an interface holds the contract.
 
 **19. A three-line fix that rewrote 2,600 lines.** *Symptom:* `git diff` showed the whole file changed. *Truth:* the file
 used CRLF line endings and was read and written in text mode. *Lesson:* edit foreign repositories byte-exactly and

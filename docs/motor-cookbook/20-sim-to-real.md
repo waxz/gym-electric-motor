@@ -35,8 +35,7 @@ A physics core (envelope) with a learned residual keeps the limits right outside
 2. **The timing**: PD rate, communication delay, speed filtering (chapter 14).
 3. **Back-drivability and friction** where the policy relies on compliance.
 4. **Energy**: a copper-loss term $`(\tau/(N K_m))^2`$ per joint gives an energy reward with motor physics (PACE's
-   Eq. 12; for ANYmal the project reads $`R/(r k_i)^2 \approx 0.019`$ W/(N m)² from the paper's figure, see
-   `pace_reproduction_plan.md` (robot_world, not published)).
+   Eq. 12; for ANYmal the project reads $`R/(r k_i)^2 \approx 0.019`$ W/(N m)² from the paper's figure).
 5. **Temperature**, for long tasks (Disney's Olaf work feeds temperatures to the policy).
 
 ## Open questions (chapter 22)
@@ -49,5 +48,5 @@ A physics core (envelope) with a learned residual keeps the limits right outside
 
 | idea | project code | result |
 |---|---|---|
-| PACE vs actuator network | authors' saved ANYmal simulations, scored in `pace_reproduction_plan.md` (robot_world, not published) | against the real angles: PACE 0.91°, actuator network 1.91°, no model 11.59° (fitted data, not new motion); our replays: authors' fit 1.13°, Isaac LSTM 1.71° |
-| policy with each actuator model, cross-tested | planned 4×5 table (`pace_reproduction_plan.md` (robot_world, not published), experiment 5) | not run yet |
+| PACE vs actuator network | the PACE authors' saved ANYmal simulations, rescored | against the real angles: PACE 0.91°, actuator network 1.91°, no model 11.59° (fitted data, not new motion); our replays: authors' fit 1.13°, Isaac LSTM 1.71° |
+| policy with each actuator model, cross-tested | planned: 4 training models × 5 test models | not run yet |

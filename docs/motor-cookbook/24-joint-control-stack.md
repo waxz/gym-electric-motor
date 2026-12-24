@@ -1,9 +1,9 @@
 # 24. The joint control stack: current, position, MIT mode, impedance, compliance, force
 
-*Level: intermediate to advanced. Needs: chapters 8, 10, 11, 14. Code: the C++ core in the gym-electric-motor fork
+*Level: intermediate to advanced. Needs: chapters 8, 10, 11, 14. Code: the C++ core in this repository
 (`cpp/include/gem/joint_control.hpp`, tests in `cpp/tests/test_joint_control.cpp`, examples
 `cpp/examples/joint_control_demo.cpp` and `joint_control_traces.cpp`); figures and checks by
-[`code/ch24_joint_control.py`](code/ch24_joint_control.py) (runs inside the fork, or with `GEM_CPP_DIR`).*
+[`code/ch24_joint_control.py`](code/ch24_joint_control.py) (builds `cpp/`, or uses `GEM_CPP_DIR`).*
 
 Chapter 14 introduced joint control with a simplified drive. This chapter runs the whole stack on the FOC model: a
 20 kHz current loop, a 1 kHz joint controller, and interaction controllers above it, on one QDD joint (48 V motor, 9:1
@@ -93,6 +93,6 @@ N m s/rad it holds 5.000 N m on walls of 500, 2,000 and 10,000 N m/rad after the
 
 | idea | project code | result |
 |---|---|---|
-| MIT mode, impedance | PACE and Isaac Lab PD actuators; `real2sim/actuator.py` IdealPD (robot_world) | the policy-level torque law; checked here against theory |
-| interaction control | fork `cpp/include/gem/joint_control.hpp` | all modes checked in `test_joint_control` and here |
-| sensor delays under joint control | fork `SensorModel` delays (chapter 23) | not yet combined in a test |
+| MIT mode, impedance | `cpp/` `MitController`, `ImpedanceController`; Isaac Lab PD actuators | the policy-level torque law; checked here against theory |
+| interaction control | `cpp/include/gem/joint_control.hpp` | all modes checked in `test_joint_control` and here |
+| sensor delays under joint control | `cpp/` `SensorModel` delays (chapter 23) | not yet combined in a test |

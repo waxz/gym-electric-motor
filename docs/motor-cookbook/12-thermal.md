@@ -40,4 +40,5 @@ estimate winding temperature from such models because the sensor sits on the hou
 - Simulators rarely model heat. MuJoCo's dcmotor has a thermal state; Disney's Olaf work adds a thermal actuator model
   and gives temperatures to the policy (arXiv:2512.16705, seen in search, not read). For long missions, a thermal model
   and derating belong in the simulator; for a 20 s RL episode they usually do not.
-- This project's recordings have no winding temperatures, so nothing here is checked against our robots yet.
+- The thermal model is not yet checked against measured temperatures (the Tytan and U8 datasets include coil
+  temperatures).

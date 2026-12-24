@@ -7,7 +7,7 @@
 - **gym-electric-motor (GEM).** P. Balakrishna, G. Book, W. Kirchgässner, M. Schenke, A. Traue, O. Wallscheid,
   *gym-electric-motor (GEM): A Python toolbox for the simulation of electric drive systems*, JOSS 6(58):2498, 2021,
   [doi:10.21105/joss.02498](https://doi.org/10.21105/joss.02498). Code: [upb-lea/gym-electric-motor](https://github.com/upb-lea/gym-electric-motor),
-  fork [waxz/gym-electric-motor](https://github.com/waxz/gym-electric-motor) (identical to upstream at b474daf). RL
+  this fork: [waxz/gym-electric-motor](https://github.com/waxz/gym-electric-motor). RL
   paper: [arXiv:1910.09434](https://arxiv.org/abs/1910.09434); control paper: [IEEE 10239044](https://ieeexplore.ieee.org/document/10239044). *Checked.*
 - **MuJoCo `dcmotor` actuator.** Technical note [dcmotor.pdf](https://mujoco.readthedocs.io/en/latest/_static/dcmotor.pdf):
   stateless and stateful DC motor, current and voltage limits, gearing, cogging, LuGre friction, thermal state. Tested
@@ -17,7 +17,7 @@
 
 ## Actuators and sim-to-real
 - **PACE.** F. Bjelonic, F. Tischhauser, M. Hutter, *Towards bridging the gap: Systematic sim-to-real transfer for
-  diverse legged robots*, IJRR, [arXiv:2509.06342](https://arxiv.org/abs/2509.06342). Notes: `docs/pace_reading_note.md` (robot_world, not published). *Checked.*
+  diverse legged robots*, IJRR, [arXiv:2509.06342](https://arxiv.org/abs/2509.06342). *Checked.*
 - J. Tan et al., *Sim-to-Real: Learning Agile Locomotion For Quadruped Robots*, RSS 2018,
   [arXiv:1804.10332](https://arxiv.org/abs/1804.10332). DC motor model with back-EMF; nonlinear torque-current. *Checked (search).*
 - Y. Tao et al., *Extending the Speed Limit of Quadrupedal Locomotion via Refined Actuator Modeling and Adaptive

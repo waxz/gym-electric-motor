@@ -10,7 +10,7 @@ knowledge of the field, given as orientation and not checked here.
 | robot | typical joint actuator | why |
 |---|---|---|
 | quadrupeds (Mini Cheetah style, Unitree-type) | **QDD**: large-diameter outrunner + 6–10:1 planetary, FOC drive in the joint | back-drivable, survives impacts, current = torque |
-| ANYmal (this project's robot) | **SEA**: motor + high-ratio gear + torsion spring (ANYdrive) | torque sensing through the spring, impact protection |
+| ANYmal | **SEA**: motor + high-ratio gear + torsion spring (ANYdrive) | torque sensing through the spring, impact protection |
 | humanoids | harmonic or cycloidal rotary joints; increasingly **linear actuators** (roller or ball screws) in legs; QDD in some designs | high torque at the knee and hip, compact |
 | industrial and collaborative arms | servo motor + **harmonic drive**, joint torque sensors on cobots | precision, no backlash; torque sensors give back the transparency the gear removes |
 | hands and grippers | small brushed or BLDC motors with high-ratio gears, tendons | size; force from current or tactile sensing |
@@ -83,5 +83,5 @@ difference grows (the force scales with $`\sqrt{J_{eff}\,k_{ground}}`$).
 |---|---|---|
 | direct drive / QDD | rigid joint + armature $`N^2J_r`$ + Coulomb and viscous friction + torque limit | top speed matters → voltage envelope (ch. 17); sensorless force control → friction model (ch. 14) |
 | harmonic drive | as above, with larger friction (load- and speed-dependent) and joint stiffness | precision or vibration matters → flexspline compliance, torque ripple at 2× input frequency |
-| SEA | motor side + spring + inner torque loop as states ([`real2sim/sea.py`](https://github.com/waxz/robot_world/blob/main/real2sim/sea.py)) | always: the spring mode is in the controller's band (chapter 11) |
+| SEA | motor side + spring + inner torque loop as states (chapter 11) | always: the spring mode is in the controller's band (chapter 11) |
 | linear screw actuator | rotary motor + lead $`\ell`$: force = $`2\pi\eta\tau/\ell`$, reflected mass $`J_r(2\pi/\ell)^2`$, plus the leg linkage | the linkage makes the effective ratio vary with joint angle |

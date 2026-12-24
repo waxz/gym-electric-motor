@@ -2,7 +2,7 @@
 
 *Level: advanced to PhD. Needs: chapters 3, 8, 9, 17–19. Code: [`code/ch23_accuracy.py`](code/ch23_accuracy.py),
 [`code/ch19_real_drive.py`](code/ch19_real_drive.py), [`code/ch03_commercial.py`](code/ch03_commercial.py); the C++
-core in the GEM fork (`cpp/`). Literature and data searched 2026-12-24/25.*
+core in this repository (`cpp/`). Literature and data searched 2026-12-24/25.*
 
 ## 1. Baselines: what exists to compare against
 
@@ -14,7 +14,7 @@ core in the GEM fork (`cpp/`). Literature and data searched 2026-12-24/25.*
 | motulator, Aalto University (MIT licence, docs 0.31) | IM, SyRM, PMSM incl. **magnetic saturation** and flux maps, two-mass mechanics, converter with **dead time, DPWM, sampling delay**; continuous plant + discrete controller | "almost all control methods … tested on laboratory test benches" (controllers, not plant accuracy) | the most complete open FOC simulator; model for features we lack |
 | MuJoCo `dcmotor`, Isaac Lab `DCMotor`/`ActuatorNet` | joint-level DC equivalents and learned actuators | – | robot simulators' actuator layer (chapter 18) |
 | Simscape Electrical, PLECS | switching-level drives | vendor-validated components | not open; for power-electronics questions |
-| motorsim + gem C++ core (this project) | FOC loop, dq PMSM, abc/dq voltage hold, sensors, gear | this chapter | the simulator evaluated here |
+| motorsim + gem C++ core (this repository) | FOC loop, dq PMSM, abc/dq voltage hold, sensors, gear | this chapter | the simulator evaluated here |
 
 **Measured data and datasheets usable as baselines**
 
@@ -95,7 +95,7 @@ a substitute for it.
 ## 2b. Delays in the drive: which ones, and how to model them
 
 *Code: [`code/ch23_delays.py`](code/ch23_delays.py); `motorsim.Drive(encoder_delay=..., current_delay=...)`; in the
-GEM fork's C++ core `SensorModel::encoder_delay_steps` / `current_delay_steps`.*
+C++ core's `SensorModel::encoder_delay_steps` / `current_delay_steps`.*
 
 **Where delays sit in a drive, and what each one does**
 
@@ -179,12 +179,12 @@ sensor models ── encoder resolution and offset, current offset/gain/noise/qu
 gain (PACE single drive), or another trajectory. Report errors relative to the signal (RMSE / RMS) and in the
 frequency domain for loops (dB and degrees over the band with coherence > 0.8).
 
-## 4. Next steps for this project
+## 4. Next steps
 
 0. Done: the angle delay is modelled (`motorsim` and the C++ core) and reproduces the U8 angle within 3–4° RMS.
 1. U8 at high current: estimate R at the coil temperature from the logs (or a DC test) so that the 30–50 A angles
    become robust; then the drive's angle delay can be checked over the whole map.
 2. Fit the Tytan current loop (step 3 above) into the C++ `FocPi` parameters and run `test_foc` with the identified
-   plant; publish both as a validated example in the GEM fork.
+   plant; publish both as a validated example in `cpp/examples/`.
 3. Add flux-map saturation and an inverter voltage-error model to the C++ core (motulator shows the interfaces).
 4. Repeat on a motor we can instrument ourselves, logging synchronously inside the drive.

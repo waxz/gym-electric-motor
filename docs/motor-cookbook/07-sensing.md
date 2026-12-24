@@ -23,7 +23,7 @@ A **tracking observer** (a type-2 phase-locked loop) estimates angle and speed t
 falls to 0.017 rad/s with no steady error at constant speed. The price is lag at frequencies near its bandwidth.
 Drives use observers like this, or a low-pass filter on the difference. **This is a delay that a simulator must include
 if the robot's damping uses the drive's speed estimate.** ANYdrive logs a speed about 3 ms late
-([`real2sim/sea.py`](https://github.com/waxz/robot_world/blob/main/real2sim/sea.py), `Tv`).
+(an ANYdrive SEA fit, `Tv` in [`data/anydrive/`](data/anydrive/sea_params_anydrive_grandtour.json)).
 
 ## Which side of the gear
 
