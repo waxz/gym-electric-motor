@@ -1,0 +1,527 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sawtooth Reference Generator &mdash; gym-electric-motor 2021 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=37e646e6"></script>
+      <script src="../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Constant Reference Generator" href="const_reference_generator.html" />
+    <link rel="prev" title="Triangular Reference Generator" href="triangular_reference_generator.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            gym-electric-motor
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Gym Electric Motor Readme:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">Readme</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../readme.html#gym-electric-motor">Gym Electric Motor</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">gym-electric-motor Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../environments/environment.html">Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../environments/permex_dc/permex_dc_envs.html">Permanently Excited DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/cont_cc_permex.html">Continuous Current Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/cont_sc_permex.html">Continuous Speed Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/cont_tc_permex.html">Continuous Torque Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/finite_cc_permex.html">Finite Control Set Current Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/finite_sc_permex.html">Finite Control Set Speed Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/finite_tc_permex.html">Finite Control Set  Torque Control DC Permanently Excited Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/extex_dc/extex_dc_envs.html">Externally Excited DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/cont_cc_extex.html">Continuous Current Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/cont_sc_extex.html">Continuous Speed Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/cont_tc_extex.html">Continuous Torque Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/finite_cc_extex.html">Finite Control Set Current Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/finite_sc_extex.html">Finite Control Set Speed Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/finite_tc_extex.html">Finite Control Set  Torque Control DC Externally Excited Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/series_dc/series_dc_envs.html">Series DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/cont_cc_series.html">Continuous Current Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/cont_sc_series.html">Continuous Speed Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/cont_tc_series.html">Continuous Torque Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/finite_cc_series.html">Finite Control Set Current Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/finite_sc_series.html">Finite Control Set Speed Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/finite_tc_series.html">Finite Control Set  Torque Control Series DC Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/shunt_dc/shunt_dc_envs.html">Shunt DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/cont_cc_shunt.html">Continuous Current Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/cont_sc_shunt.html">Continuous Speed Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/cont_tc_shunt.html">Continuous Torque Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/finite_cc_shunt.html">Finite Control Set Current Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/finite_sc_shunt.html">Finite Control Set Speed Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/finite_tc_shunt.html">Finite Control Set  Torque Control Shunt DC Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/pmsm/pmsm_envs.html">Permanent Magnet Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/cont_cc_pmsm.html">Current Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/cont_sc_pmsm.html">Speed Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/cont_tc_pmsm.html">Torque Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/finite_cc_pmsm.html">Finite Control Set Current Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/finite_sc_pmsm.html">Finite Control Set Speed Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/finite_tc_pmsm.html">Finite Control Set Torque Control Permanent Magnet Synchronous Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/eesm/eesm_envs.html">Externally Excited Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/cont_cc_eesm.html">Continuous Control Set Current Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/cont_sc_eesm.html">Continuous Control Set Speed Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/cont_tc_eesm.html">Continuous Control Set Torque Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/finite_cc_eesm.html">Finite Control Set Current Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/finite_sc_eesm.html">Finite Control Set Speed Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/finite_tc_eesm.html">Finite Control Set Torque Control Externally Excited Synchronous Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/synrm/synrm_envs.html">Synchronous Reluctance Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/abccont_cc_synrm.html">Abc-Continuous Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/abccont_sc_synrm.html">Abc-Continuous Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/abccont_tc_synrm.html">Abc-Continuous Torque Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/dqcont_cc_synrm.html">Dq-Continuous Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/dqcont_sc_synrm.html">Dq-Continuous Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/dqcont_tc_synrm.html">Dq-Continuous Torque Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/finite_cc_synrm.html">Finite Control Set Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/finite_sc_synrm.html">Finite Control Set Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/finite_tc_synrm.html">Finite Control Set Torque Control Synchronous Reluctance Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/scim/scim_envs.html">Squirrel Cage Induction Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/abccont_cc_scim.html">Abc-Continuous Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/abccont_sc_scim.html">Abc-Continuous Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/abccont_tc_scim.html">Abc-Continuous Torque Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/dqcont_cc_scim.html">Dq-Continuous Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/dqcont_sc_scim.html">Dq-Continuous Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/dqcont_tc_scim.html">Dq-Continuous Torque Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/finite_cc_scim.html">Finite Control Set Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/finite_sc_scim.html">Finite Control Set Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/finite_tc_scim.html">Finite Control Set Torque Control Squirrel Cage Induction Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/dfim/dfim_envs.html">Doubly Fed Induction Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/abccont_cc_dfim.html">Abc-Continuous Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/abccont_sc_dfim.html">Abc-Continuous Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/abccont_tc_dfim.html">Abc-Continuous Torque Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/dqcont_cc_dfim.html">Dq-Continuous Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/dqcont_sc_dfim.html">Dq-Continuous Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/dqcont_tc_dfim.html">Dq-Continuous Torque Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/finite_cc_dfim.html">Finite Control Set Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/finite_sc_dfim.html">Finite Control Set Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/finite_tc_dfim.html">Finite Control Set Torque Control Doubly Fed Induction Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/sixpmsm/sixpmsm_envs.html">Six Phase Permanent Magnet Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/cont_cc_sixpmsm.html">Current Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/cont_sc_sixpmsm.html">Speed Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/cont_tc_sixpmsm.html">Torque Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/finite_cc_sixpmsm.html">Finite Control Set Current Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/finite_sc_sixpmsm.html">Finite Control Set Speed Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/finite_tc_sixpmsm.html">Finite Control Set Torque Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="reference_generator.html">Reference Generators</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="subepisoded_reference_generator.html">Subepisoded Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wiener_process_reference_generator.html">Wiener Process Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sinusoidal_reference_generator.html">Sinusoidal Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="step_reference_generator.html">Step Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="triangular_reference_generator.html">Triangular Reference Generator</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Sawtooth Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="const_reference_generator.html">Constant Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zero_reference_generator.html">Zero Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="multiple_ref_generator.html">Multiple Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="switched_reference_generator.html">Switched Reference Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reward_functions/reward_function.html">Reward Functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reward_functions/weighted_sum_of_errors.html">Weighted Sum of Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../physical_systems/physical_system.html">Physical Systems</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../physical_systems/scml_system.html">Supply Converter Motor Load System (SCML)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../physical_systems/converters/converter.html">Power Electronic Converters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/converters/1QC.html">One Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/converters/2QC.html">Two Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/converters/4QC.html">Four Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/converters/B6C.html">Three Phase Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/converters/DoubleConv.html">Multi Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/converters/NoConv.html">No Converter</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../physical_systems/mechanical_loads/mechanical_load.html">Mechanical Loads</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/mechanical_loads/polystatic.html">Polynomial Static Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/mechanical_loads/const_speed_load.html">Constant Speed Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/mechanical_loads/ext_speed_load.html">External Speed Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/mechanical_loads/ornstein_uhlenbeck_load.html">Ornstein Uhlenbeck Load</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../physical_systems/noise_generators/noise_generator.html">Noise Generators</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/noise_generators/gaussian_white_noise.html">Gaussian White Noise Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../physical_systems/electric_motors/electric_motor.html">Electric Motors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/permex.html">Permanently Excited DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/extex.html">Externally Excited DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/series.html">DC Series Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/shunt.html">DC Shunt Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/pmsm.html">Permanent Magnet Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/eesm.html">Externally Excited Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/synrm.html">Synchronous Reluctance Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/scim.html">Squirrel Cage Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/dfim.html">Doubly Fed Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/dc_base.html">Base DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/three_phase_base.html">Base Three Phase Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/synchronous_base.html">Base Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/induction_base.html">Base Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/sixphase_base.html">Base Six Phase Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/sixphase_pmsm.html">Six Phase Permanent Magnet Synchronous Motor</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../physical_systems/voltage_supplies/voltage_supply.html">Voltage Supplies</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/voltage_supplies/ideal_voltage_supply.html">Ideal Voltage Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/voltage_supplies/rc_voltage_supply.html">RC Voltage Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/voltage_supplies/ac_1_phase_supply.html">AC 1 Phase Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/voltage_supplies/ac_3_phase_supply.html">AC 3 Phase Supply</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../physical_systems/ode_solvers/ode_solver.html">ODE-Solvers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/ode_solvers/euler.html">Euler Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/ode_solvers/scipy_solve_ivp.html">scipy.integrate.solve_ivp Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/ode_solvers/scipy_ode.html">scipy.integrate.ode Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/ode_solvers/scipy_odeint.html">scipy.integrate.odeint Solver</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../visualizations/visualization.html">Visualization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../visualizations/motor_dashboard.html">Motor Dashboard</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/action_plot.html">Action Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/cumulative_constraint_violation_plot.html">Cumulative Constraint Violation Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/episode_length_plot.html">Episode Length Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/episode_plots.html">Episode Plot (Abstract)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/mean_episode_reward_plot.html">Mean Episode Reward Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/reward_plot.html">Reward Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/state_plot.html">State Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/step_plot.html">Step Plot (Abstract)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/time_plot.html">Time Plot (Abstract)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../visualizations/console_printer.html">Console Printer</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../constraint_monitor.html">Constraint Monitor</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../constraints/constraint.html">Constraint Base Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../constraints/limit_constraint.html">Limit Constraint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../constraints/squared_constraint.html">Squared Constraint</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../core.html">Core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">Utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../callbacks.html">Callbacks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../random_component.html">Random Component</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">GEM-Control Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../parts_gc/usage_guide/usage_guides.html">Usage Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../parts_gc/api_documentation/gem_control.html">GEM Control API Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/stages/stages.html">Stages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/base_controller.html">Base Controller</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/p_controller.html">P Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/i_controller.html">I Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/pi_controller.html">PI Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/pid_controller.html">PID Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/three_point_controller.html">Three Point Controller</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/operation_point_selection.html">Operation Point Selection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/permex_dc_ops.html">Permanent Magnet Exited DC Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/exter_dc_ops.html">External Exited DC Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/series_dc_ops.html">Series DC Motor Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/shunt_dc_ops.html">Shunt DC Motor Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/foc_ops.html">Field Oriented Controller Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/pmsm_ops.html">PMSM Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/eesm_ops.html">EESM Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/scim_ops.html">SCIM Operation Point Selection</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/clipping_stage.html">Clipping Stages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/absolute_clipping_stage.html">Absolute Clipping Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/combined_clipping_stages.html">Combined Clipping Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/squared_clipping_stage.html">Squared Clipping Stage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/abc_transformation.html">ABC Transformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/anti_windup.html">Anti Windup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward.html">EMF Feedforward</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward_ind.html">EMF Feedforward IM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward_eesm.html">EMF Feedforward EESM</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/input_stage.html">Input Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/cont_output_stage.html">Continous Output Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/disc_output_stage.html">Discrete Output Stage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/block_diagrams/block_diagrams.html">Block Diagrams</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/block_diagrams/block_diagram.html">Block Diagram</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/pi_current_controller.html">PI Current Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/torque_controller.html">Torque Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/pi_speed_controller.html">PI Speed Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/mpc_current_controller.html">Finite-Control-Set Model Predictive Control (FCS-MPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/gem_adapter.html">GEM Adapter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/reference_plotter.html">Reference Plotter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/gem_controllers.html">GEM Controllers</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">gym-electric-motor</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="reference_generator.html">Reference Generators</a></li>
+      <li class="breadcrumb-item active">Sawtooth Reference Generator</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/parts_gem/reference_generators/sawtooth_reference_generator.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sawtooth-reference-generator">
+<h1>Sawtooth Reference Generator<a class="headerlink" href="#sawtooth-reference-generator" title="Link to this heading"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="gym_electric_motor.reference_generators.SawtoothReferenceGenerator">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gym_electric_motor.reference_generators.</span></span><span class="sig-name descname"><span class="pre">SawtoothReferenceGenerator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amplitude_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1,</span> <span class="pre">10)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/reference_generators/sawtooth_reference_generator.html#SawtoothReferenceGenerator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.reference_generators.SawtoothReferenceGenerator" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="subepisoded_reference_generator.html#gym_electric_motor.reference_generators.subepisoded_reference_generator.SubepisodedReferenceGenerator" title="gym_electric_motor.reference_generators.subepisoded_reference_generator.SubepisodedReferenceGenerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">SubepisodedReferenceGenerator</span></code></a></p>
+<blockquote>
+<div><p>Reference Generator that generates a Sawtooth wave with a random amplitude, frequency, phase and offset.</p>
+</div></blockquote>
+<p>The reference is generated for a certain length and then new parameters are drawn uniformly from a selectable range.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>amplitude_range</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – Lower and upper limit for the amplitude.</p></li>
+<li><p><strong>frequency_range</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – Lower and upper limit for the frequency.</p></li>
+<li><p><strong>offset_range</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>,</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – Lower and upper limit for the offset</p></li>
+<li><p><strong>kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) – Arguments passed to the superclass SubepisodedReferenceGenerator .</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.reference_generators.SawtoothReferenceGenerator.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.reference_generators.SawtoothReferenceGenerator.close" title="Link to this definition"></a></dt>
+<dd><p>Called by the environment, when the environment is deleted to close files, store logs, etc.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.reference_generators.SawtoothReferenceGenerator.get_reference">
+<span class="sig-name descname"><span class="pre">get_reference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.reference_generators.SawtoothReferenceGenerator.get_reference" title="Link to this definition"></a></dt>
+<dd><p>Returns the reference array of the current time step.</p>
+<p>The reference array needs to be in the same shape as the state variables. For referenced states the reference
+value is passed. For unreferenced states a default value (e.g. Zero) can be set in the reference array.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state</strong> (<em>ndarray</em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – Current state array of the environment.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Current reference array.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray(<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>))</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.reference_generators.SawtoothReferenceGenerator.get_reference_observation">
+<span class="sig-name descname"><span class="pre">get_reference_observation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.reference_generators.SawtoothReferenceGenerator.get_reference_observation" title="Link to this definition"></a></dt>
+<dd><p>Returns the reference observation for the next time step. This observation needs to fit in the reference space.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state</strong> (<em>ndarray</em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – Current state array of the environment.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Observation for the next reference time step.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>value in reference_space</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.reference_generators.SawtoothReferenceGenerator.next_generator">
+<span class="sig-name descname"><span class="pre">next_generator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.reference_generators.SawtoothReferenceGenerator.next_generator" title="Link to this definition"></a></dt>
+<dd><p>Sets a new reference generator for a new episode.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.reference_generators.SawtoothReferenceGenerator.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">initial_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_reference</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.reference_generators.SawtoothReferenceGenerator.reset" title="Link to this definition"></a></dt>
+<dd><p>The references are reset. If an initial reference is passed, this value will be the first reference value of
+the next episode. Otherwise it will be 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>initial_state</strong> (<em>ndarray</em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – The initial state of the physical system.</p></li>
+<li><p><strong>initial_reference</strong> (<em>ndarray</em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – (Optional) The first reference value.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>initial reference array.
+initial_reference_observation(element of reference_space): An initial observation of the next reference.
+trajectory(None): No initial trajectory is passed.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>initial_reference(ndarray(<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>))</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.reference_generators.SawtoothReferenceGenerator.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.reference_generators.SawtoothReferenceGenerator.seed" title="Link to this definition"></a></dt>
+<dd><p>The function to set the seed.</p>
+<p>This function is called by within the global seed call of the environment. The environment passes the sub-seed
+to this component that is generated based on the source-seed of the env.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>seed</strong> (<em>(</em><em>np.random.SeedSequence</em><em>, </em><em>None</em><em>)</em>) – Seed sequence to derive new seeds and reference generators at every
+episode start. Default: None (a new SeedSequence is generated).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list containing all seeds within this RandomComponent. In general, this list has length 1.
+If the RandomComponent holds further RandomComponent instances, the list has to contain also these
+entropies. The entropy of this instance has to be placed always at first place.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List(<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.reference_generators.SawtoothReferenceGenerator.set_modules">
+<span class="sig-name descname"><span class="pre">set_modules</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">physical_system</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/reference_generators/sawtooth_reference_generator.html#SawtoothReferenceGenerator.set_modules"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.reference_generators.SawtoothReferenceGenerator.set_modules" title="Link to this definition"></a></dt>
+<dd><p>Announcement of the PhysicalSystem to the ReferenceGenerator.</p>
+<p>In subclasses, store all important information from the physical system to the ReferenceGenerator here.
+The environment announces the physical system to the ReferenceGenerator during its initialization.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>physical_system</strong> (<a class="reference internal" href="../physical_systems/physical_system.html#gym_electric_motor.core.PhysicalSystem" title="gym_electric_motor.core.PhysicalSystem"><em>PhysicalSystem</em></a>) – The physical system of the environment.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.reference_generators.SawtoothReferenceGenerator.random_generator">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">random_generator</span></span><a class="headerlink" href="#gym_electric_motor.reference_generators.SawtoothReferenceGenerator.random_generator" title="Link to this definition"></a></dt>
+<dd><p>The random generator that has to be used to draw the random numbers.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.reference_generators.SawtoothReferenceGenerator.reference_names">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reference_names</span></span><a class="headerlink" href="#gym_electric_motor.reference_generators.SawtoothReferenceGenerator.reference_names" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+reference_names(list(str)): A list containing all names of the referenced states in the reference
+observation.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.reference_generators.SawtoothReferenceGenerator.referenced_states">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">referenced_states</span></span><a class="headerlink" href="#gym_electric_motor.reference_generators.SawtoothReferenceGenerator.referenced_states" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(bool): Boolean-Array with the length of the state_variables indicating which states are referenced.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.reference_generators.SawtoothReferenceGenerator.seed_sequence">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">seed_sequence</span></span><a class="headerlink" href="#gym_electric_motor.reference_generators.SawtoothReferenceGenerator.seed_sequence" title="Link to this definition"></a></dt>
+<dd><p>The base seed sequence that generates the sub generators and sub seeds at every environment reset.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="triangular_reference_generator.html" class="btn btn-neutral float-left" title="Triangular Reference Generator" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="const_reference_generator.html" class="btn btn-neutral float-right" title="Constant Reference Generator" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, Praneeth Balakrishna, Gerrit Book, Felix Book, Darius Jakobeit, Wilhelm Kirchgässner, Maximilian Schenke, Arne Traue, Oliver Wallscheid.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

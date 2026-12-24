@@ -1,0 +1,792 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gym_electric_motor.visualization.motor_dashboard &mdash; gym-electric-motor 2021 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=37e646e6"></script>
+      <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            gym-electric-motor
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Gym Electric Motor Readme:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gem/readme.html">Readme</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gem/readme.html#gym-electric-motor">Gym Electric Motor</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">gym-electric-motor Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gem/environments/environment.html">Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/environments/permex_dc/permex_dc_envs.html">Permanently Excited DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/permex_dc/cont_cc_permex.html">Continuous Current Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/permex_dc/cont_sc_permex.html">Continuous Speed Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/permex_dc/cont_tc_permex.html">Continuous Torque Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/permex_dc/finite_cc_permex.html">Finite Control Set Current Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/permex_dc/finite_sc_permex.html">Finite Control Set Speed Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/permex_dc/finite_tc_permex.html">Finite Control Set  Torque Control DC Permanently Excited Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/environments/extex_dc/extex_dc_envs.html">Externally Excited DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/extex_dc/cont_cc_extex.html">Continuous Current Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/extex_dc/cont_sc_extex.html">Continuous Speed Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/extex_dc/cont_tc_extex.html">Continuous Torque Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/extex_dc/finite_cc_extex.html">Finite Control Set Current Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/extex_dc/finite_sc_extex.html">Finite Control Set Speed Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/extex_dc/finite_tc_extex.html">Finite Control Set  Torque Control DC Externally Excited Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/environments/series_dc/series_dc_envs.html">Series DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/series_dc/cont_cc_series.html">Continuous Current Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/series_dc/cont_sc_series.html">Continuous Speed Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/series_dc/cont_tc_series.html">Continuous Torque Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/series_dc/finite_cc_series.html">Finite Control Set Current Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/series_dc/finite_sc_series.html">Finite Control Set Speed Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/series_dc/finite_tc_series.html">Finite Control Set  Torque Control Series DC Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/environments/shunt_dc/shunt_dc_envs.html">Shunt DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/shunt_dc/cont_cc_shunt.html">Continuous Current Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/shunt_dc/cont_sc_shunt.html">Continuous Speed Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/shunt_dc/cont_tc_shunt.html">Continuous Torque Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/shunt_dc/finite_cc_shunt.html">Finite Control Set Current Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/shunt_dc/finite_sc_shunt.html">Finite Control Set Speed Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/shunt_dc/finite_tc_shunt.html">Finite Control Set  Torque Control Shunt DC Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/environments/pmsm/pmsm_envs.html">Permanent Magnet Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/pmsm/cont_cc_pmsm.html">Current Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/pmsm/cont_sc_pmsm.html">Speed Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/pmsm/cont_tc_pmsm.html">Torque Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/pmsm/finite_cc_pmsm.html">Finite Control Set Current Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/pmsm/finite_sc_pmsm.html">Finite Control Set Speed Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/pmsm/finite_tc_pmsm.html">Finite Control Set Torque Control Permanent Magnet Synchronous Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/environments/eesm/eesm_envs.html">Externally Excited Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/eesm/cont_cc_eesm.html">Continuous Control Set Current Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/eesm/cont_sc_eesm.html">Continuous Control Set Speed Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/eesm/cont_tc_eesm.html">Continuous Control Set Torque Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/eesm/finite_cc_eesm.html">Finite Control Set Current Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/eesm/finite_sc_eesm.html">Finite Control Set Speed Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/eesm/finite_tc_eesm.html">Finite Control Set Torque Control Externally Excited Synchronous Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/environments/synrm/synrm_envs.html">Synchronous Reluctance Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/synrm/abccont_cc_synrm.html">Abc-Continuous Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/synrm/abccont_sc_synrm.html">Abc-Continuous Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/synrm/abccont_tc_synrm.html">Abc-Continuous Torque Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/synrm/dqcont_cc_synrm.html">Dq-Continuous Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/synrm/dqcont_sc_synrm.html">Dq-Continuous Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/synrm/dqcont_tc_synrm.html">Dq-Continuous Torque Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/synrm/finite_cc_synrm.html">Finite Control Set Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/synrm/finite_sc_synrm.html">Finite Control Set Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/synrm/finite_tc_synrm.html">Finite Control Set Torque Control Synchronous Reluctance Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/environments/scim/scim_envs.html">Squirrel Cage Induction Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/scim/abccont_cc_scim.html">Abc-Continuous Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/scim/abccont_sc_scim.html">Abc-Continuous Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/scim/abccont_tc_scim.html">Abc-Continuous Torque Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/scim/dqcont_cc_scim.html">Dq-Continuous Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/scim/dqcont_sc_scim.html">Dq-Continuous Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/scim/dqcont_tc_scim.html">Dq-Continuous Torque Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/scim/finite_cc_scim.html">Finite Control Set Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/scim/finite_sc_scim.html">Finite Control Set Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/scim/finite_tc_scim.html">Finite Control Set Torque Control Squirrel Cage Induction Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/environments/dfim/dfim_envs.html">Doubly Fed Induction Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/dfim/abccont_cc_dfim.html">Abc-Continuous Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/dfim/abccont_sc_dfim.html">Abc-Continuous Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/dfim/abccont_tc_dfim.html">Abc-Continuous Torque Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/dfim/dqcont_cc_dfim.html">Dq-Continuous Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/dfim/dqcont_sc_dfim.html">Dq-Continuous Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/dfim/dqcont_tc_dfim.html">Dq-Continuous Torque Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/dfim/finite_cc_dfim.html">Finite Control Set Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/dfim/finite_sc_dfim.html">Finite Control Set Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/dfim/finite_tc_dfim.html">Finite Control Set Torque Control Doubly Fed Induction Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/environments/sixpmsm/sixpmsm_envs.html">Six Phase Permanent Magnet Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/sixpmsm/cont_cc_sixpmsm.html">Current Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/sixpmsm/cont_sc_sixpmsm.html">Speed Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/sixpmsm/cont_tc_sixpmsm.html">Torque Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/sixpmsm/finite_cc_sixpmsm.html">Finite Control Set Current Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/sixpmsm/finite_sc_sixpmsm.html">Finite Control Set Speed Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/environments/sixpmsm/finite_tc_sixpmsm.html">Finite Control Set Torque Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gem/reference_generators/reference_generator.html">Reference Generators</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/reference_generators/subepisoded_reference_generator.html">Subepisoded Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/reference_generators/wiener_process_reference_generator.html">Wiener Process Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/reference_generators/sinusoidal_reference_generator.html">Sinusoidal Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/reference_generators/step_reference_generator.html">Step Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/reference_generators/triangular_reference_generator.html">Triangular Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/reference_generators/sawtooth_reference_generator.html">Sawtooth Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/reference_generators/const_reference_generator.html">Constant Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/reference_generators/zero_reference_generator.html">Zero Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/reference_generators/multiple_ref_generator.html">Multiple Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/reference_generators/switched_reference_generator.html">Switched Reference Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gem/reward_functions/reward_function.html">Reward Functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/reward_functions/weighted_sum_of_errors.html">Weighted Sum of Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gem/physical_systems/physical_system.html">Physical Systems</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/physical_systems/scml_system.html">Supply Converter Motor Load System (SCML)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/physical_systems/converters/converter.html">Power Electronic Converters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/converters/1QC.html">One Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/converters/2QC.html">Two Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/converters/4QC.html">Four Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/converters/B6C.html">Three Phase Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/converters/DoubleConv.html">Multi Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/converters/NoConv.html">No Converter</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/physical_systems/mechanical_loads/mechanical_load.html">Mechanical Loads</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/mechanical_loads/polystatic.html">Polynomial Static Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/mechanical_loads/const_speed_load.html">Constant Speed Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/mechanical_loads/ext_speed_load.html">External Speed Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/mechanical_loads/ornstein_uhlenbeck_load.html">Ornstein Uhlenbeck Load</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/physical_systems/noise_generators/noise_generator.html">Noise Generators</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/noise_generators/gaussian_white_noise.html">Gaussian White Noise Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/electric_motor.html">Electric Motors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/permex.html">Permanently Excited DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/extex.html">Externally Excited DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/series.html">DC Series Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/shunt.html">DC Shunt Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/pmsm.html">Permanent Magnet Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/eesm.html">Externally Excited Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/synrm.html">Synchronous Reluctance Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/scim.html">Squirrel Cage Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/dfim.html">Doubly Fed Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/dc_base.html">Base DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/three_phase_base.html">Base Three Phase Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/synchronous_base.html">Base Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/induction_base.html">Base Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/sixphase_base.html">Base Six Phase Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/electric_motors/sixphase_pmsm.html">Six Phase Permanent Magnet Synchronous Motor</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/physical_systems/voltage_supplies/voltage_supply.html">Voltage Supplies</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/voltage_supplies/ideal_voltage_supply.html">Ideal Voltage Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/voltage_supplies/rc_voltage_supply.html">RC Voltage Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/voltage_supplies/ac_1_phase_supply.html">AC 1 Phase Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/voltage_supplies/ac_3_phase_supply.html">AC 3 Phase Supply</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/physical_systems/ode_solvers/ode_solver.html">ODE-Solvers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/ode_solvers/euler.html">Euler Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/ode_solvers/scipy_solve_ivp.html">scipy.integrate.solve_ivp Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/ode_solvers/scipy_ode.html">scipy.integrate.ode Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gem/physical_systems/ode_solvers/scipy_odeint.html">scipy.integrate.odeint Solver</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gem/visualizations/visualization.html">Visualization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/visualizations/motor_dashboard.html">Motor Dashboard</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/visualizations/motor_dashboard_plots/action_plot.html">Action Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/visualizations/motor_dashboard_plots/cumulative_constraint_violation_plot.html">Cumulative Constraint Violation Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/visualizations/motor_dashboard_plots/episode_length_plot.html">Episode Length Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/visualizations/motor_dashboard_plots/episode_plots.html">Episode Plot (Abstract)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/visualizations/motor_dashboard_plots/mean_episode_reward_plot.html">Mean Episode Reward Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/visualizations/motor_dashboard_plots/reward_plot.html">Reward Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/visualizations/motor_dashboard_plots/state_plot.html">State Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/visualizations/motor_dashboard_plots/step_plot.html">Step Plot (Abstract)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gem/visualizations/motor_dashboard_plots/time_plot.html">Time Plot (Abstract)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/visualizations/console_printer.html">Console Printer</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gem/constraint_monitor.html">Constraint Monitor</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/constraints/constraint.html">Constraint Base Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/constraints/limit_constraint.html">Limit Constraint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gem/constraints/squared_constraint.html">Squared Constraint</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gem/core.html">Core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gem/utils.html">Utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gem/callbacks.html">Callbacks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gem/random_component.html">Random Component</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">GEM-Control Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gc/usage_guide/usage_guides.html">Usage Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../parts_gc/api_documentation/gem_control.html">GEM Control API Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/stages.html">Stages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/base_controllers/base_controller.html">Base Controller</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/base_controllers/p_controller.html">P Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/base_controllers/i_controller.html">I Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/base_controllers/pi_controller.html">PI Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/base_controllers/pid_controller.html">PID Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/base_controllers/three_point_controller.html">Three Point Controller</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/operation_point_selection/operation_point_selection.html">Operation Point Selection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/operation_point_selection/permex_dc_ops.html">Permanent Magnet Exited DC Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/operation_point_selection/exter_dc_ops.html">External Exited DC Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/operation_point_selection/series_dc_ops.html">Series DC Motor Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/operation_point_selection/shunt_dc_ops.html">Shunt DC Motor Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/operation_point_selection/foc_ops.html">Field Oriented Controller Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/operation_point_selection/pmsm_ops.html">PMSM Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/operation_point_selection/eesm_ops.html">EESM Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/operation_point_selection/scim_ops.html">SCIM Operation Point Selection</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/clipping_stages/clipping_stage.html">Clipping Stages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/clipping_stages/absolute_clipping_stage.html">Absolute Clipping Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/clipping_stages/combined_clipping_stages.html">Combined Clipping Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/clipping_stages/squared_clipping_stage.html">Squared Clipping Stage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/abc_transformation.html">ABC Transformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/anti_windup.html">Anti Windup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward.html">EMF Feedforward</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward_ind.html">EMF Feedforward IM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward_eesm.html">EMF Feedforward EESM</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/input_stage.html">Input Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/cont_output_stage.html">Continous Output Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gc/api_documentation/stages/disc_output_stage.html">Discrete Output Stage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gc/api_documentation/block_diagrams/block_diagrams.html">Block Diagrams</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../parts_gc/api_documentation/block_diagrams/block_diagram.html">Block Diagram</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gc/api_documentation/pi_current_controller.html">PI Current Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gc/api_documentation/torque_controller.html">Torque Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gc/api_documentation/pi_speed_controller.html">PI Speed Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gc/api_documentation/mpc_current_controller.html">Finite-Control-Set Model Predictive Control (FCS-MPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gc/api_documentation/gem_adapter.html">GEM Adapter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gc/api_documentation/reference_plotter.html">Reference Plotter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gc/api_documentation/utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../parts_gc/api_documentation/gem_controllers.html">GEM Controllers</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">gym-electric-motor</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">gym_electric_motor.visualization.motor_dashboard</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for gym_electric_motor.visualization.motor_dashboard</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">gymnasium</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">gym_electric_motor.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElectricMotorVisualization</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.motor_dashboard_plots</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActionPlot</span><span class="p">,</span> <span class="n">EpisodePlot</span><span class="p">,</span> <span class="n">RewardPlot</span><span class="p">,</span> <span class="n">StatePlot</span><span class="p">,</span> <span class="n">StepPlot</span><span class="p">,</span> <span class="n">TimePlot</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.render_modes</span><span class="w"> </span><span class="kn">import</span> <span class="n">RenderMode</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MotorDashboardLegacy</span><span class="p">(</span><span class="n">ElectricMotorVisualization</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A dashboard to plot the GEM states into graphs.</span>
+
+<span class="sd">    Every MotorDashboard consists of multiple MotorDashboardPlots that are each responsible for the plots in a single</span>
+<span class="sd">    matplotlib axis.</span>
+
+<span class="sd">    It handles three different types of plots: The TimePlot, EpisodePlot and StepPlot which especially differ in</span>
+<span class="sd">    their x-Axis. The time plots plot every step and have got the time on the x-Axis. The EpisodicPlots plot statistics</span>
+<span class="sd">    over the episodes (e.g. mean reward per step in each episode). The episode number is on their x-Axis. The</span>
+<span class="sd">    StepPlots plot statistics over the last taken steps (e.g. mean reward over the last 1000 steps) and their x-Axis</span>
+<span class="sd">    are the cumulative number of steps.</span>
+
+<span class="sd">    The StepPlots, EpisodicPlots and TimePlots each are plotted into three separate figures.</span>
+
+<span class="sd">    The most common TimePlots (i.e to plot the states, actions and rewards) can be plotted by just passing the</span>
+<span class="sd">    corresponding arguments in the constructor. Additional plots (e.g. the MeanEpisodeRewardPlot) have to be</span>
+<span class="sd">    initialized manually and passed to the constructor.</span>
+
+<span class="sd">    Furthermore, completely custom plots can be defined. They have to derive from the TimePlot, EpisodePlot or</span>
+<span class="sd">    StepPlot base classes.</span>
+<span class="sd">    """</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_interval</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Number of steps until the visualization is updated"""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_interval</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">state_plots</span><span class="o">=</span><span class="p">(),</span>
+        <span class="n">action_plots</span><span class="o">=</span><span class="p">(),</span>
+        <span class="n">reward_plot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">additional_plots</span><span class="o">=</span><span class="p">(),</span>
+        <span class="n">update_interval</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+        <span class="n">time_plot_width</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span>
+        <span class="n">style</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">scale_plots</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Args:</span>
+<span class="sd">            state_plots('all'/iterable(str)): An iterable of state names to be shown. If 'all' all states will be shown.</span>
+<span class="sd">                Default: () (no plotted states)</span>
+<span class="sd">            action_plots('all'/iterable(int)): If action_plots='all', all actions will be plotted. If more than one</span>
+<span class="sd">                action can be applied on the environment it can be selected by its index.</span>
+<span class="sd">                Default: () (no plotted actions).</span>
+<span class="sd">            reward_plot(boolean): Select if the current reward is to be plotted. Default: False</span>
+<span class="sd">            additional_plots(iterable((TimePlot/EpisodePlot/StepPlot))): Additional already instantiated plots</span>
+<span class="sd">                to be shown on the dashboard</span>
+<span class="sd">            update_interval(int &gt; 0): Amount of steps after which the plots are updated. Updating each step reduces the</span>
+<span class="sd">                performance drastically. Default: 1000</span>
+<span class="sd">            time_plot_width(int &gt; 0): Width of the step plots in steps. Default: 10000 steps</span>
+<span class="sd">                (1 second for continuously controlled environments / 0.1 second for discretely controlled environments)</span>
+<span class="sd">            style(string): Select one of the matplotlib-styles. e.g. "dark-background".</span>
+<span class="sd">                Default: None (the already selected style)</span>
+<span class="sd">        """</span>
+        <span class="c1"># Basic assertions</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">reward_plot</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">ap</span><span class="p">,</span> <span class="p">(</span><span class="n">TimePlot</span><span class="p">,</span> <span class="n">EpisodePlot</span><span class="p">,</span> <span class="n">StepPlot</span><span class="p">))</span> <span class="k">for</span> <span class="n">ap</span> <span class="ow">in</span> <span class="n">additional_plots</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">type</span><span class="p">(</span><span class="n">update_interval</span><span class="p">)</span> <span class="ow">in</span> <span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="n">update_interval</span> <span class="o">&gt;</span> <span class="mi">0</span>
+        <span class="k">assert</span> <span class="nb">type</span><span class="p">(</span><span class="n">time_plot_width</span><span class="p">)</span> <span class="ow">in</span> <span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="n">time_plot_width</span> <span class="o">&gt;</span> <span class="mi">0</span>
+        <span class="k">assert</span> <span class="n">style</span> <span class="ow">in</span> <span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">available</span> <span class="ow">or</span> <span class="n">style</span> <span class="ow">is</span> <span class="kc">None</span>
+
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+        <span class="c1"># Select the matplotlib style</span>
+        <span class="k">if</span> <span class="n">style</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">style</span><span class="p">)</span>
+        <span class="c1"># List of the opened figures</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_figures</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="c1"># The figures to be opened for the step plots, episodic plots and step plots</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_time_plot_figure</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plot_figure</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_step_plot_figure</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># Store the input data</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_state_plots</span> <span class="o">=</span> <span class="n">state_plots</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_action_plots</span> <span class="o">=</span> <span class="n">action_plots</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_reward_plot</span> <span class="o">=</span> <span class="n">reward_plot</span>
+
+        <span class="c1"># Separate the additional plots into StepPlots, EpisodicPlots and StepPlots</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_custom_time_plots</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">additional_plots</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">TimePlot</span><span class="p">)]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plots</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">additional_plots</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">EpisodePlot</span><span class="p">)]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_step_plots</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">additional_plots</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">StepPlot</span><span class="p">)]</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_update_interval</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">update_interval</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_time_plot_width</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">time_plot_width</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_plots</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_k</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_update_render</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="c1"># self._scale_plots = scale_plots</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_reset_begin</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Called before the environment is reset. All subplots are reset."""</span>
+        <span class="k">for</span> <span class="n">plot</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plots</span><span class="p">:</span>
+            <span class="n">plot</span><span class="o">.</span><span class="n">on_reset_begin</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_reset_end</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">reference</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Called after the environment is reset. The initial data is passed.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            state(array(float)): The initial state :math:`s_0`.</span>
+<span class="sd">            reference(array(float)): The initial reference for the first time step :math:`s^*_0`.</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">plot</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plots</span><span class="p">:</span>
+            <span class="n">plot</span><span class="o">.</span><span class="n">on_reset_end</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_step_begin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">action</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The information about the last environmental step is passed.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            k(int): The current episode step.</span>
+<span class="sd">            action(ndarray(float) / int): The taken action :math:`a_k`.</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">plot</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plots</span><span class="p">:</span>
+            <span class="n">plot</span><span class="o">.</span><span class="n">on_step_begin</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">action</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_step_end</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">terminated</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The information after the step is passed</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            k(int): The current episode step</span>
+<span class="sd">            state(array(float)): The state of the env after the step :math:`s_k`.</span>
+<span class="sd">            reference(array(float)): The reference corresponding to the state :math:`s^*_k`.</span>
+<span class="sd">            reward(float): The reward that has been received for the last action that lead to the current state</span>
+<span class="sd">                :math:`r_{k}`.</span>
+<span class="sd">            terminated(bool): Flag, that indicates, if the last action lead to a terminal state :math:`t_{k}`.</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">plot</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plots</span><span class="p">:</span>
+            <span class="n">plot</span><span class="o">.</span><span class="n">on_step_end</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">terminated</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_k</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_k</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_interval</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update_render</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Updates the plots every *update cycle* calls of this method."""</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="ow">not</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_time_plot_figure</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plot_figure</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_step_plot_figure</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_plots</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+        <span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_update_render</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update_render</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_env</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">env</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Called during initialization of the environment to interconnect all modules. State names, references,...</span>
+<span class="sd">        might be saved here for later processing</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            env(ElectricMotorEnvironment): The environment.</span>
+<span class="sd">        """</span>
+        <span class="n">state_names</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">physical_system</span><span class="o">.</span><span class="n">state_names</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state_plots</span> <span class="o">==</span> <span class="s2">"all"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_state_plots</span> <span class="o">=</span> <span class="n">state_names</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_action_plots</span> <span class="o">==</span> <span class="s2">"all"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="p">)</span> <span class="ow">is</span> <span class="n">gymnasium</span><span class="o">.</span><span class="n">spaces</span><span class="o">.</span><span class="n">Discrete</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_action_plots</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">elif</span> <span class="nb">type</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span>
+                <span class="n">gymnasium</span><span class="o">.</span><span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">,</span>
+                <span class="n">gymnasium</span><span class="o">.</span><span class="n">spaces</span><span class="o">.</span><span class="n">MultiDiscrete</span><span class="p">,</span>
+            <span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_action_plots</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_state_plots</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">state</span> <span class="ow">in</span> <span class="n">state_names</span> <span class="k">for</span> <span class="n">state</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state_plots</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">state</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_state_plots</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">StatePlot</span><span class="p">(</span><span class="n">state</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_action_plots</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="nb">type</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span>
+                <span class="n">gymnasium</span><span class="o">.</span><span class="n">spaces</span><span class="o">.</span><span class="n">Box</span><span class="p">,</span>
+                <span class="n">gymnasium</span><span class="o">.</span><span class="n">spaces</span><span class="o">.</span><span class="n">Discrete</span><span class="p">,</span>
+                <span class="n">gymnasium</span><span class="o">.</span><span class="n">spaces</span><span class="o">.</span><span class="n">MultiDiscrete</span><span class="p">,</span>
+            <span class="p">),</span> <span class="sa">f</span><span class="s2">"Action space of type </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">action_space</span><span class="p">)</span><span class="si">}</span><span class="s2"> not supported for plotting."</span>
+            <span class="k">for</span> <span class="n">action</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_action_plots</span><span class="p">:</span>
+                <span class="n">ap</span> <span class="o">=</span> <span class="n">ActionPlot</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ap</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_reward_plot</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_reward_plot</span> <span class="o">=</span> <span class="n">RewardPlot</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_reward_plot</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_custom_time_plots</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_plots</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plots</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_step_plots</span>
+
+        <span class="k">for</span> <span class="n">time_plot</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span><span class="p">:</span>
+            <span class="n">time_plot</span><span class="o">.</span><span class="n">set_width</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_time_plot_width</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">plot</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plots</span><span class="p">:</span>
+            <span class="n">plot</span><span class="o">.</span><span class="n">set_env</span><span class="p">(</span><span class="n">env</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset_figures</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Method to reset the figures to the initial state.</span>
+
+<span class="sd">        This method can be called, when the plots shall be reset after the training and before the test, for example.</span>
+<span class="sd">        Another use case, that requires the call of this method by the user, is when the dashboard is executed within</span>
+<span class="sd">        a jupyter notebook and the figures shall be plotted below a new cell."""</span>
+        <span class="k">for</span> <span class="n">plot</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plots</span><span class="p">:</span>
+            <span class="n">plot</span><span class="o">.</span><span class="n">reset_data</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plot_figure</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_time_plot_figure</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_step_plot_figure</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_figures</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Called with first render() call to setup the figures and plots."""</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_figures</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">if</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_backend</span><span class="p">()</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"nbAgg"</span><span class="p">,</span> <span class="s2">"module://ipympl.backend_nbagg"</span><span class="p">]:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_initialize_figures_notebook</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_initialize_figures_window</span><span class="p">()</span>
+
+        <span class="n">plt</span><span class="o">.</span><span class="n">pause</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_initialize_figures_notebook</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Create all plots below each other: First Time then Episode then Step Plots</span>
+        <span class="n">no_of_plots</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plots</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_step_plots</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">no_of_plots</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">no_of_plots</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">no_of_plots</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_figures</span> <span class="o">=</span> <span class="p">[</span><span class="n">fig</span><span class="p">]</span>
+        <span class="n">axes</span> <span class="o">=</span> <span class="p">[</span><span class="n">axes</span><span class="p">]</span> <span class="k">if</span> <span class="n">no_of_plots</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">axes</span>
+        <span class="n">time_axes</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span><span class="p">)]</span>
+        <span class="n">axes</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span><span class="p">)</span> <span class="p">:]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">time_axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"t/s"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_time_plot_figure</span> <span class="o">=</span> <span class="n">fig</span>
+            <span class="k">for</span> <span class="n">plot</span><span class="p">,</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span><span class="p">,</span> <span class="n">time_axes</span><span class="p">):</span>
+                <span class="n">plot</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">axis</span><span class="p">)</span>
+        <span class="n">episode_axes</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plots</span><span class="p">)]</span>
+        <span class="n">axes</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plots</span><span class="p">)</span> <span class="p">:]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plots</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">episode_axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Episode No"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plot_figure</span> <span class="o">=</span> <span class="n">fig</span>
+            <span class="k">for</span> <span class="n">plot</span><span class="p">,</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plots</span><span class="p">,</span> <span class="n">episode_axes</span><span class="p">):</span>
+                <span class="n">plot</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">axis</span><span class="p">)</span>
+        <span class="n">step_axes</span> <span class="o">=</span> <span class="n">axes</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_step_plots</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">step_axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Cumulative Steps"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_step_plot_figure</span> <span class="o">=</span> <span class="n">fig</span>
+            <span class="k">for</span> <span class="n">plot</span><span class="p">,</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_step_plots</span><span class="p">,</span> <span class="n">step_axes</span><span class="p">):</span>
+                <span class="n">plot</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">axis</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_initialize_figures_window</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># create separate figures for time based, step and episode based plots</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plots</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plot_figure</span><span class="p">,</span> <span class="n">axes_ep</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plots</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">axes_ep</span> <span class="o">=</span> <span class="p">[</span><span class="n">axes_ep</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plots</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">axes_ep</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plot_figure</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">wspace</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">hspace</span><span class="o">=</span><span class="mf">0.02</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plot_figure</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">manager</span><span class="o">.</span><span class="n">set_window_title</span><span class="p">(</span><span class="s2">"Episodic Plots"</span><span class="p">)</span>
+            <span class="n">axes_ep</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Episode No"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_figures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plot_figure</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">plot</span><span class="p">,</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_episodic_plots</span><span class="p">,</span> <span class="n">axes_ep</span><span class="p">):</span>
+                <span class="n">plot</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">axis</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_step_plots</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_step_plot_figure</span><span class="p">,</span> <span class="n">axes_int</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_step_plots</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">axes_int</span> <span class="o">=</span> <span class="p">[</span><span class="n">axes_int</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_step_plots</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">axes_int</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_step_plot_figure</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">manager</span><span class="o">.</span><span class="n">set_window_title</span><span class="p">(</span><span class="s2">"Step Plots"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_step_plot_figure</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">wspace</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">hspace</span><span class="o">=</span><span class="mf">0.02</span><span class="p">)</span>
+            <span class="n">axes_int</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Cumulative Steps"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_figures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_step_plot_figure</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">plot</span><span class="p">,</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_step_plots</span><span class="p">,</span> <span class="n">axes_int</span><span class="p">):</span>
+                <span class="n">plot</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">axis</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_time_plot_figure</span><span class="p">,</span> <span class="n">axes_step</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_time_plot_figure</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">manager</span><span class="o">.</span><span class="n">set_window_title</span><span class="p">(</span><span class="s2">"Time Plots"</span><span class="p">)</span>
+            <span class="n">axes_step</span> <span class="o">=</span> <span class="p">[</span><span class="n">axes_step</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">axes_step</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_time_plot_figure</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">wspace</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">hspace</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+            <span class="n">axes_step</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"$t$/s"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_figures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_time_plot_figure</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">plot</span><span class="p">,</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_time_plots</span><span class="p">,</span> <span class="n">axes_step</span><span class="p">):</span>
+                <span class="n">plot</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="n">axis</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_figures</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">align_ylabels</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_update</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Called every *update cycle* steps to refresh the figure."""</span>
+        <span class="k">for</span> <span class="n">plot</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plots</span><span class="p">:</span>
+            <span class="n">plot</span><span class="o">.</span><span class="n">render</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">fig</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_figures</span><span class="p">:</span>
+            <span class="c1"># fig.align_ylabels()</span>
+            <span class="n">fig</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">draw</span><span class="p">()</span>
+            <span class="n">fig</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">flush_events</span><span class="p">()</span>
+
+
+<span class="c1"># Proxy Object for Refactoring</span>
+<div class="viewcode-block" id="MotorDashboard">
+<a class="viewcode-back" href="../../../parts_gem/visualizations/motor_dashboard.html#gym_electric_motor.visualization.motor_dashboard.MotorDashboard">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MotorDashboard</span><span class="p">(</span><span class="n">MotorDashboardLegacy</span><span class="p">):</span>
+    <span class="n">render_mode</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">render_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">render_mode</span> <span class="o">=</span> <span class="n">render_mode</span>
+
+        <span class="c1"># self.on_reset_begin = None</span>
+
+<div class="viewcode-block" id="MotorDashboard.set_env">
+<a class="viewcode-back" href="../../../parts_gem/visualizations/motor_dashboard.html#gym_electric_motor.visualization.motor_dashboard.MotorDashboard.set_env">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_env</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">env</span><span class="p">):</span>
+        <span class="c1"># This is the only data we need from the environment</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">myenv</span><span class="p">():</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="n">myenv</span><span class="o">.</span><span class="n">physical_system</span> <span class="o">=</span> <span class="k">lambda</span><span class="p">:</span> <span class="kc">None</span>
+        <span class="n">myenv</span><span class="o">.</span><span class="n">physical_system</span><span class="o">.</span><span class="n">state_names</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">physical_system</span><span class="o">.</span><span class="n">state_names</span>
+        <span class="n">myenv</span><span class="o">.</span><span class="n">physical_system</span><span class="o">.</span><span class="n">tau</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">physical_system</span><span class="o">.</span><span class="n">tau</span>
+        <span class="n">myenv</span><span class="o">.</span><span class="n">physical_system</span><span class="o">.</span><span class="n">state_positions</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">physical_system</span><span class="o">.</span><span class="n">state_positions</span>
+        <span class="n">myenv</span><span class="o">.</span><span class="n">physical_system</span><span class="o">.</span><span class="n">limits</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">physical_system</span><span class="o">.</span><span class="n">limits</span>
+        <span class="n">myenv</span><span class="o">.</span><span class="n">physical_system</span><span class="o">.</span><span class="n">state_space</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">physical_system</span><span class="o">.</span><span class="n">state_space</span>
+        <span class="n">myenv</span><span class="o">.</span><span class="n">physical_system</span><span class="o">.</span><span class="n">action_space</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">physical_system</span><span class="o">.</span><span class="n">action_space</span>
+        <span class="c1"># myenv._plots = env._plots</span>
+
+        <span class="n">myenv</span><span class="o">.</span><span class="n">reference_generator</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reference_generator</span>
+        <span class="n">myenv</span><span class="o">.</span><span class="n">reward_range</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">reward_range</span>
+        <span class="n">myenv</span><span class="o">.</span><span class="n">scale_plots</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">scale_plots</span>
+
+        <span class="n">myenv</span><span class="o">.</span><span class="n">action_space</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">action_space</span>
+
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">set_env</span><span class="p">(</span><span class="n">myenv</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MotorDashboard.figure">
+<a class="viewcode-back" href="../../../parts_gem/visualizations/motor_dashboard.html#gym_electric_motor.visualization.motor_dashboard.MotorDashboard.figure">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">figure</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Get main figure (MotorDashboard)"""</span>
+        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_figures</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_figures</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="MotorDashboard.on_close">
+<a class="viewcode-back" href="../../../parts_gem/visualizations/motor_dashboard.html#gym_electric_motor.visualization.motor_dashboard.MotorDashboard.on_close">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_close</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">render_mode</span> <span class="o">==</span> <span class="n">RenderMode</span><span class="o">.</span><span class="n">FigureOnce</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">render</span><span class="p">()</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">on_close</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="MotorDashboard.on_step_end">
+<a class="viewcode-back" href="../../../parts_gem/visualizations/motor_dashboard.html#gym_electric_motor.visualization.motor_dashboard.MotorDashboard.on_step_end">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_step_end</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">terminated</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">on_step_end</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">terminated</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">render_mode</span> <span class="o">==</span> <span class="n">RenderMode</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">render</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="MotorDashboard.show">
+<a class="viewcode-back" href="../../../parts_gem/visualizations/motor_dashboard.html#gym_electric_motor.visualization.motor_dashboard.MotorDashboard.show">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">block</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MotorDashboard.show_and_hold">
+<a class="viewcode-back" href="../../../parts_gem/visualizations/motor_dashboard.html#gym_electric_motor.visualization.motor_dashboard.MotorDashboard.show_and_hold">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_and_hold</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">force_render</span><span class="p">()</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">block</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MotorDashboard.force_render">
+<a class="viewcode-back" href="../../../parts_gem/visualizations/motor_dashboard.html#gym_electric_motor.visualization.motor_dashboard.MotorDashboard.force_render">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">force_render</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_update_render</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">render</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="MotorDashboard.save_to_file">
+<a class="viewcode-back" href="../../../parts_gem/visualizations/motor_dashboard.html#gym_electric_motor.visualization.motor_dashboard.MotorDashboard.save_to_file">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_to_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">academic_mode</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">filename</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">timestamp_string</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">-%H%M%S"</span><span class="p">)</span>
+            <span class="n">filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"gem_plot_</span><span class="si">{</span><span class="n">timestamp_string</span><span class="si">}</span><span class="s2">"</span>
+
+        <span class="c1"># Academic Mode (latex font), needs some prerequisites to be installed</span>
+        <span class="k">if</span> <span class="n">academic_mode</span><span class="p">:</span>
+            <span class="n">matplotlib</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"text.usetex"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                    <span class="s2">"font.family"</span><span class="p">:</span> <span class="s2">"sans-serif"</span><span class="p">,</span>
+                    <span class="s2">"font.sans-serif"</span><span class="p">:</span> <span class="s2">"Helvetica"</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">force_render</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">academic_mode</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_save_fig</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">filetype</span><span class="o">=</span><span class="s2">"pdf"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_save_fig</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">filetype</span><span class="o">=</span><span class="s2">"png"</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_save_fig</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">filetype</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Save figure with timestamped as filename"""</span>
+        <span class="c1"># create output folder if it not exists</span>
+
+        <span class="n">output_folder_name</span> <span class="o">=</span> <span class="s2">"saved_plots"</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">output_folder_name</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Creating output folder for plots: </span><span class="si">{</span><span class="n">output_folder_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_folder_name</span><span class="p">)</span>
+
+        <span class="n">filepath</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_folder_name</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">filetype</span><span class="si">}</span><span class="s2">"</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Saved figure to file: </span><span class="si">{</span><span class="n">filepath</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, Praneeth Balakrishna, Gerrit Book, Felix Book, Darius Jakobeit, Wilhelm Kirchgässner, Maximilian Schenke, Arne Traue, Oliver Wallscheid.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

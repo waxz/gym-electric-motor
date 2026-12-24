@@ -1,0 +1,1651 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electric Motors &mdash; gym-electric-motor 2021 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=37e646e6"></script>
+      <script src="../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            gym-electric-motor
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Gym Electric Motor Readme:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">Readme</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../readme.html#gym-electric-motor">Gym Electric Motor</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">gym-electric-motor Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../environments/environment.html">Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../environments/permex_dc/permex_dc_envs.html">Permanently Excited DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/cont_cc_permex.html">Continuous Current Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/cont_sc_permex.html">Continuous Speed Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/cont_tc_permex.html">Continuous Torque Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/finite_cc_permex.html">Finite Control Set Current Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/finite_sc_permex.html">Finite Control Set Speed Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/finite_tc_permex.html">Finite Control Set  Torque Control DC Permanently Excited Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/extex_dc/extex_dc_envs.html">Externally Excited DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/cont_cc_extex.html">Continuous Current Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/cont_sc_extex.html">Continuous Speed Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/cont_tc_extex.html">Continuous Torque Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/finite_cc_extex.html">Finite Control Set Current Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/finite_sc_extex.html">Finite Control Set Speed Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/finite_tc_extex.html">Finite Control Set  Torque Control DC Externally Excited Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/series_dc/series_dc_envs.html">Series DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/cont_cc_series.html">Continuous Current Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/cont_sc_series.html">Continuous Speed Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/cont_tc_series.html">Continuous Torque Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/finite_cc_series.html">Finite Control Set Current Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/finite_sc_series.html">Finite Control Set Speed Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/finite_tc_series.html">Finite Control Set  Torque Control Series DC Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/shunt_dc/shunt_dc_envs.html">Shunt DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/cont_cc_shunt.html">Continuous Current Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/cont_sc_shunt.html">Continuous Speed Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/cont_tc_shunt.html">Continuous Torque Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/finite_cc_shunt.html">Finite Control Set Current Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/finite_sc_shunt.html">Finite Control Set Speed Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/finite_tc_shunt.html">Finite Control Set  Torque Control Shunt DC Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/pmsm/pmsm_envs.html">Permanent Magnet Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/cont_cc_pmsm.html">Current Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/cont_sc_pmsm.html">Speed Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/cont_tc_pmsm.html">Torque Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/finite_cc_pmsm.html">Finite Control Set Current Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/finite_sc_pmsm.html">Finite Control Set Speed Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/finite_tc_pmsm.html">Finite Control Set Torque Control Permanent Magnet Synchronous Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/eesm/eesm_envs.html">Externally Excited Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/cont_cc_eesm.html">Continuous Control Set Current Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/cont_sc_eesm.html">Continuous Control Set Speed Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/cont_tc_eesm.html">Continuous Control Set Torque Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/finite_cc_eesm.html">Finite Control Set Current Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/finite_sc_eesm.html">Finite Control Set Speed Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/finite_tc_eesm.html">Finite Control Set Torque Control Externally Excited Synchronous Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/synrm/synrm_envs.html">Synchronous Reluctance Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/abccont_cc_synrm.html">Abc-Continuous Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/abccont_sc_synrm.html">Abc-Continuous Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/abccont_tc_synrm.html">Abc-Continuous Torque Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/dqcont_cc_synrm.html">Dq-Continuous Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/dqcont_sc_synrm.html">Dq-Continuous Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/dqcont_tc_synrm.html">Dq-Continuous Torque Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/finite_cc_synrm.html">Finite Control Set Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/finite_sc_synrm.html">Finite Control Set Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/finite_tc_synrm.html">Finite Control Set Torque Control Synchronous Reluctance Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/scim/scim_envs.html">Squirrel Cage Induction Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/abccont_cc_scim.html">Abc-Continuous Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/abccont_sc_scim.html">Abc-Continuous Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/abccont_tc_scim.html">Abc-Continuous Torque Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/dqcont_cc_scim.html">Dq-Continuous Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/dqcont_sc_scim.html">Dq-Continuous Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/dqcont_tc_scim.html">Dq-Continuous Torque Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/finite_cc_scim.html">Finite Control Set Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/finite_sc_scim.html">Finite Control Set Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/finite_tc_scim.html">Finite Control Set Torque Control Squirrel Cage Induction Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/dfim/dfim_envs.html">Doubly Fed Induction Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/abccont_cc_dfim.html">Abc-Continuous Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/abccont_sc_dfim.html">Abc-Continuous Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/abccont_tc_dfim.html">Abc-Continuous Torque Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/dqcont_cc_dfim.html">Dq-Continuous Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/dqcont_sc_dfim.html">Dq-Continuous Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/dqcont_tc_dfim.html">Dq-Continuous Torque Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/finite_cc_dfim.html">Finite Control Set Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/finite_sc_dfim.html">Finite Control Set Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/finite_tc_dfim.html">Finite Control Set Torque Control Doubly Fed Induction Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/sixpmsm/sixpmsm_envs.html">Six Phase Permanent Magnet Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/cont_cc_sixpmsm.html">Current Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/cont_sc_sixpmsm.html">Speed Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/cont_tc_sixpmsm.html">Torque Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/finite_cc_sixpmsm.html">Finite Control Set Current Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/finite_sc_sixpmsm.html">Finite Control Set Speed Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/finite_tc_sixpmsm.html">Finite Control Set Torque Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference_generators/reference_generator.html">Reference Generators</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/subepisoded_reference_generator.html">Subepisoded Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/wiener_process_reference_generator.html">Wiener Process Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/sinusoidal_reference_generator.html">Sinusoidal Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/step_reference_generator.html">Step Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/triangular_reference_generator.html">Triangular Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/sawtooth_reference_generator.html">Sawtooth Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/const_reference_generator.html">Constant Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/zero_reference_generator.html">Zero Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/multiple_ref_generator.html">Multiple Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/switched_reference_generator.html">Switched Reference Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reward_functions/reward_function.html">Reward Functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reward_functions/weighted_sum_of_errors.html">Weighted Sum of Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="physical_system.html">Physical Systems</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scml_system.html">Supply Converter Motor Load System (SCML)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="converters/converter.html">Power Electronic Converters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="converters/1QC.html">One Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="converters/2QC.html">Two Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="converters/4QC.html">Four Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="converters/B6C.html">Three Phase Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="converters/DoubleConv.html">Multi Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="converters/NoConv.html">No Converter</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mechanical_loads/mechanical_load.html">Mechanical Loads</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mechanical_loads/polystatic.html">Polynomial Static Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mechanical_loads/const_speed_load.html">Constant Speed Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mechanical_loads/ext_speed_load.html">External Speed Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mechanical_loads/ornstein_uhlenbeck_load.html">Ornstein Uhlenbeck Load</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="noise_generators/noise_generator.html">Noise Generators</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="noise_generators/gaussian_white_noise.html">Gaussian White Noise Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="electric_motors/electric_motor.html">Electric Motors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/permex.html">Permanently Excited DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/extex.html">Externally Excited DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/series.html">DC Series Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/shunt.html">DC Shunt Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/pmsm.html">Permanent Magnet Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/eesm.html">Externally Excited Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/synrm.html">Synchronous Reluctance Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/scim.html">Squirrel Cage Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/dfim.html">Doubly Fed Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/dc_base.html">Base DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/three_phase_base.html">Base Three Phase Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/synchronous_base.html">Base Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/induction_base.html">Base Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/sixphase_base.html">Base Six Phase Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/sixphase_pmsm.html">Six Phase Permanent Magnet Synchronous Motor</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="voltage_supplies/voltage_supply.html">Voltage Supplies</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="voltage_supplies/ideal_voltage_supply.html">Ideal Voltage Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="voltage_supplies/rc_voltage_supply.html">RC Voltage Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="voltage_supplies/ac_1_phase_supply.html">AC 1 Phase Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="voltage_supplies/ac_3_phase_supply.html">AC 3 Phase Supply</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ode_solvers/ode_solver.html">ODE-Solvers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ode_solvers/euler.html">Euler Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ode_solvers/scipy_solve_ivp.html">scipy.integrate.solve_ivp Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ode_solvers/scipy_ode.html">scipy.integrate.ode Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ode_solvers/scipy_odeint.html">scipy.integrate.odeint Solver</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../visualizations/visualization.html">Visualization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../visualizations/motor_dashboard.html">Motor Dashboard</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/action_plot.html">Action Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/cumulative_constraint_violation_plot.html">Cumulative Constraint Violation Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/episode_length_plot.html">Episode Length Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/episode_plots.html">Episode Plot (Abstract)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/mean_episode_reward_plot.html">Mean Episode Reward Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/reward_plot.html">Reward Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/state_plot.html">State Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/step_plot.html">Step Plot (Abstract)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/time_plot.html">Time Plot (Abstract)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../visualizations/console_printer.html">Console Printer</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../constraint_monitor.html">Constraint Monitor</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../constraints/constraint.html">Constraint Base Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../constraints/limit_constraint.html">Limit Constraint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../constraints/squared_constraint.html">Squared Constraint</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../core.html">Core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">Utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../callbacks.html">Callbacks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../random_component.html">Random Component</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">GEM-Control Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../parts_gc/usage_guide/usage_guides.html">Usage Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../parts_gc/api_documentation/gem_control.html">GEM Control API Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/stages/stages.html">Stages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/base_controller.html">Base Controller</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/p_controller.html">P Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/i_controller.html">I Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/pi_controller.html">PI Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/pid_controller.html">PID Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/three_point_controller.html">Three Point Controller</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/operation_point_selection.html">Operation Point Selection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/permex_dc_ops.html">Permanent Magnet Exited DC Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/exter_dc_ops.html">External Exited DC Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/series_dc_ops.html">Series DC Motor Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/shunt_dc_ops.html">Shunt DC Motor Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/foc_ops.html">Field Oriented Controller Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/pmsm_ops.html">PMSM Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/eesm_ops.html">EESM Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/scim_ops.html">SCIM Operation Point Selection</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/clipping_stage.html">Clipping Stages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/absolute_clipping_stage.html">Absolute Clipping Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/combined_clipping_stages.html">Combined Clipping Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/squared_clipping_stage.html">Squared Clipping Stage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/abc_transformation.html">ABC Transformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/anti_windup.html">Anti Windup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward.html">EMF Feedforward</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward_ind.html">EMF Feedforward IM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward_eesm.html">EMF Feedforward EESM</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/input_stage.html">Input Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/cont_output_stage.html">Continous Output Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/disc_output_stage.html">Discrete Output Stage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/block_diagrams/block_diagrams.html">Block Diagrams</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/block_diagrams/block_diagram.html">Block Diagram</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/pi_current_controller.html">PI Current Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/torque_controller.html">Torque Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/pi_speed_controller.html">PI Speed Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/mpc_current_controller.html">Finite-Control-Set Model Predictive Control (FCS-MPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/gem_adapter.html">GEM Adapter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/reference_plotter.html">Reference Plotter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/gem_controllers.html">GEM Controllers</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">gym-electric-motor</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Electric Motors</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/parts_gem/physical_systems/electric_motors.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="electric-motors">
+<h1>Electric Motors<a class="headerlink" href="#electric-motors" title="Link to this heading"></a></h1>
+<section id="electric-motor-base-class">
+<h2>Electric Motor Base Class<a class="headerlink" href="#electric-motor-base-class" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gym_electric_motor.physical_systems.electric_motors.</span></span><span class="sig-name descname"><span class="pre">ElectricMotor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">motor_parameter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nominal_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">motor_initializer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_limits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/electric_motor.html#ElectricMotor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="../random_component.html#gym_electric_motor.RandomComponent" title="gym_electric_motor.random_component.RandomComponent"><code class="xref py py-class docutils literal notranslate"><span class="pre">RandomComponent</span></code></a></p>
+<p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+<p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.electrical_jacobian">
+<span class="sig-name descname"><span class="pre">electrical_jacobian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/electric_motor.html#ElectricMotor.electrical_jacobian"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.electrical_jacobian" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.electrical_jacobian</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.electrical_ode">
+<span class="sig-name descname"><span class="pre">electrical_ode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/electric_motor.html#ElectricMotor.electrical_ode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.electrical_ode" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.electrical_ode</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.i_in">
+<span class="sig-name descname"><span class="pre">i_in</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/electric_motor.html#ElectricMotor.i_in"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.i_in" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.i_in</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_positions</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/electric_motor.html#ElectricMotor.initialize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.initialize" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.initialize</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.next_generator">
+<span class="sig-name descname"><span class="pre">next_generator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.next_generator" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.next_generator</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_positions</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/electric_motor.html#ElectricMotor.reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.reset" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.reset</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.seed" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.seed</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.CURRENTS">
+<span class="sig-name descname"><span class="pre">CURRENTS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.CURRENTS" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.CURRENTS</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.CURRENTS_IDX">
+<span class="sig-name descname"><span class="pre">CURRENTS_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.CURRENTS_IDX" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.CURRENTS_IDX</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.HAS_JACOBIAN">
+<span class="sig-name descname"><span class="pre">HAS_JACOBIAN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.HAS_JACOBIAN" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.HAS_JACOBIAN</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.VOLTAGES">
+<span class="sig-name descname"><span class="pre">VOLTAGES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.VOLTAGES" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.VOLTAGES</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.initial_limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initial_limits</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.initial_limits" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.initial_limits</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.initializer">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initializer</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.initializer" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.initializer</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">limits</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.limits" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.limits</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.motor_parameter">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">motor_parameter</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.motor_parameter" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.motor_parameter</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.nominal_values">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nominal_values</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.nominal_values" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.nominal_values</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.random_generator">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">random_generator</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.random_generator" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.random_generator</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.ElectricMotor.seed_sequence">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">seed_sequence</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.ElectricMotor.seed_sequence" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.ElectricMotor.seed_sequence</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="synchronous-motors">
+<h2>Synchronous Motors<a class="headerlink" href="#synchronous-motors" title="Link to this heading"></a></h2>
+<section id="parameter-dictionary">
+<h3>Parameter Dictionary<a class="headerlink" href="#parameter-dictionary" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Key</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+<th class="head"><p><strong>Default</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>r_s</p></td>
+<td><p>Stator Resistance in Ohm</p></td>
+<td><p>4.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>l_d</p></td>
+<td><p>d-axis inductance in Henry</p></td>
+<td><p>79e-3</p></td>
+</tr>
+<tr class="row-even"><td><p>l_q</p></td>
+<td><p>q-axis inductance in Henry</p></td>
+<td><p>113e-3</p></td>
+</tr>
+<tr class="row-odd"><td><p>j_rotor</p></td>
+<td><p>Moment of inertia of the rotor</p></td>
+<td><p>2.45e-3</p></td>
+</tr>
+<tr class="row-even"><td><p>psi_p</p></td>
+<td><p>Permanent linked rotor flux</p></td>
+<td><p>0.165</p></td>
+</tr>
+<tr class="row-odd"><td><p>p</p></td>
+<td><p>Pole pair Number</p></td>
+<td><p>2</p></td>
+</tr>
+</tbody>
+</table>
+<p>All nominal voltages and currents are peak phase values.
+Therefore, data sheet values for line voltages and phase currents has to be transformed such that
+<span class="math notranslate nohighlight">\(U_N=\sqrt(2/3) U_L\)</span> and <span class="math notranslate nohighlight">\(I_N=\sqrt(2) I_S\)</span>.</p>
+<p>Furthermore, the angular velocity is the electrical one and not the mechanical one <span class="math notranslate nohighlight">\(\omega = p \omega_{me}\)</span>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gym_electric_motor.physical_systems.electric_motors.</span></span><span class="sig-name descname"><span class="pre">SynchronousMotor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">motor_parameter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nominal_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">motor_initializer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/synchronous_motor.html#SynchronousMotor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="electric_motors/three_phase_base.html#gym_electric_motor.physical_systems.electric_motors.ThreePhaseMotor" title="gym_electric_motor.physical_systems.electric_motors.three_phase_motor.ThreePhaseMotor"><code class="xref py py-class docutils literal notranslate"><span class="pre">ThreePhaseMotor</span></code></a></p>
+<p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+<p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.electrical_jacobian">
+<span class="sig-name descname"><span class="pre">electrical_jacobian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.electrical_jacobian" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.electrical_jacobian</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.electrical_ode">
+<span class="sig-name descname"><span class="pre">electrical_ode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u_dq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/synchronous_motor.html#SynchronousMotor.electrical_ode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.electrical_ode" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.electrical_ode</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.i_in">
+<span class="sig-name descname"><span class="pre">i_in</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/synchronous_motor.html#SynchronousMotor.i_in"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.i_in" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.i_in</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_positions</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.initialize" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.initialize</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.next_generator">
+<span class="sig-name descname"><span class="pre">next_generator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.next_generator" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.next_generator</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.q">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">q</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.q" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.q</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.q_inv">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">q_inv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.q_inv" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.q_inv</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.q_inv_me">
+<span class="sig-name descname"><span class="pre">q_inv_me</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.q_inv_me" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.q_inv_me</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.q_me">
+<span class="sig-name descname"><span class="pre">q_me</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.q_me" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.q_me</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_positions</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/synchronous_motor.html#SynchronousMotor.reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.reset" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.reset</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.seed" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.seed</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.t_23">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">t_23</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.t_23" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.t_23</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.t_32">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">t_32</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.t_32" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.t_32</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.torque">
+<span class="sig-name descname"><span class="pre">torque</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/synchronous_motor.html#SynchronousMotor.torque"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.torque" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.torque</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.CURRENTS">
+<span class="sig-name descname"><span class="pre">CURRENTS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['i_sd',</span> <span class="pre">'i_sq']</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.CURRENTS" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.CURRENTS</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.CURRENTS_IDX">
+<span class="sig-name descname"><span class="pre">CURRENTS_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[0,</span> <span class="pre">1]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.CURRENTS_IDX" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.CURRENTS_IDX</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.EPSILON_IDX">
+<span class="sig-name descname"><span class="pre">EPSILON_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.EPSILON_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.HAS_JACOBIAN">
+<span class="sig-name descname"><span class="pre">HAS_JACOBIAN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.HAS_JACOBIAN" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.HAS_JACOBIAN</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.I_SD_IDX">
+<span class="sig-name descname"><span class="pre">I_SD_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.I_SD_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.I_SQ_IDX">
+<span class="sig-name descname"><span class="pre">I_SQ_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.I_SQ_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.VOLTAGES">
+<span class="sig-name descname"><span class="pre">VOLTAGES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['u_sd',</span> <span class="pre">'u_sq']</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.VOLTAGES" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.VOLTAGES</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.initial_limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initial_limits</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.initial_limits" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.initial_limits</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.initializer">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initializer</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.initializer" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.initializer</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">limits</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.limits" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.limits</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.motor_parameter">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">motor_parameter</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.motor_parameter" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.motor_parameter</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.nominal_values">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nominal_values</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.nominal_values" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.nominal_values</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.random_generator">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">random_generator</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.random_generator" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.random_generator</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.seed_sequence">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">seed_sequence</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.seed_sequence" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousMotor.seed_sequence</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="synchronous-reluctance-motor">
+<h2>Synchronous Reluctance Motor<a class="headerlink" href="#synchronous-reluctance-motor" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gym_electric_motor.physical_systems.electric_motors.</span></span><span class="sig-name descname"><span class="pre">SynchronousReluctanceMotor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">motor_parameter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nominal_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">motor_initializer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/synchronous_reluctance_motor.html#SynchronousReluctanceMotor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="electric_motors/synchronous_base.html#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor" title="gym_electric_motor.physical_systems.electric_motors.synchronous_motor.SynchronousMotor"><code class="xref py py-class docutils literal notranslate"><span class="pre">SynchronousMotor</span></code></a></p>
+<p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+<p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.electrical_jacobian">
+<span class="sig-name descname"><span class="pre">electrical_jacobian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/synchronous_reluctance_motor.html#SynchronousReluctanceMotor.electrical_jacobian"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.electrical_jacobian" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.electrical_jacobian</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.electrical_ode">
+<span class="sig-name descname"><span class="pre">electrical_ode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u_dq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.electrical_ode" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.electrical_ode</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.i_in">
+<span class="sig-name descname"><span class="pre">i_in</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.i_in" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.i_in</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_positions</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.initialize" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.initialize</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.next_generator">
+<span class="sig-name descname"><span class="pre">next_generator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.next_generator" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.next_generator</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.q">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">q</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.q" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.q</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.q_inv">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">q_inv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.q_inv" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.q_inv</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.q_inv_me">
+<span class="sig-name descname"><span class="pre">q_inv_me</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.q_inv_me" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.q_inv_me</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.q_me">
+<span class="sig-name descname"><span class="pre">q_me</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.q_me" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.q_me</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_positions</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.reset" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.reset</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.seed" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.seed</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.t_23">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">t_23</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.t_23" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.t_23</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.t_32">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">t_32</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.t_32" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.t_32</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.torque">
+<span class="sig-name descname"><span class="pre">torque</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">currents</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/synchronous_reluctance_motor.html#SynchronousReluctanceMotor.torque"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.torque" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.torque</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.CURRENTS">
+<span class="sig-name descname"><span class="pre">CURRENTS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['i_sd',</span> <span class="pre">'i_sq']</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.CURRENTS" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.CURRENTS</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.CURRENTS_IDX">
+<span class="sig-name descname"><span class="pre">CURRENTS_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[0,</span> <span class="pre">1]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.CURRENTS_IDX" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.CURRENTS_IDX</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.EPSILON_IDX">
+<span class="sig-name descname"><span class="pre">EPSILON_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.EPSILON_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.HAS_JACOBIAN">
+<span class="sig-name descname"><span class="pre">HAS_JACOBIAN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.HAS_JACOBIAN" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.HAS_JACOBIAN</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.IO_CURRENTS">
+<span class="sig-name descname"><span class="pre">IO_CURRENTS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['i_a',</span> <span class="pre">'i_b',</span> <span class="pre">'i_c',</span> <span class="pre">'i_sd',</span> <span class="pre">'i_sq']</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.IO_CURRENTS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.IO_VOLTAGES">
+<span class="sig-name descname"><span class="pre">IO_VOLTAGES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['u_a',</span> <span class="pre">'u_b',</span> <span class="pre">'u_c',</span> <span class="pre">'u_sd',</span> <span class="pre">'u_sq']</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.IO_VOLTAGES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.I_SD_IDX">
+<span class="sig-name descname"><span class="pre">I_SD_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.I_SD_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.I_SQ_IDX">
+<span class="sig-name descname"><span class="pre">I_SQ_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.I_SQ_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.VOLTAGES">
+<span class="sig-name descname"><span class="pre">VOLTAGES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['u_sd',</span> <span class="pre">'u_sq']</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.VOLTAGES" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.VOLTAGES</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.initial_limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initial_limits</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.initial_limits" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.initial_limits</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.initializer">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initializer</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.initializer" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.initializer</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">limits</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.limits" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.limits</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.motor_parameter">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">motor_parameter</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.motor_parameter" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.motor_parameter</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.nominal_values">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nominal_values</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.nominal_values" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.nominal_values</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.random_generator">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">random_generator</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.random_generator" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.random_generator</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.seed_sequence">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">seed_sequence</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.seed_sequence" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.SynchronousReluctanceMotor.seed_sequence</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="permanent-magnet-synchronous-motor">
+<h2>Permanent Magnet Synchronous Motor<a class="headerlink" href="#permanent-magnet-synchronous-motor" title="Link to this heading"></a></h2>
+<p>The PMSM is a three phase motor with a permanent magnet in the rotor as shown in the figure <a class="reference internal" href="../technicalbackground.html#boecker2018b" id="id1"><span>[Boecker2018b]</span></a>.
+The input of this motor are the voltages <span class="math notranslate nohighlight">\(u_a\)</span>, <span class="math notranslate nohighlight">\(u_b\)</span> and <span class="math notranslate nohighlight">\(u_c\)</span>.</p>
+<p>The quantities are:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(u_a\)</span>, <span class="math notranslate nohighlight">\(u_b\)</span>, <span class="math notranslate nohighlight">\(u_c\)</span> phase voltages</p></li>
+<li><p><span class="math notranslate nohighlight">\(i_a\)</span>, <span class="math notranslate nohighlight">\(i_b\)</span>, <span class="math notranslate nohighlight">\(i_c\)</span> phase currents</p></li>
+<li><p><span class="math notranslate nohighlight">\(R_s\)</span> stator resistance</p></li>
+<li><p><span class="math notranslate nohighlight">\(L_d\)</span> d-axis inductance</p></li>
+<li><p><span class="math notranslate nohighlight">\(L_q\)</span> q-axis inductance</p></li>
+<li><p><span class="math notranslate nohighlight">\(i_{sd}\)</span> d-axis current</p></li>
+<li><p><span class="math notranslate nohighlight">\(i_{sq}\)</span> q-axis current</p></li>
+<li><p><span class="math notranslate nohighlight">\(u_{sd}\)</span> d-axis voltage</p></li>
+<li><p><span class="math notranslate nohighlight">\(u_{sq}\)</span> q-axis voltage</p></li>
+<li><p><span class="math notranslate nohighlight">\(p\)</span> pole pair number</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathit{\Psi}_p\)</span> permanent linked rotor flux</p></li>
+<li><p><span class="math notranslate nohighlight">\(\epsilon\)</span> rotor position angle</p></li>
+<li><p><span class="math notranslate nohighlight">\(\omega\)</span> (electrical) angular velocity</p></li>
+<li><p><span class="math notranslate nohighlight">\(\omega_{me}\)</span> mechanical angular velocity</p></li>
+<li><p><span class="math notranslate nohighlight">\(T\)</span> Torque produced by the motor</p></li>
+<li><p><span class="math notranslate nohighlight">\(T_L\)</span> Torque from the load</p></li>
+<li><p><span class="math notranslate nohighlight">\(J\)</span> moment of inertia</p></li>
+</ul>
+<p>The electrical angular velocity and the mechanical angular velocity are related such that <span class="math notranslate nohighlight">\(\omega=\omega_{me} p\)</span>.</p>
+<figure class="align-default">
+<img alt="../../_images/GDAFig29.svg" src="../../_images/GDAFig29.svg" /></figure>
+<p>The circuit diagram of the phases are similar to each other and the armature circuit of the externally excited motor.</p>
+<figure class="align-default">
+<img alt="../../_images/pmsmMotorB6.png" src="../../_images/pmsmMotorB6.png" />
+</figure>
+<p>For an easy computation the three phases are first transformed to the quantities <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> and
+afterwards to <span class="math notranslate nohighlight">\(d/q\)</span> coordinates that rotated with the rotor as given in <a class="reference internal" href="../technicalbackground.html#boecker2018b" id="id2"><span>[Boecker2018b]</span></a>.</p>
+<figure class="align-default">
+<img alt="../../_images/ESBdq.svg" src="../../_images/ESBdq.svg" /></figure>
+<p>This results in the equations:</p>
+<p><span class="math notranslate nohighlight">\(u_{sd}=R_s i_{sd}+L_d \frac{\mathrm{d} i_{sd}}{\mathrm{d} t}-\omega_{me}p L_q i_{sq}\)</span></p>
+<p><span class="math notranslate nohighlight">\(u_{sq}=R_s i_{sq}+L_q \frac{\mathrm{d} i_{sq}}{\mathrm{d} t}+\omega_{me}p L_d i_{sd}+\omega_{me}p \mathit{\Psi}_p\)</span></p>
+<p><span class="math notranslate nohighlight">\(\frac{\mathrm{d} \omega_{me}}{\mathrm{d} t}=\frac{T-T_L(\omega_{me})}{J}\)</span></p>
+<p><span class="math notranslate nohighlight">\(T=\frac{3}{2} p (\mathit{\Psi}_p +(L_d-L_q)i_{sd}) i_{sq}\)</span></p>
+<p>A more detailed derivation can be found in
+[Modeling and High-Performance Control of Electric Machines, John Chiasson (2005)]</p>
+<p>The difference between rms and peak values and between line and phase quantities has to be considered at the PMSM.
+The PMSM is in star conncetion and the line voltage <span class="math notranslate nohighlight">\(U_L\)</span> is mostly given in data sheets as rms value.
+In the toolbox the nominal value of the phase voltage <span class="math notranslate nohighlight">\(\hat{U}_S=\sqrt{\frac{2}{3}}U_L\)</span> is needed.
+Furthermore, the supply voltage is typically the same <span class="math notranslate nohighlight">\(u_{sup}=\hat{U}_S\)</span>.
+For example, a line voltage of <span class="math notranslate nohighlight">\(U_L=400~\text{V}\)</span> is given, the rms phase voltage is
+<span class="math notranslate nohighlight">\(U_S=\sqrt{\frac{1}{3}}U_L = 230.9 \text{ V}\)</span>
+and the peak value <span class="math notranslate nohighlight">\(\hat{U}_S=326.6 \text{ V}\)</span>.
+The nominal peak current of a phase is given by <span class="math notranslate nohighlight">\(\hat{I}_S=\sqrt{2} I_S\)</span>.</p>
+<figure class="align-default">
+<img alt="../../_images/Drehstromtrafo.svg" src="../../_images/Drehstromtrafo.svg" /></figure>
+<dl class="py class">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gym_electric_motor.physical_systems.electric_motors.</span></span><span class="sig-name descname"><span class="pre">PermanentMagnetSynchronousMotor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">motor_parameter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nominal_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">motor_initializer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/permanent_magnet_synchronous_motor.html#PermanentMagnetSynchronousMotor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="electric_motors/synchronous_base.html#gym_electric_motor.physical_systems.electric_motors.SynchronousMotor" title="gym_electric_motor.physical_systems.electric_motors.synchronous_motor.SynchronousMotor"><code class="xref py py-class docutils literal notranslate"><span class="pre">SynchronousMotor</span></code></a></p>
+<p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+<p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.electrical_jacobian">
+<span class="sig-name descname"><span class="pre">electrical_jacobian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/permanent_magnet_synchronous_motor.html#PermanentMagnetSynchronousMotor.electrical_jacobian"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.electrical_jacobian" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.electrical_jacobian</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.electrical_ode">
+<span class="sig-name descname"><span class="pre">electrical_ode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u_dq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.electrical_ode" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.electrical_ode</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.i_in">
+<span class="sig-name descname"><span class="pre">i_in</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.i_in" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.i_in</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_positions</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.initialize" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.initialize</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.next_generator">
+<span class="sig-name descname"><span class="pre">next_generator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.next_generator" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.next_generator</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.q">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">q</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.q" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.q</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.q_inv">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">q_inv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.q_inv" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.q_inv</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.q_inv_me">
+<span class="sig-name descname"><span class="pre">q_inv_me</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.q_inv_me" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.q_inv_me</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.q_me">
+<span class="sig-name descname"><span class="pre">q_me</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.q_me" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.q_me</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_space</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_positions</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.reset" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.reset</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.seed" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.seed</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.t_23">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">t_23</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.t_23" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.t_23</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.t_32">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">t_32</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.t_32" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.t_32</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.torque">
+<span class="sig-name descname"><span class="pre">torque</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">currents</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/electric_motors/permanent_magnet_synchronous_motor.html#PermanentMagnetSynchronousMotor.torque"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.torque" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.torque</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.CURRENTS">
+<span class="sig-name descname"><span class="pre">CURRENTS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['i_sd',</span> <span class="pre">'i_sq']</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.CURRENTS" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.CURRENTS</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.CURRENTS_IDX">
+<span class="sig-name descname"><span class="pre">CURRENTS_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[0,</span> <span class="pre">1]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.CURRENTS_IDX" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.CURRENTS_IDX</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.EPSILON_IDX">
+<span class="sig-name descname"><span class="pre">EPSILON_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.EPSILON_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.HAS_JACOBIAN">
+<span class="sig-name descname"><span class="pre">HAS_JACOBIAN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.HAS_JACOBIAN" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.HAS_JACOBIAN</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.IO_CURRENTS">
+<span class="sig-name descname"><span class="pre">IO_CURRENTS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['i_a',</span> <span class="pre">'i_b',</span> <span class="pre">'i_c',</span> <span class="pre">'i_sd',</span> <span class="pre">'i_sq']</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.IO_CURRENTS" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.IO_VOLTAGES">
+<span class="sig-name descname"><span class="pre">IO_VOLTAGES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['u_a',</span> <span class="pre">'u_b',</span> <span class="pre">'u_c',</span> <span class="pre">'u_sd',</span> <span class="pre">'u_sq']</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.IO_VOLTAGES" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.I_SD_IDX">
+<span class="sig-name descname"><span class="pre">I_SD_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.I_SD_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.I_SQ_IDX">
+<span class="sig-name descname"><span class="pre">I_SQ_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.I_SQ_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.VOLTAGES">
+<span class="sig-name descname"><span class="pre">VOLTAGES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['u_sd',</span> <span class="pre">'u_sq']</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.VOLTAGES" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.VOLTAGES</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.initial_limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initial_limits</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.initial_limits" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.initial_limits</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.initializer">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">initializer</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.initializer" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.initializer</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">limits</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.limits" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.limits</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.motor_parameter">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">motor_parameter</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.motor_parameter" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.motor_parameter</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.nominal_values">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nominal_values</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.nominal_values" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.nominal_values</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.random_generator">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">random_generator</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.random_generator" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.random_generator</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.seed_sequence">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">seed_sequence</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.seed_sequence" title="Link to this definition"></a></dt>
+<dd><p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.physical_systems.electric_motors.PermanentMagnetSynchronousMotor.seed_sequence</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="references">
+<h1>References<a class="headerlink" href="#references" title="Link to this heading"></a></h1>
+<div role="list" class="citation-list">
+<div class="citation" id="boecker2018a" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Boecker2018a<span class="fn-bracket">]</span></span>
+<p>Böcker, Joachim; Elektrische Antriebstechnik; 2018; Paderborn University</p>
+</div>
+<div class="citation" id="boecker2018b" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Boecker2018b<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>)</span>
+<p>Böcker, Joachim; Controlled Three-Phase Drives; 2018; Paderborn University</p>
+</div>
+<div class="citation" id="chiasson2005" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>Chiasson2005<span class="fn-bracket">]</span></span>
+<p>Chiasson, John; Modeling and High-Performance Control of Electric Machines; 2005; Hoboken, NJ, USA</p>
+</div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, Praneeth Balakrishna, Gerrit Book, Felix Book, Darius Jakobeit, Wilhelm Kirchgässner, Maximilian Schenke, Arne Traue, Oliver Wallscheid.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

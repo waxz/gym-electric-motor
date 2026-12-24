@@ -1,0 +1,1791 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supply Converter Motor Load System (SCML) &mdash; gym-electric-motor 2021 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=37e646e6"></script>
+      <script src="../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Power Electronic Converters" href="converters/converter.html" />
+    <link rel="prev" title="Physical Systems" href="physical_system.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            gym-electric-motor
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Gym Electric Motor Readme:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">Readme</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../readme.html#gym-electric-motor">Gym Electric Motor</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">gym-electric-motor Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../environments/environment.html">Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../environments/permex_dc/permex_dc_envs.html">Permanently Excited DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/cont_cc_permex.html">Continuous Current Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/cont_sc_permex.html">Continuous Speed Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/cont_tc_permex.html">Continuous Torque Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/finite_cc_permex.html">Finite Control Set Current Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/finite_sc_permex.html">Finite Control Set Speed Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/permex_dc/finite_tc_permex.html">Finite Control Set  Torque Control DC Permanently Excited Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/extex_dc/extex_dc_envs.html">Externally Excited DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/cont_cc_extex.html">Continuous Current Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/cont_sc_extex.html">Continuous Speed Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/cont_tc_extex.html">Continuous Torque Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/finite_cc_extex.html">Finite Control Set Current Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/finite_sc_extex.html">Finite Control Set Speed Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/extex_dc/finite_tc_extex.html">Finite Control Set  Torque Control DC Externally Excited Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/series_dc/series_dc_envs.html">Series DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/cont_cc_series.html">Continuous Current Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/cont_sc_series.html">Continuous Speed Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/cont_tc_series.html">Continuous Torque Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/finite_cc_series.html">Finite Control Set Current Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/finite_sc_series.html">Finite Control Set Speed Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/series_dc/finite_tc_series.html">Finite Control Set  Torque Control Series DC Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/shunt_dc/shunt_dc_envs.html">Shunt DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/cont_cc_shunt.html">Continuous Current Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/cont_sc_shunt.html">Continuous Speed Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/cont_tc_shunt.html">Continuous Torque Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/finite_cc_shunt.html">Finite Control Set Current Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/finite_sc_shunt.html">Finite Control Set Speed Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/shunt_dc/finite_tc_shunt.html">Finite Control Set  Torque Control Shunt DC Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/pmsm/pmsm_envs.html">Permanent Magnet Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/cont_cc_pmsm.html">Current Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/cont_sc_pmsm.html">Speed Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/cont_tc_pmsm.html">Torque Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/finite_cc_pmsm.html">Finite Control Set Current Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/finite_sc_pmsm.html">Finite Control Set Speed Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/pmsm/finite_tc_pmsm.html">Finite Control Set Torque Control Permanent Magnet Synchronous Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/eesm/eesm_envs.html">Externally Excited Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/cont_cc_eesm.html">Continuous Control Set Current Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/cont_sc_eesm.html">Continuous Control Set Speed Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/cont_tc_eesm.html">Continuous Control Set Torque Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/finite_cc_eesm.html">Finite Control Set Current Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/finite_sc_eesm.html">Finite Control Set Speed Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/eesm/finite_tc_eesm.html">Finite Control Set Torque Control Externally Excited Synchronous Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/synrm/synrm_envs.html">Synchronous Reluctance Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/abccont_cc_synrm.html">Abc-Continuous Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/abccont_sc_synrm.html">Abc-Continuous Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/abccont_tc_synrm.html">Abc-Continuous Torque Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/dqcont_cc_synrm.html">Dq-Continuous Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/dqcont_sc_synrm.html">Dq-Continuous Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/dqcont_tc_synrm.html">Dq-Continuous Torque Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/finite_cc_synrm.html">Finite Control Set Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/finite_sc_synrm.html">Finite Control Set Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/synrm/finite_tc_synrm.html">Finite Control Set Torque Control Synchronous Reluctance Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/scim/scim_envs.html">Squirrel Cage Induction Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/abccont_cc_scim.html">Abc-Continuous Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/abccont_sc_scim.html">Abc-Continuous Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/abccont_tc_scim.html">Abc-Continuous Torque Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/dqcont_cc_scim.html">Dq-Continuous Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/dqcont_sc_scim.html">Dq-Continuous Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/dqcont_tc_scim.html">Dq-Continuous Torque Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/finite_cc_scim.html">Finite Control Set Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/finite_sc_scim.html">Finite Control Set Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/scim/finite_tc_scim.html">Finite Control Set Torque Control Squirrel Cage Induction Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/dfim/dfim_envs.html">Doubly Fed Induction Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/abccont_cc_dfim.html">Abc-Continuous Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/abccont_sc_dfim.html">Abc-Continuous Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/abccont_tc_dfim.html">Abc-Continuous Torque Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/dqcont_cc_dfim.html">Dq-Continuous Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/dqcont_sc_dfim.html">Dq-Continuous Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/dqcont_tc_dfim.html">Dq-Continuous Torque Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/finite_cc_dfim.html">Finite Control Set Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/finite_sc_dfim.html">Finite Control Set Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/dfim/finite_tc_dfim.html">Finite Control Set Torque Control Doubly Fed Induction Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/sixpmsm/sixpmsm_envs.html">Six Phase Permanent Magnet Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/cont_cc_sixpmsm.html">Current Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/cont_sc_sixpmsm.html">Speed Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/cont_tc_sixpmsm.html">Torque Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/finite_cc_sixpmsm.html">Finite Control Set Current Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/finite_sc_sixpmsm.html">Finite Control Set Speed Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../environments/sixpmsm/finite_tc_sixpmsm.html">Finite Control Set Torque Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference_generators/reference_generator.html">Reference Generators</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/subepisoded_reference_generator.html">Subepisoded Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/wiener_process_reference_generator.html">Wiener Process Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/sinusoidal_reference_generator.html">Sinusoidal Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/step_reference_generator.html">Step Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/triangular_reference_generator.html">Triangular Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/sawtooth_reference_generator.html">Sawtooth Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/const_reference_generator.html">Constant Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/zero_reference_generator.html">Zero Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/multiple_ref_generator.html">Multiple Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/switched_reference_generator.html">Switched Reference Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reward_functions/reward_function.html">Reward Functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reward_functions/weighted_sum_of_errors.html">Weighted Sum of Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="physical_system.html">Physical Systems</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Supply Converter Motor Load System (SCML)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="converters/converter.html">Power Electronic Converters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="converters/1QC.html">One Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="converters/2QC.html">Two Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="converters/4QC.html">Four Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="converters/B6C.html">Three Phase Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="converters/DoubleConv.html">Multi Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="converters/NoConv.html">No Converter</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mechanical_loads/mechanical_load.html">Mechanical Loads</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mechanical_loads/polystatic.html">Polynomial Static Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mechanical_loads/const_speed_load.html">Constant Speed Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mechanical_loads/ext_speed_load.html">External Speed Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mechanical_loads/ornstein_uhlenbeck_load.html">Ornstein Uhlenbeck Load</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="noise_generators/noise_generator.html">Noise Generators</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="noise_generators/gaussian_white_noise.html">Gaussian White Noise Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="electric_motors/electric_motor.html">Electric Motors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/permex.html">Permanently Excited DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/extex.html">Externally Excited DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/series.html">DC Series Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/shunt.html">DC Shunt Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/pmsm.html">Permanent Magnet Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/eesm.html">Externally Excited Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/synrm.html">Synchronous Reluctance Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/scim.html">Squirrel Cage Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/dfim.html">Doubly Fed Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/dc_base.html">Base DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/three_phase_base.html">Base Three Phase Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/synchronous_base.html">Base Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/induction_base.html">Base Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/sixphase_base.html">Base Six Phase Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="electric_motors/sixphase_pmsm.html">Six Phase Permanent Magnet Synchronous Motor</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="voltage_supplies/voltage_supply.html">Voltage Supplies</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="voltage_supplies/ideal_voltage_supply.html">Ideal Voltage Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="voltage_supplies/rc_voltage_supply.html">RC Voltage Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="voltage_supplies/ac_1_phase_supply.html">AC 1 Phase Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="voltage_supplies/ac_3_phase_supply.html">AC 3 Phase Supply</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ode_solvers/ode_solver.html">ODE-Solvers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ode_solvers/euler.html">Euler Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ode_solvers/scipy_solve_ivp.html">scipy.integrate.solve_ivp Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ode_solvers/scipy_ode.html">scipy.integrate.ode Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ode_solvers/scipy_odeint.html">scipy.integrate.odeint Solver</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../visualizations/visualization.html">Visualization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../visualizations/motor_dashboard.html">Motor Dashboard</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/action_plot.html">Action Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/cumulative_constraint_violation_plot.html">Cumulative Constraint Violation Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/episode_length_plot.html">Episode Length Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/episode_plots.html">Episode Plot (Abstract)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/mean_episode_reward_plot.html">Mean Episode Reward Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/reward_plot.html">Reward Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/state_plot.html">State Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/step_plot.html">Step Plot (Abstract)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/time_plot.html">Time Plot (Abstract)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../visualizations/console_printer.html">Console Printer</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../constraint_monitor.html">Constraint Monitor</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../constraints/constraint.html">Constraint Base Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../constraints/limit_constraint.html">Limit Constraint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../constraints/squared_constraint.html">Squared Constraint</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../core.html">Core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">Utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../callbacks.html">Callbacks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../random_component.html">Random Component</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">GEM-Control Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../parts_gc/usage_guide/usage_guides.html">Usage Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../parts_gc/api_documentation/gem_control.html">GEM Control API Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/stages/stages.html">Stages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/base_controller.html">Base Controller</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/p_controller.html">P Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/i_controller.html">I Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/pi_controller.html">PI Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/pid_controller.html">PID Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/three_point_controller.html">Three Point Controller</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/operation_point_selection.html">Operation Point Selection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/permex_dc_ops.html">Permanent Magnet Exited DC Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/exter_dc_ops.html">External Exited DC Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/series_dc_ops.html">Series DC Motor Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/shunt_dc_ops.html">Shunt DC Motor Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/foc_ops.html">Field Oriented Controller Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/pmsm_ops.html">PMSM Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/eesm_ops.html">EESM Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/scim_ops.html">SCIM Operation Point Selection</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/clipping_stage.html">Clipping Stages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/absolute_clipping_stage.html">Absolute Clipping Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/combined_clipping_stages.html">Combined Clipping Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/squared_clipping_stage.html">Squared Clipping Stage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/abc_transformation.html">ABC Transformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/anti_windup.html">Anti Windup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward.html">EMF Feedforward</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward_ind.html">EMF Feedforward IM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward_eesm.html">EMF Feedforward EESM</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/input_stage.html">Input Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/cont_output_stage.html">Continous Output Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/disc_output_stage.html">Discrete Output Stage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/block_diagrams/block_diagrams.html">Block Diagrams</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/block_diagrams/block_diagram.html">Block Diagram</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/pi_current_controller.html">PI Current Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/torque_controller.html">Torque Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/pi_speed_controller.html">PI Speed Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/mpc_current_controller.html">Finite-Control-Set Model Predictive Control (FCS-MPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/gem_adapter.html">GEM Adapter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/reference_plotter.html">Reference Plotter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/gem_controllers.html">GEM Controllers</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">gym-electric-motor</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="physical_system.html">Physical Systems</a></li>
+      <li class="breadcrumb-item active">Supply Converter Motor Load System (SCML)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/parts_gem/physical_systems/scml_system.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="supply-converter-motor-load-system-scml">
+<h1>Supply Converter Motor Load System (SCML)<a class="headerlink" href="#supply-converter-motor-load-system-scml" title="Link to this heading"></a></h1>
+<p>The technical structure of the SCML-Systems in the GEM-toolbox can bee seen in the figure below.</p>
+<figure class="align-default">
+<img alt="../../_images/SCML_Setting.svg" src="../../_images/SCML_Setting.svg" /></figure>
+<p>The system consists of a Voltage Supply, a Power Electronic Converter, an Electrical Motor and the Mechanical Load.
+Additionally, each SCML-System has got an ODE-Solver for the simulation.</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Subcomponents of the SCML:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="converters/converter.html">Power Electronic Converters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mechanical_loads/mechanical_load.html">Mechanical Loads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="noise_generators/noise_generator.html">Noise Generators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="electric_motors/electric_motor.html">Electric Motors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voltage_supplies/voltage_supply.html">Voltage Supplies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ode_solvers/ode_solver.html">ODE-Solvers</a></li>
+</ul>
+</div>
+<p>The abstract SCML-System defines the overall structure. From this, the DcMotorSystem and the SynchronousMotorSystem
+derive. They only implement private methods. Therefore, the interface to the user stays the same in all cases.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gym_electric_motor.physical_systems.physical_systems.</span></span><span class="sig-name descname"><span class="pre">SCMLSystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">converter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">motor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">load</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">supply</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ode_solver</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_jacobian</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#SCMLSystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="physical_system.html#gym_electric_motor.core.PhysicalSystem" title="gym_electric_motor.core.PhysicalSystem"><code class="xref py py-class docutils literal notranslate"><span class="pre">PhysicalSystem</span></code></a>, <a class="reference internal" href="../random_component.html#gym_electric_motor.RandomComponent" title="gym_electric_motor.random_component.RandomComponent"><code class="xref py py-class docutils literal notranslate"><span class="pre">RandomComponent</span></code></a></p>
+<p>The SCML(Supply-Converter-Motor-Load)-System is used for the simulation of
+a technical setting consisting of these components and a solver for the electrical ODE of the motor and mechanical
+ODE of the load.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>converter</strong> (<a class="reference internal" href="converters/converter.html#gym_electric_motor.physical_systems.converters.PowerElectronicConverter" title="gym_electric_motor.physical_systems.converters.PowerElectronicConverter"><em>PowerElectronicConverter</em></a>) – Converter for the physical system</p></li>
+<li><p><strong>motor</strong> (<a class="reference internal" href="electric_motors/electric_motor.html#gym_electric_motor.physical_systems.electric_motors.ElectricMotor" title="gym_electric_motor.physical_systems.electric_motors.ElectricMotor"><em>ElectricMotor</em></a>) – Motor of the system</p></li>
+<li><p><strong>load</strong> (<a class="reference internal" href="mechanical_loads/mechanical_load.html#gym_electric_motor.physical_systems.mechanical_loads.MechanicalLoad" title="gym_electric_motor.physical_systems.mechanical_loads.MechanicalLoad"><em>MechanicalLoad</em></a>) – Mechanical Load of the System</p></li>
+<li><p><strong>supply</strong> (<a class="reference internal" href="voltage_supplies/voltage_supply.html#gym_electric_motor.physical_systems.voltage_supplies.VoltageSupply" title="gym_electric_motor.physical_systems.voltage_supplies.VoltageSupply"><em>VoltageSupply</em></a>) – Voltage Supply</p></li>
+<li><p><strong>ode_solver</strong> (<a class="reference internal" href="ode_solvers/ode_solver.html#gym_electric_motor.physical_systems.solvers.OdeSolver" title="gym_electric_motor.physical_systems.solvers.OdeSolver"><em>OdeSolver</em></a>) – Ode Solver to use in this setting</p></li>
+<li><p><strong>tau</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – discrete time step of the system</p></li>
+<li><p><strong>calc_jacobian</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – If True, the jacobian matrices will be taken into account for the ode-solvers.
+Default: The jacobians are used, if available</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.close" title="Link to this definition"></a></dt>
+<dd><p>Called, when the environment is closed.
+Close the System and all of its submodules by closing files, saving logs etc.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.next_generator">
+<span class="sig-name descname"><span class="pre">next_generator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.next_generator" title="Link to this definition"></a></dt>
+<dd><p>Sets a new reference generator for a new episode.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#SCMLSystem.reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset all the systems modules to an initial state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The new state of the system.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#SCMLSystem.seed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.seed" title="Link to this definition"></a></dt>
+<dd><p>The function to set the seed.</p>
+<p>This function is called by within the global seed call of the environment. The environment passes the sub-seed
+to this component that is generated based on the source-seed of the env.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>seed</strong> (<em>(</em><em>np.random.SeedSequence</em><em>, </em><em>None</em><em>)</em>) – Seed sequence to derive new seeds and reference generators at every
+episode start. Default: None (a new SeedSequence is generated).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list containing all seeds within this RandomComponent. In general, this list has length 1.
+If the RandomComponent holds further RandomComponent instances, the list has to contain also these
+entropies. The entropy of this instance has to be placed always at first place.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List(<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.simulate">
+<span class="sig-name descname"><span class="pre">simulate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#SCMLSystem.simulate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.simulate" title="Link to this definition"></a></dt>
+<dd><p>Simulation of the Physical System for one time step with the input action.
+This method is called in the environment in every step to update the systems state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>action</strong> (<em>element</em><em> of </em><em>action_space</em>) – The action to play on the system for the next time step.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The systems state after the action was applied.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>element of state_space</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.CURRENTS_IDX">
+<span class="sig-name descname"><span class="pre">CURRENTS_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.CURRENTS_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.OMEGA_IDX">
+<span class="sig-name descname"><span class="pre">OMEGA_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.OMEGA_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.TORQUE_IDX">
+<span class="sig-name descname"><span class="pre">TORQUE_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.TORQUE_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.U_SUP_IDX">
+<span class="sig-name descname"><span class="pre">U_SUP_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-1</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.U_SUP_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.VOLTAGES_IDX">
+<span class="sig-name descname"><span class="pre">VOLTAGES_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.VOLTAGES_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.action_space">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">action_space</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.action_space" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+gymnasium.Space: An Farama Gymnasium Space that describes the possible actions on the system.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.converter">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">converter</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.converter" title="Link to this definition"></a></dt>
+<dd><p>The power electronic converter instance in the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.electrical_motor">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">electrical_motor</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.electrical_motor" title="Link to this definition"></a></dt>
+<dd><p>The electrical motor instance of the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.k">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">k</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.k" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+int: The current systems time step k.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">limits</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.limits" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(float): An array containing the maximum allowed physical values for each state variable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.mechanical_load">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mechanical_load</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.mechanical_load" title="Link to this definition"></a></dt>
+<dd><p>The mechanical load instance in the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.nominal_state">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nominal_state</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.nominal_state" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(float): An array containing the nominal values for each state variable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.random_generator">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">random_generator</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.random_generator" title="Link to this definition"></a></dt>
+<dd><p>The random generator that has to be used to draw the random numbers.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.seed_sequence">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">seed_sequence</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.seed_sequence" title="Link to this definition"></a></dt>
+<dd><p>The base seed sequence that generates the sub generators and sub seeds at every environment reset.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.state_names">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_names</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.state_names" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(str): Array containing the names of the systems states.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.state_positions">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_positions</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.state_positions" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+dict(int): Dictionary mapping the state names to its positions in the state arrays</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.state_space">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_space</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.state_space" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+gymnasium.Space: An Farama Gymnasium Space that describes the possible states of the system.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.supply">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supply</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.supply" title="Link to this definition"></a></dt>
+<dd><p>The voltage supply instance in the physical system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.tau">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">tau</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.tau" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SCMLSystem.unwrapped">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">unwrapped</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem.unwrapped" title="Link to this definition"></a></dt>
+<dd><p>Returns this instance of the physical system.</p>
+<p>If the system is wrapped into multiple PhysicalSystemWrappers this property returns directly the innermost system.</p>
+</dd></dl>
+
+</dd></dl>
+
+<section id="dc-motor-system">
+<h2>Dc Motor System<a class="headerlink" href="#dc-motor-system" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gym_electric_motor.physical_systems.physical_systems.</span></span><span class="sig-name descname"><span class="pre">DcMotorSystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">converter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">motor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">load</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">supply</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ode_solver</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_jacobian</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#DcMotorSystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#gym_electric_motor.physical_systems.physical_systems.SCMLSystem" title="gym_electric_motor.physical_systems.physical_systems.SCMLSystem"><code class="xref py py-class docutils literal notranslate"><span class="pre">SCMLSystem</span></code></a></p>
+<p>SCML-System that can be used for all DC Motors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>converter</strong> (<a class="reference internal" href="converters/converter.html#gym_electric_motor.physical_systems.converters.PowerElectronicConverter" title="gym_electric_motor.physical_systems.converters.PowerElectronicConverter"><em>PowerElectronicConverter</em></a>) – Converter for the physical system</p></li>
+<li><p><strong>motor</strong> (<a class="reference internal" href="electric_motors/electric_motor.html#gym_electric_motor.physical_systems.electric_motors.ElectricMotor" title="gym_electric_motor.physical_systems.electric_motors.ElectricMotor"><em>ElectricMotor</em></a>) – Motor of the system</p></li>
+<li><p><strong>load</strong> (<a class="reference internal" href="mechanical_loads/mechanical_load.html#gym_electric_motor.physical_systems.mechanical_loads.MechanicalLoad" title="gym_electric_motor.physical_systems.mechanical_loads.MechanicalLoad"><em>MechanicalLoad</em></a>) – Mechanical Load of the System</p></li>
+<li><p><strong>supply</strong> (<a class="reference internal" href="voltage_supplies/voltage_supply.html#gym_electric_motor.physical_systems.voltage_supplies.VoltageSupply" title="gym_electric_motor.physical_systems.voltage_supplies.VoltageSupply"><em>VoltageSupply</em></a>) – Voltage Supply</p></li>
+<li><p><strong>ode_solver</strong> (<a class="reference internal" href="ode_solvers/ode_solver.html#gym_electric_motor.physical_systems.solvers.OdeSolver" title="gym_electric_motor.physical_systems.solvers.OdeSolver"><em>OdeSolver</em></a>) – Ode Solver to use in this setting</p></li>
+<li><p><strong>tau</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – discrete time step of the system</p></li>
+<li><p><strong>calc_jacobian</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – If True, the jacobian matrices will be taken into account for the ode-solvers.
+Default: The jacobians are used, if available</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.close" title="Link to this definition"></a></dt>
+<dd><p>Called, when the environment is closed.
+Close the System and all of its submodules by closing files, saving logs etc.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.next_generator">
+<span class="sig-name descname"><span class="pre">next_generator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.next_generator" title="Link to this definition"></a></dt>
+<dd><p>Sets a new reference generator for a new episode.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset all the systems modules to an initial state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The new state of the system.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.seed" title="Link to this definition"></a></dt>
+<dd><p>The function to set the seed.</p>
+<p>This function is called by within the global seed call of the environment. The environment passes the sub-seed
+to this component that is generated based on the source-seed of the env.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>seed</strong> (<em>(</em><em>np.random.SeedSequence</em><em>, </em><em>None</em><em>)</em>) – Seed sequence to derive new seeds and reference generators at every
+episode start. Default: None (a new SeedSequence is generated).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list containing all seeds within this RandomComponent. In general, this list has length 1.
+If the RandomComponent holds further RandomComponent instances, the list has to contain also these
+entropies. The entropy of this instance has to be placed always at first place.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List(<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.simulate">
+<span class="sig-name descname"><span class="pre">simulate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.simulate" title="Link to this definition"></a></dt>
+<dd><p>Simulation of the Physical System for one time step with the input action.
+This method is called in the environment in every step to update the systems state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>action</strong> (<em>element</em><em> of </em><em>action_space</em>) – The action to play on the system for the next time step.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The systems state after the action was applied.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>element of state_space</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.CURRENTS_IDX">
+<span class="sig-name descname"><span class="pre">CURRENTS_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.CURRENTS_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.OMEGA_IDX">
+<span class="sig-name descname"><span class="pre">OMEGA_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.OMEGA_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.TORQUE_IDX">
+<span class="sig-name descname"><span class="pre">TORQUE_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.TORQUE_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.U_SUP_IDX">
+<span class="sig-name descname"><span class="pre">U_SUP_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-1</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.U_SUP_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.VOLTAGES_IDX">
+<span class="sig-name descname"><span class="pre">VOLTAGES_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.VOLTAGES_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.action_space">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">action_space</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.action_space" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+gymnasium.Space: An Farama Gymnasium Space that describes the possible actions on the system.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.converter">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">converter</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.converter" title="Link to this definition"></a></dt>
+<dd><p>The power electronic converter instance in the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.electrical_motor">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">electrical_motor</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.electrical_motor" title="Link to this definition"></a></dt>
+<dd><p>The electrical motor instance of the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.k">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">k</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.k" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+int: The current systems time step k.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">limits</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.limits" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(float): An array containing the maximum allowed physical values for each state variable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.mechanical_load">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mechanical_load</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.mechanical_load" title="Link to this definition"></a></dt>
+<dd><p>The mechanical load instance in the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.nominal_state">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nominal_state</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.nominal_state" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(float): An array containing the nominal values for each state variable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.random_generator">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">random_generator</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.random_generator" title="Link to this definition"></a></dt>
+<dd><p>The random generator that has to be used to draw the random numbers.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.seed_sequence">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">seed_sequence</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.seed_sequence" title="Link to this definition"></a></dt>
+<dd><p>The base seed sequence that generates the sub generators and sub seeds at every environment reset.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.state_names">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_names</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.state_names" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(str): Array containing the names of the systems states.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.state_positions">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_positions</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.state_positions" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+dict(int): Dictionary mapping the state names to its positions in the state arrays</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.state_space">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_space</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.state_space" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+gymnasium.Space: An Farama Gymnasium Space that describes the possible states of the system.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.supply">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supply</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.supply" title="Link to this definition"></a></dt>
+<dd><p>The voltage supply instance in the physical system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.tau">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">tau</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.tau" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.unwrapped">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">unwrapped</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DcMotorSystem.unwrapped" title="Link to this definition"></a></dt>
+<dd><p>Returns this instance of the physical system.</p>
+<p>If the system is wrapped into multiple PhysicalSystemWrappers this property returns directly the innermost system.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="synchronous-motor-system">
+<h2>Synchronous Motor System<a class="headerlink" href="#synchronous-motor-system" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gym_electric_motor.physical_systems.physical_systems.</span></span><span class="sig-name descname"><span class="pre">SynchronousMotorSystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">control_space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'abc'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#SynchronousMotorSystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ThreePhaseMotorSystem</span></code></p>
+<p>SCML-System that can be used with all Synchronous Motors</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>control_space</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – (‘abc’ or ‘dq’) Choose, if actions the actions space is in dq or abc space</p></li>
+<li><p><strong>kwargs</strong> – Further arguments to pass tp SCMLSystem</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.abc_to_alphabeta_space">
+<span class="sig-name descname"><span class="pre">abc_to_alphabeta_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">abc_quantities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.abc_to_alphabeta_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from abc to alphabeta space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>abc_quantities</strong> – Three quantities in abc-space (e.g. (u_a, u_b, u_c) or (i_a, i_b, i_c))</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the alphabeta-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_alpha, quantity_beta)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.abc_to_dq_space">
+<span class="sig-name descname"><span class="pre">abc_to_dq_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">abc_quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_el</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normed_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.abc_to_dq_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from abc to dq space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>abc_quantities</strong> – Three quantities in abc-space (e.g. (u_a, u_b, u_c) or (i_a, i_b, i_c))</p></li>
+<li><p><strong>epsilon_el</strong> – Electrical angle of the motor</p></li>
+<li><p><strong>normed_epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – True, if epsilon is normed to [-1,1] else in [-pi, pi] (default)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the dq-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_d, quantity_q)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.alphabeta_to_abc_space">
+<span class="sig-name descname"><span class="pre">alphabeta_to_abc_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alphabeta_quantities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.alphabeta_to_abc_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from dq to abc space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>alphabeta_quantities</strong> – Two quantities in alphabeta-space (e.g. (u_alpha, u_beta) or (i_alpha, i_beta))</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the abc-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_a, quantity_b, quantity_c)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.alphabeta_to_dq_space">
+<span class="sig-name descname"><span class="pre">alphabeta_to_dq_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alphabeta_quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_el</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normed_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.alphabeta_to_dq_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from alphabeta to dq space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>alphabeta_quantities</strong> – Two quantities in alphabeta-space (e.g. (u_alpha, u_beta) or (i_alpha, i_beta))</p></li>
+<li><p><strong>epsilon_el</strong> – Electrical angle of the motor</p></li>
+<li><p><strong>normed_epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – True, if epsilon is normed to [-1,1] else in [-pi, pi] (default)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the dq-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_d, quantity_q)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.close" title="Link to this definition"></a></dt>
+<dd><p>Called, when the environment is closed.
+Close the System and all of its submodules by closing files, saving logs etc.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.dq_to_abc_space">
+<span class="sig-name descname"><span class="pre">dq_to_abc_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dq_quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_el</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normed_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.dq_to_abc_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from dq to abc space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dq_quantities</strong> – Three quantities in dq-space (e.g. (u_d, u_q) or (i_d, i_q))</p></li>
+<li><p><strong>epsilon_el</strong> – Electrical angle of the motor</p></li>
+<li><p><strong>normed_epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – True, if epsilon is normed to [-1,1] else in [-pi, pi] (default)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the abc-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_a, quantity_b, quantity_c)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.dq_to_alphabeta_space">
+<span class="sig-name descname"><span class="pre">dq_to_alphabeta_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dq_quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_el</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normed_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.dq_to_alphabeta_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from dq to alphabeta space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dq_quantities</strong> – Two quantities in dq-space (e.g. (u_d, u_q) or (i_d, i_q))</p></li>
+<li><p><strong>epsilon_el</strong> – Electrical angle of the motor</p></li>
+<li><p><strong>normed_epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – True, if epsilon is normed to [-1,1] else in [-pi, pi] (default)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the alphabeta-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_alpha, quantity_beta)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.next_generator">
+<span class="sig-name descname"><span class="pre">next_generator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.next_generator" title="Link to this definition"></a></dt>
+<dd><p>Sets a new reference generator for a new episode.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#SynchronousMotorSystem.reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset all the systems modules to an initial state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The new state of the system.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.seed" title="Link to this definition"></a></dt>
+<dd><p>The function to set the seed.</p>
+<p>This function is called by within the global seed call of the environment. The environment passes the sub-seed
+to this component that is generated based on the source-seed of the env.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>seed</strong> (<em>(</em><em>np.random.SeedSequence</em><em>, </em><em>None</em><em>)</em>) – Seed sequence to derive new seeds and reference generators at every
+episode start. Default: None (a new SeedSequence is generated).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list containing all seeds within this RandomComponent. In general, this list has length 1.
+If the RandomComponent holds further RandomComponent instances, the list has to contain also these
+entropies. The entropy of this instance has to be placed always at first place.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List(<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.simulate">
+<span class="sig-name descname"><span class="pre">simulate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#SynchronousMotorSystem.simulate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.simulate" title="Link to this definition"></a></dt>
+<dd><p>Simulation of the Physical System for one time step with the input action.
+This method is called in the environment in every step to update the systems state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>action</strong> (<em>element</em><em> of </em><em>action_space</em>) – The action to play on the system for the next time step.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The systems state after the action was applied.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>element of state_space</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.CURRENTS_IDX">
+<span class="sig-name descname"><span class="pre">CURRENTS_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.CURRENTS_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.OMEGA_IDX">
+<span class="sig-name descname"><span class="pre">OMEGA_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.OMEGA_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.TORQUE_IDX">
+<span class="sig-name descname"><span class="pre">TORQUE_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.TORQUE_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.U_SUP_IDX">
+<span class="sig-name descname"><span class="pre">U_SUP_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-1</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.U_SUP_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.VOLTAGES_IDX">
+<span class="sig-name descname"><span class="pre">VOLTAGES_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.VOLTAGES_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.action_space">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">action_space</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.action_space" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+gymnasium.Space: An Farama Gymnasium Space that describes the possible actions on the system.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.converter">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">converter</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.converter" title="Link to this definition"></a></dt>
+<dd><p>The power electronic converter instance in the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.electrical_motor">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">electrical_motor</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.electrical_motor" title="Link to this definition"></a></dt>
+<dd><p>The electrical motor instance of the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.k">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">k</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.k" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+int: The current systems time step k.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">limits</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.limits" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(float): An array containing the maximum allowed physical values for each state variable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.mechanical_load">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mechanical_load</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.mechanical_load" title="Link to this definition"></a></dt>
+<dd><p>The mechanical load instance in the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.nominal_state">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nominal_state</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.nominal_state" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(float): An array containing the nominal values for each state variable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.random_generator">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">random_generator</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.random_generator" title="Link to this definition"></a></dt>
+<dd><p>The random generator that has to be used to draw the random numbers.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.seed_sequence">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">seed_sequence</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.seed_sequence" title="Link to this definition"></a></dt>
+<dd><p>The base seed sequence that generates the sub generators and sub seeds at every environment reset.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.state_names">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_names</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.state_names" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(str): Array containing the names of the systems states.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.state_positions">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_positions</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.state_positions" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+dict(int): Dictionary mapping the state names to its positions in the state arrays</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.state_space">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_space</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.state_space" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+gymnasium.Space: An Farama Gymnasium Space that describes the possible states of the system.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.supply">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supply</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.supply" title="Link to this definition"></a></dt>
+<dd><p>The voltage supply instance in the physical system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.tau">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">tau</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.tau" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.unwrapped">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">unwrapped</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SynchronousMotorSystem.unwrapped" title="Link to this definition"></a></dt>
+<dd><p>Returns this instance of the physical system.</p>
+<p>If the system is wrapped into multiple PhysicalSystemWrappers this property returns directly the innermost system.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="squirrel-cage-induction-motor-system">
+<h2>Squirrel Cage Induction Motor System<a class="headerlink" href="#squirrel-cage-induction-motor-system" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gym_electric_motor.physical_systems.physical_systems.</span></span><span class="sig-name descname"><span class="pre">SquirrelCageInductionMotorSystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">control_space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'abc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ode_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'scipy.ode'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#SquirrelCageInductionMotorSystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ThreePhaseMotorSystem</span></code></p>
+<p>SCML-System for the Squirrel Cage Induction Motor</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>control_space</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – (‘abc’ or ‘dq’) Choose, if actions the actions space is in dq or abc space</p></li>
+<li><p><strong>kwargs</strong> – Further arguments to pass tp SCMLSystem</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.abc_to_alphabeta_space">
+<span class="sig-name descname"><span class="pre">abc_to_alphabeta_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">abc_quantities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.abc_to_alphabeta_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from abc to alphabeta space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>abc_quantities</strong> – Three quantities in abc-space (e.g. (u_a, u_b, u_c) or (i_a, i_b, i_c))</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the alphabeta-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_alpha, quantity_beta)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.abc_to_dq_space">
+<span class="sig-name descname"><span class="pre">abc_to_dq_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">abc_quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_el</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normed_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.abc_to_dq_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from abc to dq space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>abc_quantities</strong> – Three quantities in abc-space (e.g. (u_a, u_b, u_c) or (i_a, i_b, i_c))</p></li>
+<li><p><strong>epsilon_el</strong> – Electrical angle of the motor</p></li>
+<li><p><strong>normed_epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – True, if epsilon is normed to [-1,1] else in [-pi, pi] (default)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the dq-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_d, quantity_q)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.alphabeta_to_abc_space">
+<span class="sig-name descname"><span class="pre">alphabeta_to_abc_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alphabeta_quantities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.alphabeta_to_abc_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from dq to abc space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>alphabeta_quantities</strong> – Two quantities in alphabeta-space (e.g. (u_alpha, u_beta) or (i_alpha, i_beta))</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the abc-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_a, quantity_b, quantity_c)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.alphabeta_to_dq_space">
+<span class="sig-name descname"><span class="pre">alphabeta_to_dq_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alphabeta_quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_el</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normed_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.alphabeta_to_dq_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from alphabeta to dq space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>alphabeta_quantities</strong> – Two quantities in alphabeta-space (e.g. (u_alpha, u_beta) or (i_alpha, i_beta))</p></li>
+<li><p><strong>epsilon_el</strong> – Electrical angle of the motor</p></li>
+<li><p><strong>normed_epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – True, if epsilon is normed to [-1,1] else in [-pi, pi] (default)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the dq-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_d, quantity_q)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.calculate_field_angle">
+<span class="sig-name descname"><span class="pre">calculate_field_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#SquirrelCageInductionMotorSystem.calculate_field_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.calculate_field_angle" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.close" title="Link to this definition"></a></dt>
+<dd><p>Called, when the environment is closed.
+Close the System and all of its submodules by closing files, saving logs etc.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.dq_to_abc_space">
+<span class="sig-name descname"><span class="pre">dq_to_abc_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dq_quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_el</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normed_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.dq_to_abc_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from dq to abc space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dq_quantities</strong> – Three quantities in dq-space (e.g. (u_d, u_q) or (i_d, i_q))</p></li>
+<li><p><strong>epsilon_el</strong> – Electrical angle of the motor</p></li>
+<li><p><strong>normed_epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – True, if epsilon is normed to [-1,1] else in [-pi, pi] (default)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the abc-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_a, quantity_b, quantity_c)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.dq_to_alphabeta_space">
+<span class="sig-name descname"><span class="pre">dq_to_alphabeta_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dq_quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_el</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normed_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.dq_to_alphabeta_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from dq to alphabeta space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dq_quantities</strong> – Two quantities in dq-space (e.g. (u_d, u_q) or (i_d, i_q))</p></li>
+<li><p><strong>epsilon_el</strong> – Electrical angle of the motor</p></li>
+<li><p><strong>normed_epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – True, if epsilon is normed to [-1,1] else in [-pi, pi] (default)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the alphabeta-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_alpha, quantity_beta)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.next_generator">
+<span class="sig-name descname"><span class="pre">next_generator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.next_generator" title="Link to this definition"></a></dt>
+<dd><p>Sets a new reference generator for a new episode.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#SquirrelCageInductionMotorSystem.reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset all the systems modules to an initial state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The new state of the system.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.seed" title="Link to this definition"></a></dt>
+<dd><p>The function to set the seed.</p>
+<p>This function is called by within the global seed call of the environment. The environment passes the sub-seed
+to this component that is generated based on the source-seed of the env.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>seed</strong> (<em>(</em><em>np.random.SeedSequence</em><em>, </em><em>None</em><em>)</em>) – Seed sequence to derive new seeds and reference generators at every
+episode start. Default: None (a new SeedSequence is generated).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list containing all seeds within this RandomComponent. In general, this list has length 1.
+If the RandomComponent holds further RandomComponent instances, the list has to contain also these
+entropies. The entropy of this instance has to be placed always at first place.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List(<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.simulate">
+<span class="sig-name descname"><span class="pre">simulate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#SquirrelCageInductionMotorSystem.simulate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.simulate" title="Link to this definition"></a></dt>
+<dd><p>Simulation of the Physical System for one time step with the input action.
+This method is called in the environment in every step to update the systems state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>action</strong> (<em>element</em><em> of </em><em>action_space</em>) – The action to play on the system for the next time step.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The systems state after the action was applied.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>element of state_space</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.CURRENTS_IDX">
+<span class="sig-name descname"><span class="pre">CURRENTS_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.CURRENTS_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.OMEGA_IDX">
+<span class="sig-name descname"><span class="pre">OMEGA_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.OMEGA_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.TORQUE_IDX">
+<span class="sig-name descname"><span class="pre">TORQUE_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.TORQUE_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.U_SUP_IDX">
+<span class="sig-name descname"><span class="pre">U_SUP_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-1</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.U_SUP_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.VOLTAGES_IDX">
+<span class="sig-name descname"><span class="pre">VOLTAGES_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.VOLTAGES_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.action_space">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">action_space</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.action_space" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+gymnasium.Space: An Farama Gymnasium Space that describes the possible actions on the system.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.converter">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">converter</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.converter" title="Link to this definition"></a></dt>
+<dd><p>The power electronic converter instance in the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.electrical_motor">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">electrical_motor</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.electrical_motor" title="Link to this definition"></a></dt>
+<dd><p>The electrical motor instance of the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.k">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">k</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.k" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+int: The current systems time step k.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">limits</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.limits" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(float): An array containing the maximum allowed physical values for each state variable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.mechanical_load">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mechanical_load</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.mechanical_load" title="Link to this definition"></a></dt>
+<dd><p>The mechanical load instance in the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.nominal_state">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nominal_state</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.nominal_state" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(float): An array containing the nominal values for each state variable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.random_generator">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">random_generator</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.random_generator" title="Link to this definition"></a></dt>
+<dd><p>The random generator that has to be used to draw the random numbers.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.seed_sequence">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">seed_sequence</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.seed_sequence" title="Link to this definition"></a></dt>
+<dd><p>The base seed sequence that generates the sub generators and sub seeds at every environment reset.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.state_names">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_names</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.state_names" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(str): Array containing the names of the systems states.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.state_positions">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_positions</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.state_positions" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+dict(int): Dictionary mapping the state names to its positions in the state arrays</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.state_space">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_space</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.state_space" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+gymnasium.Space: An Farama Gymnasium Space that describes the possible states of the system.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.supply">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supply</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.supply" title="Link to this definition"></a></dt>
+<dd><p>The voltage supply instance in the physical system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.tau">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">tau</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.tau" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.unwrapped">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">unwrapped</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.SquirrelCageInductionMotorSystem.unwrapped" title="Link to this definition"></a></dt>
+<dd><p>Returns this instance of the physical system.</p>
+<p>If the system is wrapped into multiple PhysicalSystemWrappers this property returns directly the innermost system.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="doubly-fed-induction-motor-system">
+<h2>Doubly Fed Induction Motor System<a class="headerlink" href="#doubly-fed-induction-motor-system" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gym_electric_motor.physical_systems.physical_systems.</span></span><span class="sig-name descname"><span class="pre">DoublyFedInductionMotorSystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ode_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'scipy.ode'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#DoublyFedInductionMotorSystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ThreePhaseMotorSystem</span></code></p>
+<p>SCML-System for the Doubly Fed Induction Motor</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>kwargs</strong> – Further arguments to pass tp SCMLSystem</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.abc_to_alphabeta_space">
+<span class="sig-name descname"><span class="pre">abc_to_alphabeta_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">abc_quantities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.abc_to_alphabeta_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from abc to alphabeta space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>abc_quantities</strong> – Three quantities in abc-space (e.g. (u_a, u_b, u_c) or (i_a, i_b, i_c))</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the alphabeta-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_alpha, quantity_beta)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.abc_to_dq_space">
+<span class="sig-name descname"><span class="pre">abc_to_dq_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">abc_quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_el</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normed_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.abc_to_dq_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from abc to dq space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>abc_quantities</strong> – Three quantities in abc-space (e.g. (u_a, u_b, u_c) or (i_a, i_b, i_c))</p></li>
+<li><p><strong>epsilon_el</strong> – Electrical angle of the motor</p></li>
+<li><p><strong>normed_epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – True, if epsilon is normed to [-1,1] else in [-pi, pi] (default)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the dq-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_d, quantity_q)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.alphabeta_to_abc_space">
+<span class="sig-name descname"><span class="pre">alphabeta_to_abc_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alphabeta_quantities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.alphabeta_to_abc_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from dq to abc space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>alphabeta_quantities</strong> – Two quantities in alphabeta-space (e.g. (u_alpha, u_beta) or (i_alpha, i_beta))</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the abc-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_a, quantity_b, quantity_c)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.alphabeta_to_dq_space">
+<span class="sig-name descname"><span class="pre">alphabeta_to_dq_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alphabeta_quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_el</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normed_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.alphabeta_to_dq_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from alphabeta to dq space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>alphabeta_quantities</strong> – Two quantities in alphabeta-space (e.g. (u_alpha, u_beta) or (i_alpha, i_beta))</p></li>
+<li><p><strong>epsilon_el</strong> – Electrical angle of the motor</p></li>
+<li><p><strong>normed_epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – True, if epsilon is normed to [-1,1] else in [-pi, pi] (default)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the dq-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_d, quantity_q)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.calculate_field_angle">
+<span class="sig-name descname"><span class="pre">calculate_field_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#DoublyFedInductionMotorSystem.calculate_field_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.calculate_field_angle" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.calculate_rotor_current">
+<span class="sig-name descname"><span class="pre">calculate_rotor_current</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#DoublyFedInductionMotorSystem.calculate_rotor_current"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.calculate_rotor_current" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.close" title="Link to this definition"></a></dt>
+<dd><p>Called, when the environment is closed.
+Close the System and all of its submodules by closing files, saving logs etc.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.dq_to_abc_space">
+<span class="sig-name descname"><span class="pre">dq_to_abc_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dq_quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_el</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normed_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.dq_to_abc_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from dq to abc space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dq_quantities</strong> – Three quantities in dq-space (e.g. (u_d, u_q) or (i_d, i_q))</p></li>
+<li><p><strong>epsilon_el</strong> – Electrical angle of the motor</p></li>
+<li><p><strong>normed_epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – True, if epsilon is normed to [-1,1] else in [-pi, pi] (default)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the abc-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_a, quantity_b, quantity_c)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.dq_to_alphabeta_space">
+<span class="sig-name descname"><span class="pre">dq_to_alphabeta_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dq_quantities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon_el</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normed_epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.dq_to_alphabeta_space" title="Link to this definition"></a></dt>
+<dd><p>Transformation from dq to alphabeta space</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dq_quantities</strong> – Two quantities in dq-space (e.g. (u_d, u_q) or (i_d, i_q))</p></li>
+<li><p><strong>epsilon_el</strong> – Electrical angle of the motor</p></li>
+<li><p><strong>normed_epsilon</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – True, if epsilon is normed to [-1,1] else in [-pi, pi] (default)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The quantities in the alphabeta-space</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(quantity_alpha, quantity_beta)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.next_generator">
+<span class="sig-name descname"><span class="pre">next_generator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.next_generator" title="Link to this definition"></a></dt>
+<dd><p>Sets a new reference generator for a new episode.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#DoublyFedInductionMotorSystem.reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset all the systems modules to an initial state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The new state of the system.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.seed" title="Link to this definition"></a></dt>
+<dd><p>The function to set the seed.</p>
+<p>This function is called by within the global seed call of the environment. The environment passes the sub-seed
+to this component that is generated based on the source-seed of the env.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>seed</strong> (<em>(</em><em>np.random.SeedSequence</em><em>, </em><em>None</em><em>)</em>) – Seed sequence to derive new seeds and reference generators at every
+episode start. Default: None (a new SeedSequence is generated).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list containing all seeds within this RandomComponent. In general, this list has length 1.
+If the RandomComponent holds further RandomComponent instances, the list has to contain also these
+entropies. The entropy of this instance has to be placed always at first place.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List(<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.simulate">
+<span class="sig-name descname"><span class="pre">simulate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/physical_systems/physical_systems.html#DoublyFedInductionMotorSystem.simulate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.simulate" title="Link to this definition"></a></dt>
+<dd><p>Simulation of the Physical System for one time step with the input action.
+This method is called in the environment in every step to update the systems state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>action</strong> (<em>element</em><em> of </em><em>action_space</em>) – The action to play on the system for the next time step.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The systems state after the action was applied.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>element of state_space</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.CURRENTS_IDX">
+<span class="sig-name descname"><span class="pre">CURRENTS_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.CURRENTS_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.OMEGA_IDX">
+<span class="sig-name descname"><span class="pre">OMEGA_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.OMEGA_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.TORQUE_IDX">
+<span class="sig-name descname"><span class="pre">TORQUE_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.TORQUE_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.U_SUP_IDX">
+<span class="sig-name descname"><span class="pre">U_SUP_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-1</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.U_SUP_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.VOLTAGES_IDX">
+<span class="sig-name descname"><span class="pre">VOLTAGES_IDX</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></em><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.VOLTAGES_IDX" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.action_space">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">action_space</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.action_space" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+gymnasium.Space: An Farama Gymnasium Space that describes the possible actions on the system.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.converter">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">converter</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.converter" title="Link to this definition"></a></dt>
+<dd><p>The power electronic converter instance in the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.electrical_motor">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">electrical_motor</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.electrical_motor" title="Link to this definition"></a></dt>
+<dd><p>The electrical motor instance of the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.k">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">k</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.k" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+int: The current systems time step k.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">limits</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.limits" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(float): An array containing the maximum allowed physical values for each state variable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.mechanical_load">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">mechanical_load</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.mechanical_load" title="Link to this definition"></a></dt>
+<dd><p>The mechanical load instance in the system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.nominal_state">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nominal_state</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.nominal_state" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(float): An array containing the nominal values for each state variable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.random_generator">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">random_generator</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.random_generator" title="Link to this definition"></a></dt>
+<dd><p>The random generator that has to be used to draw the random numbers.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.seed_sequence">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">seed_sequence</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.seed_sequence" title="Link to this definition"></a></dt>
+<dd><p>The base seed sequence that generates the sub generators and sub seeds at every environment reset.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.state_names">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_names</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.state_names" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ndarray(str): Array containing the names of the systems states.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.state_positions">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_positions</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.state_positions" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+dict(int): Dictionary mapping the state names to its positions in the state arrays</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.state_space">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_space</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.state_space" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+gymnasium.Space: An Farama Gymnasium Space that describes the possible states of the system.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.supply">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supply</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.supply" title="Link to this definition"></a></dt>
+<dd><p>The voltage supply instance in the physical system</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.tau">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">tau</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.tau" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.unwrapped">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">unwrapped</span></span><a class="headerlink" href="#gym_electric_motor.physical_systems.physical_systems.DoublyFedInductionMotorSystem.unwrapped" title="Link to this definition"></a></dt>
+<dd><p>Returns this instance of the physical system.</p>
+<p>If the system is wrapped into multiple PhysicalSystemWrappers this property returns directly the innermost system.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="physical_system.html" class="btn btn-neutral float-left" title="Physical Systems" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="converters/converter.html" class="btn btn-neutral float-right" title="Power Electronic Converters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, Praneeth Balakrishna, Gerrit Book, Felix Book, Darius Jakobeit, Wilhelm Kirchgässner, Maximilian Schenke, Arne Traue, Oliver Wallscheid.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

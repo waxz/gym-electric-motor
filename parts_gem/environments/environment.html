@@ -1,0 +1,1136 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Environments &mdash; gym-electric-motor 2021 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=37e646e6"></script>
+      <script src="../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Permanently Excited DC Motor Environments" href="permex_dc/permex_dc_envs.html" />
+    <link rel="prev" title="Readme" href="../readme.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            gym-electric-motor
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Gym Electric Motor Readme:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">Readme</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../readme.html#gym-electric-motor">Gym Electric Motor</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">gym-electric-motor Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="permex_dc/permex_dc_envs.html">Permanently Excited DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="permex_dc/cont_cc_permex.html">Continuous Current Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permex_dc/cont_sc_permex.html">Continuous Speed Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permex_dc/cont_tc_permex.html">Continuous Torque Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permex_dc/finite_cc_permex.html">Finite Control Set Current Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permex_dc/finite_sc_permex.html">Finite Control Set Speed Control DC Permanently Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="permex_dc/finite_tc_permex.html">Finite Control Set  Torque Control DC Permanently Excited Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="extex_dc/extex_dc_envs.html">Externally Excited DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="extex_dc/cont_cc_extex.html">Continuous Current Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="extex_dc/cont_sc_extex.html">Continuous Speed Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="extex_dc/cont_tc_extex.html">Continuous Torque Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="extex_dc/finite_cc_extex.html">Finite Control Set Current Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="extex_dc/finite_sc_extex.html">Finite Control Set Speed Control DC Externally Excited Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="extex_dc/finite_tc_extex.html">Finite Control Set  Torque Control DC Externally Excited Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="series_dc/series_dc_envs.html">Series DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="series_dc/cont_cc_series.html">Continuous Current Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="series_dc/cont_sc_series.html">Continuous Speed Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="series_dc/cont_tc_series.html">Continuous Torque Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="series_dc/finite_cc_series.html">Finite Control Set Current Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="series_dc/finite_sc_series.html">Finite Control Set Speed Control Series DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="series_dc/finite_tc_series.html">Finite Control Set  Torque Control Series DC Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="shunt_dc/shunt_dc_envs.html">Shunt DC Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="shunt_dc/cont_cc_shunt.html">Continuous Current Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shunt_dc/cont_sc_shunt.html">Continuous Speed Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shunt_dc/cont_tc_shunt.html">Continuous Torque Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shunt_dc/finite_cc_shunt.html">Finite Control Set Current Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shunt_dc/finite_sc_shunt.html">Finite Control Set Speed Control Shunt DC Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="shunt_dc/finite_tc_shunt.html">Finite Control Set  Torque Control Shunt DC Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pmsm/pmsm_envs.html">Permanent Magnet Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="pmsm/cont_cc_pmsm.html">Current Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pmsm/cont_sc_pmsm.html">Speed Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pmsm/cont_tc_pmsm.html">Torque Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pmsm/finite_cc_pmsm.html">Finite Control Set Current Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pmsm/finite_sc_pmsm.html">Finite Control Set Speed Control Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pmsm/finite_tc_pmsm.html">Finite Control Set Torque Control Permanent Magnet Synchronous Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="eesm/eesm_envs.html">Externally Excited Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="eesm/cont_cc_eesm.html">Continuous Control Set Current Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eesm/cont_sc_eesm.html">Continuous Control Set Speed Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eesm/cont_tc_eesm.html">Continuous Control Set Torque Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eesm/finite_cc_eesm.html">Finite Control Set Current Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eesm/finite_sc_eesm.html">Finite Control Set Speed Control Externally Excited Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eesm/finite_tc_eesm.html">Finite Control Set Torque Control Externally Excited Synchronous Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="synrm/synrm_envs.html">Synchronous Reluctance Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="synrm/abccont_cc_synrm.html">Abc-Continuous Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="synrm/abccont_sc_synrm.html">Abc-Continuous Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="synrm/abccont_tc_synrm.html">Abc-Continuous Torque Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="synrm/dqcont_cc_synrm.html">Dq-Continuous Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="synrm/dqcont_sc_synrm.html">Dq-Continuous Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="synrm/dqcont_tc_synrm.html">Dq-Continuous Torque Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="synrm/finite_cc_synrm.html">Finite Control Set Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="synrm/finite_sc_synrm.html">Finite Control Set Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="synrm/finite_tc_synrm.html">Finite Control Set Torque Control Synchronous Reluctance Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scim/scim_envs.html">Squirrel Cage Induction Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scim/abccont_cc_scim.html">Abc-Continuous Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scim/abccont_sc_scim.html">Abc-Continuous Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scim/abccont_tc_scim.html">Abc-Continuous Torque Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scim/dqcont_cc_scim.html">Dq-Continuous Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scim/dqcont_sc_scim.html">Dq-Continuous Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scim/dqcont_tc_scim.html">Dq-Continuous Torque Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scim/finite_cc_scim.html">Finite Control Set Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scim/finite_sc_scim.html">Finite Control Set Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scim/finite_tc_scim.html">Finite Control Set Torque Control Squirrel Cage Induction Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dfim/dfim_envs.html">Doubly Fed Induction Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dfim/abccont_cc_dfim.html">Abc-Continuous Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dfim/abccont_sc_dfim.html">Abc-Continuous Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dfim/abccont_tc_dfim.html">Abc-Continuous Torque Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dfim/dqcont_cc_dfim.html">Dq-Continuous Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dfim/dqcont_sc_dfim.html">Dq-Continuous Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dfim/dqcont_tc_dfim.html">Dq-Continuous Torque Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dfim/finite_cc_dfim.html">Finite Control Set Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dfim/finite_sc_dfim.html">Finite Control Set Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dfim/finite_tc_dfim.html">Finite Control Set Torque Control Doubly Fed Induction Motor Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sixpmsm/sixpmsm_envs.html">Six Phase Permanent Magnet Synchronous Motor Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sixpmsm/cont_cc_sixpmsm.html">Current Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sixpmsm/cont_sc_sixpmsm.html">Speed Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sixpmsm/cont_tc_sixpmsm.html">Torque Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sixpmsm/finite_cc_sixpmsm.html">Finite Control Set Current Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sixpmsm/finite_sc_sixpmsm.html">Finite Control Set Speed Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sixpmsm/finite_tc_sixpmsm.html">Finite Control Set Torque Control Six Phase Permanent Magnet Synchronous Motor Environment</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference_generators/reference_generator.html">Reference Generators</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/subepisoded_reference_generator.html">Subepisoded Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/wiener_process_reference_generator.html">Wiener Process Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/sinusoidal_reference_generator.html">Sinusoidal Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/step_reference_generator.html">Step Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/triangular_reference_generator.html">Triangular Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/sawtooth_reference_generator.html">Sawtooth Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/const_reference_generator.html">Constant Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/zero_reference_generator.html">Zero Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/multiple_ref_generator.html">Multiple Reference Generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference_generators/switched_reference_generator.html">Switched Reference Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reward_functions/reward_function.html">Reward Functions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reward_functions/weighted_sum_of_errors.html">Weighted Sum of Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../physical_systems/physical_system.html">Physical Systems</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../physical_systems/scml_system.html">Supply Converter Motor Load System (SCML)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../physical_systems/converters/converter.html">Power Electronic Converters</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/converters/1QC.html">One Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/converters/2QC.html">Two Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/converters/4QC.html">Four Quadrant Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/converters/B6C.html">Three Phase Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/converters/DoubleConv.html">Multi Converters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/converters/NoConv.html">No Converter</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../physical_systems/mechanical_loads/mechanical_load.html">Mechanical Loads</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/mechanical_loads/polystatic.html">Polynomial Static Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/mechanical_loads/const_speed_load.html">Constant Speed Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/mechanical_loads/ext_speed_load.html">External Speed Load</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/mechanical_loads/ornstein_uhlenbeck_load.html">Ornstein Uhlenbeck Load</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../physical_systems/noise_generators/noise_generator.html">Noise Generators</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/noise_generators/gaussian_white_noise.html">Gaussian White Noise Generator</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../physical_systems/electric_motors/electric_motor.html">Electric Motors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/permex.html">Permanently Excited DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/extex.html">Externally Excited DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/series.html">DC Series Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/shunt.html">DC Shunt Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/pmsm.html">Permanent Magnet Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/eesm.html">Externally Excited Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/synrm.html">Synchronous Reluctance Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/scim.html">Squirrel Cage Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/dfim.html">Doubly Fed Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/dc_base.html">Base DC Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/three_phase_base.html">Base Three Phase Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/synchronous_base.html">Base Synchronous Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/induction_base.html">Base Induction Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/sixphase_base.html">Base Six Phase Motor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/electric_motors/sixphase_pmsm.html">Six Phase Permanent Magnet Synchronous Motor</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../physical_systems/voltage_supplies/voltage_supply.html">Voltage Supplies</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/voltage_supplies/ideal_voltage_supply.html">Ideal Voltage Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/voltage_supplies/rc_voltage_supply.html">RC Voltage Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/voltage_supplies/ac_1_phase_supply.html">AC 1 Phase Supply</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/voltage_supplies/ac_3_phase_supply.html">AC 3 Phase Supply</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../physical_systems/ode_solvers/ode_solver.html">ODE-Solvers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/ode_solvers/euler.html">Euler Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/ode_solvers/scipy_solve_ivp.html">scipy.integrate.solve_ivp Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/ode_solvers/scipy_ode.html">scipy.integrate.ode Solver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../physical_systems/ode_solvers/scipy_odeint.html">scipy.integrate.odeint Solver</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../visualizations/visualization.html">Visualization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../visualizations/motor_dashboard.html">Motor Dashboard</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/action_plot.html">Action Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/cumulative_constraint_violation_plot.html">Cumulative Constraint Violation Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/episode_length_plot.html">Episode Length Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/episode_plots.html">Episode Plot (Abstract)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/mean_episode_reward_plot.html">Mean Episode Reward Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/reward_plot.html">Reward Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/state_plot.html">State Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/step_plot.html">Step Plot (Abstract)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../visualizations/motor_dashboard_plots/time_plot.html">Time Plot (Abstract)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../visualizations/console_printer.html">Console Printer</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../constraint_monitor.html">Constraint Monitor</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../constraints/constraint.html">Constraint Base Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../constraints/limit_constraint.html">Limit Constraint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../constraints/squared_constraint.html">Squared Constraint</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../core.html">Core</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">Utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../callbacks.html">Callbacks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../random_component.html">Random Component</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">GEM-Control Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../parts_gc/usage_guide/usage_guides.html">Usage Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../parts_gc/api_documentation/gem_control.html">GEM Control API Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/stages/stages.html">Stages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/base_controller.html">Base Controller</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/p_controller.html">P Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/i_controller.html">I Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/pi_controller.html">PI Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/pid_controller.html">PID Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/base_controllers/three_point_controller.html">Three Point Controller</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/operation_point_selection.html">Operation Point Selection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/permex_dc_ops.html">Permanent Magnet Exited DC Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/exter_dc_ops.html">External Exited DC Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/series_dc_ops.html">Series DC Motor Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/shunt_dc_ops.html">Shunt DC Motor Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/foc_ops.html">Field Oriented Controller Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/pmsm_ops.html">PMSM Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/eesm_ops.html">EESM Operation Point Selection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/operation_point_selection/scim_ops.html">SCIM Operation Point Selection</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/clipping_stage.html">Clipping Stages</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/absolute_clipping_stage.html">Absolute Clipping Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/combined_clipping_stages.html">Combined Clipping Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/clipping_stages/squared_clipping_stage.html">Squared Clipping Stage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/abc_transformation.html">ABC Transformation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/anti_windup.html">Anti Windup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward.html">EMF Feedforward</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward_ind.html">EMF Feedforward IM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../parts_gc/api_documentation/stages/emf_feedforward/emf_feedforward_eesm.html">EMF Feedforward EESM</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/input_stage.html">Input Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/cont_output_stage.html">Continous Output Stage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/stages/disc_output_stage.html">Discrete Output Stage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/block_diagrams/block_diagrams.html">Block Diagrams</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../parts_gc/api_documentation/block_diagrams/block_diagram.html">Block Diagram</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/pi_current_controller.html">PI Current Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/torque_controller.html">Torque Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/pi_speed_controller.html">PI Speed Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/mpc_current_controller.html">Finite-Control-Set Model Predictive Control (FCS-MPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/gem_adapter.html">GEM Adapter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/reference_plotter.html">Reference Plotter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/utils.html">Utils</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../parts_gc/api_documentation/gem_controllers.html">GEM Controllers</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">gym-electric-motor</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Environments</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/parts_gem/environments/environment.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="environments">
+<h1>Environments<a class="headerlink" href="#environments" title="Link to this heading"></a></h1>
+<p>On this page, all environments with their environment-id are listed.
+In general, all environment-ids are structured as follows:</p>
+<p><code class="docutils literal notranslate"><span class="pre">ControlType-ControlTask-MotorType-v0</span></code></p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">ControlType</span></code> is in <code class="docutils literal notranslate"><span class="pre">{Finite</span> <span class="pre">/</span> <span class="pre">Cont}</span></code> for finite control set and continuous control set action spaces</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">ControlTask</span></code> is in <code class="docutils literal notranslate"><span class="pre">{TC</span> <span class="pre">/</span> <span class="pre">SC</span> <span class="pre">/</span> <span class="pre">CC}</span></code> (Torque / Speed / Current Control)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">MotorType</span></code> is in <code class="docutils literal notranslate"><span class="pre">{PermExDc</span> <span class="pre">/</span> <span class="pre">ExtExDc</span> <span class="pre">/</span> <span class="pre">SeriesDc</span> <span class="pre">/</span> <span class="pre">ShuntDc</span> <span class="pre">/</span> <span class="pre">PMSM</span> <span class="pre">/</span> <span class="pre">SynRM</span> <span class="pre">/</span> <span class="pre">/</span> <span class="pre">EESM</span> <span class="pre">/</span> <span class="pre">DFIM</span> <span class="pre">/</span> <span class="pre">SCIM</span> <span class="pre">/</span> <span class="pre">SIXPMSM</span> <span class="pre">}</span></code></p></li>
+</ul>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 65.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Environment</p></th>
+<th class="head"><p>environment-id</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Permanently Excited DC Motor Environments</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Torque Control Permanently Excited DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Finite-TC-PermExDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Torque Control Permanently Excited DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-TC-PermExDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Speed Control Permanently Excited DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Finite-SC-PermExDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Speed Control Permanently Excited DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-SC-PermExDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Current Control Permanently Excited DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Finite-CC-PermExDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Current Control Permanently Excited DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-CC-PermExDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Externally Excited DC Motor Environments</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Finite Torque Control Externally Excited DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Finite-TC-ExtExDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Torque Control Externally Excited DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-TC-ExtExDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Finite Speed Control Externally Excited DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Finite-SC-ExtExDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Speed Control Externally Excited DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-SC-ExtExDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Finite Current Control Externally Excited DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Finite-CC-ExtExDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Current Control Externally Excited DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-CC-ExtExDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Series DC Motor Environments</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Torque Control Series DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Finite-TC-SeriesDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Torque Control Series DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-TC-SeriesDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Speed Control Series DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Finite-SC-SeriesDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Speed Control Series DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-SC-SeriesDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Current Control Series DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Finite-CC-SeriesDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Current Control Series DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-CC-SeriesDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Shunt DC Motor Environments</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Finite Torque Control Shunt DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Finite-TC-ShuntDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Torque Control Shunt DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-TC-ShuntDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Finite Speed Control Shunt DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Finite-SC-ShuntDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Speed Control Shunt DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-SC-ShuntDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Finite Current Control Shunt DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Finite-CC-ShuntDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Current Control Shunt DC Motor Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-CC-ShuntDc-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Permanent Magnet Synchronous Motor (PMSM) Environments</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Torque Control PMSM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-TC-PMSM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Torque Control PMSM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-TC-PMSM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Speed Control PMSM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-SC-PMSM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Speed Control PMSM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-SC-PMSM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Current Control PMSM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-CC-PMSM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Current Control PMSM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-CC-PMSM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Externally Excited Synchronous Motor (EESM) Environments</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Finite Torque Control EESM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-TC-EESM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>ContinuousTorque Control EESM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-TC-EESM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Finite Speed Control EESM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-SC-EESM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Speed Control EESM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-SC-EESM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Finite Current Control EESM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-CC-EESM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Current Control EESM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-CC-EESM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Synchronous Reluctance Motor (SynRM) Environments</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Torque Control SynRM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-TC-SynRM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Torque Control SynRM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-TC-SynRM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Speed Control SynRM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-SC-SynRM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Speed Control SynRM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-SC-SynRM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Current Control SynRM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-CC-SynRM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Current Control SynRM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-CC-SynRM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Squirrel Cage Induction Motor (SCIM) Environments</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Finite Torque Control SCIM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-TC-SCIM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Torque Control SCIM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-TC-SCIM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Finite Speed Control SCIM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-SC-SCIM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Speed Control SCIM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-SC-SCIM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Finite Current Control SCIM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-CC-SCIM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Current Control SCIM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-CC-SCIM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Doubly Fed Induction Motor (DFIM) Environments</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Torque Control DFIM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-TC-DFIM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Torque Control DFIM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-TC-DFIM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Speed Control DFIM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-SC-DFIM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Speed Control DFIM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-SC-DFIM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Finite Current Control DFIM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-CC-DFIM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Continuous Current Control DFIM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-CC-DFIM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Six Phase PMSM (SIXPMSM) Environments</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Finite Torque Control SIXPMSM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-TC-SIXPMSM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Torque Control SIXPMSM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-TC-SIXPMSM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Finite Speed Control SIXPMSM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-SC-SIXPMSM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Speed Control SIXPMSM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-SC-SIXPMSM-v0'</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Finite Current Control SIXPMSM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Continuous</span> <span class="pre">Finite-CC-SIXPMSM-v0'</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Continuous Current Control SIXPMSM Environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'Cont-CC-SIXPMSM-v0'</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Motor Environments:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="permex_dc/permex_dc_envs.html">Permanently Excited DC Motor Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="permex_dc/cont_cc_permex.html">Continuous Current Control DC Permanently Excited Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="permex_dc/cont_cc_permex.html#gym_electric_motor.envs.ContCurrentControlDcPermanentlyExcitedMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContCurrentControlDcPermanentlyExcitedMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="permex_dc/cont_sc_permex.html">Continuous Speed Control DC Permanently Excited Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="permex_dc/cont_sc_permex.html#gym_electric_motor.envs.ContSpeedControlDcPermanentlyExcitedMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContSpeedControlDcPermanentlyExcitedMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="permex_dc/cont_tc_permex.html">Continuous Torque Control DC Permanently Excited Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="permex_dc/cont_tc_permex.html#gym_electric_motor.envs.ContTorqueControlDcPermanentlyExcitedMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContTorqueControlDcPermanentlyExcitedMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="permex_dc/finite_cc_permex.html">Finite Control Set Current Control DC Permanently Excited Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="permex_dc/finite_cc_permex.html#gym_electric_motor.envs.FiniteCurrentControlDcPermanentlyExcitedMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteCurrentControlDcPermanentlyExcitedMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="permex_dc/finite_sc_permex.html">Finite Control Set Speed Control DC Permanently Excited Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="permex_dc/finite_sc_permex.html#gym_electric_motor.envs.FiniteSpeedControlDcPermanentlyExcitedMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteSpeedControlDcPermanentlyExcitedMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="permex_dc/finite_tc_permex.html">Finite Control Set  Torque Control DC Permanently Excited Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="permex_dc/finite_tc_permex.html#gym_electric_motor.envs.FiniteTorqueControlDcPermanentlyExcitedMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteTorqueControlDcPermanentlyExcitedMotorEnv</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="extex_dc/extex_dc_envs.html">Externally Excited DC Motor Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="extex_dc/cont_cc_extex.html">Continuous Current Control DC Externally Excited Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="extex_dc/cont_cc_extex.html#gym_electric_motor.envs.ContCurrentControlDcExternallyExcitedMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContCurrentControlDcExternallyExcitedMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="extex_dc/cont_sc_extex.html">Continuous Speed Control DC Externally Excited Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="extex_dc/cont_sc_extex.html#gym_electric_motor.envs.ContSpeedControlDcExternallyExcitedMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContSpeedControlDcExternallyExcitedMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="extex_dc/cont_tc_extex.html">Continuous Torque Control DC Externally Excited Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="extex_dc/cont_tc_extex.html#gym_electric_motor.envs.ContTorqueControlDcExternallyExcitedMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContTorqueControlDcExternallyExcitedMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="extex_dc/finite_cc_extex.html">Finite Control Set Current Control DC Externally Excited Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="extex_dc/finite_cc_extex.html#gym_electric_motor.envs.FiniteCurrentControlDcExternallyExcitedMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteCurrentControlDcExternallyExcitedMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="extex_dc/finite_sc_extex.html">Finite Control Set Speed Control DC Externally Excited Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="extex_dc/finite_sc_extex.html#gym_electric_motor.envs.FiniteSpeedControlDcExternallyExcitedMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteSpeedControlDcExternallyExcitedMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="extex_dc/finite_tc_extex.html">Finite Control Set  Torque Control DC Externally Excited Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="extex_dc/finite_tc_extex.html#gym_electric_motor.envs.FiniteTorqueControlDcExternallyExcitedMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteTorqueControlDcExternallyExcitedMotorEnv</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="series_dc/series_dc_envs.html">Series DC Motor Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="series_dc/cont_cc_series.html">Continuous Current Control Series DC Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="series_dc/cont_cc_series.html#gym_electric_motor.envs.ContCurrentControlDcSeriesMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContCurrentControlDcSeriesMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="series_dc/cont_sc_series.html">Continuous Speed Control Series DC Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="series_dc/cont_sc_series.html#gym_electric_motor.envs.ContSpeedControlDcSeriesMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContSpeedControlDcSeriesMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="series_dc/cont_tc_series.html">Continuous Torque Control Series DC Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="series_dc/cont_tc_series.html#gym_electric_motor.envs.ContTorqueControlDcSeriesMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContTorqueControlDcSeriesMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="series_dc/finite_cc_series.html">Finite Control Set Current Control Series DC Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="series_dc/finite_cc_series.html#gym_electric_motor.envs.FiniteCurrentControlDcSeriesMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteCurrentControlDcSeriesMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="series_dc/finite_sc_series.html">Finite Control Set Speed Control Series DC Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="series_dc/finite_sc_series.html#gym_electric_motor.envs.FiniteSpeedControlDcSeriesMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteSpeedControlDcSeriesMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="series_dc/finite_tc_series.html">Finite Control Set  Torque Control Series DC Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="series_dc/finite_tc_series.html#gym_electric_motor.envs.FiniteTorqueControlDcSeriesMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteTorqueControlDcSeriesMotorEnv</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="shunt_dc/shunt_dc_envs.html">Shunt DC Motor Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="shunt_dc/cont_cc_shunt.html">Continuous Current Control Shunt DC Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="shunt_dc/cont_cc_shunt.html#gym_electric_motor.envs.ContCurrentControlDcShuntMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContCurrentControlDcShuntMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="shunt_dc/cont_sc_shunt.html">Continuous Speed Control Shunt DC Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="shunt_dc/cont_sc_shunt.html#gym_electric_motor.envs.ContSpeedControlDcShuntMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContSpeedControlDcShuntMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="shunt_dc/cont_tc_shunt.html">Continuous Torque Control Shunt DC Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="shunt_dc/cont_tc_shunt.html#gym_electric_motor.envs.ContTorqueControlDcShuntMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContTorqueControlDcShuntMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="shunt_dc/finite_cc_shunt.html">Finite Control Set Current Control Shunt DC Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="shunt_dc/finite_cc_shunt.html#gym_electric_motor.envs.FiniteCurrentControlDcShuntMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteCurrentControlDcShuntMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="shunt_dc/finite_sc_shunt.html">Finite Control Set Speed Control Shunt DC Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="shunt_dc/finite_sc_shunt.html#gym_electric_motor.envs.FiniteSpeedControlDcShuntMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteSpeedControlDcShuntMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="shunt_dc/finite_tc_shunt.html">Finite Control Set  Torque Control Shunt DC Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="shunt_dc/finite_tc_shunt.html#gym_electric_motor.envs.FiniteTorqueControlDcShuntMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteTorqueControlDcShuntMotorEnv</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="pmsm/pmsm_envs.html">Permanent Magnet Synchronous Motor Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pmsm/cont_cc_pmsm.html">Current Control Permanent Magnet Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="pmsm/cont_cc_pmsm.html#gym_electric_motor.envs.ContCurrentControlPermanentMagnetSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContCurrentControlPermanentMagnetSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pmsm/cont_sc_pmsm.html">Speed Control Permanent Magnet Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="pmsm/cont_sc_pmsm.html#gym_electric_motor.envs.ContSpeedControlPermanentMagnetSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContSpeedControlPermanentMagnetSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pmsm/cont_tc_pmsm.html">Torque Control Permanent Magnet Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="pmsm/cont_tc_pmsm.html#gym_electric_motor.envs.ContTorqueControlPermanentMagnetSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContTorqueControlPermanentMagnetSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pmsm/finite_cc_pmsm.html">Finite Control Set Current Control Permanent Magnet Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="pmsm/finite_cc_pmsm.html#gym_electric_motor.envs.FiniteCurrentControlPermanentMagnetSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteCurrentControlPermanentMagnetSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pmsm/finite_sc_pmsm.html">Finite Control Set Speed Control Permanent Magnet Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="pmsm/finite_sc_pmsm.html#gym_electric_motor.envs.FiniteSpeedControlPermanentMagnetSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteSpeedControlPermanentMagnetSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pmsm/finite_tc_pmsm.html">Finite Control Set Torque Control Permanent Magnet Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="pmsm/finite_tc_pmsm.html#gym_electric_motor.envs.FiniteTorqueControlPermanentMagnetSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteTorqueControlPermanentMagnetSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="eesm/eesm_envs.html">Externally Excited Synchronous Motor Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="eesm/cont_cc_eesm.html">Continuous Control Set Current Control Externally Excited Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="eesm/cont_cc_eesm.html#gym_electric_motor.envs.ContCurrentControlExternallyExcitedSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContCurrentControlExternallyExcitedSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="eesm/cont_sc_eesm.html">Continuous Control Set Speed Control Externally Excited Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="eesm/cont_sc_eesm.html#gym_electric_motor.envs.ContSpeedControlExternallyExcitedSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContSpeedControlExternallyExcitedSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="eesm/cont_tc_eesm.html">Continuous Control Set Torque Control Externally Excited Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="eesm/cont_tc_eesm.html#gym_electric_motor.envs.ContTorqueControlExternallyExcitedSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContTorqueControlExternallyExcitedSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="eesm/finite_cc_eesm.html">Finite Control Set Current Control Externally Excited Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="eesm/finite_cc_eesm.html#gym_electric_motor.envs.FiniteCurrentControlExternallyExcitedSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteCurrentControlExternallyExcitedSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="eesm/finite_sc_eesm.html">Finite Control Set Speed Control Externally Excited Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="eesm/finite_sc_eesm.html#gym_electric_motor.envs.FiniteSpeedControlExternallyExcitedSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteSpeedControlExternallyExcitedSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="eesm/finite_tc_eesm.html">Finite Control Set Torque Control Externally Excited Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="eesm/finite_tc_eesm.html#gym_electric_motor.envs.FiniteTorqueControlExternallyExcitedSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteTorqueControlExternallyExcitedSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="synrm/synrm_envs.html">Synchronous Reluctance Motor Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="synrm/abccont_cc_synrm.html">Abc-Continuous Current Control Synchronous Reluctance Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="synrm/abccont_cc_synrm.html#gym_electric_motor.envs.ContCurrentControlSynchronousReluctanceMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContCurrentControlSynchronousReluctanceMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="synrm/abccont_sc_synrm.html">Abc-Continuous Speed Control Synchronous Reluctance Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="synrm/abccont_sc_synrm.html#gym_electric_motor.envs.ContSpeedControlSynchronousReluctanceMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContSpeedControlSynchronousReluctanceMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="synrm/abccont_tc_synrm.html">Abc-Continuous Torque Control Synchronous Reluctance Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="synrm/abccont_tc_synrm.html#gym_electric_motor.envs.ContTorqueControlSynchronousReluctanceMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContTorqueControlSynchronousReluctanceMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="synrm/dqcont_cc_synrm.html">Dq-Continuous Current Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="synrm/dqcont_sc_synrm.html">Dq-Continuous Speed Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="synrm/dqcont_tc_synrm.html">Dq-Continuous Torque Control Synchronous Reluctance Motor Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="synrm/finite_cc_synrm.html">Finite Control Set Current Control Synchronous Reluctance Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="synrm/finite_cc_synrm.html#gym_electric_motor.envs.FiniteCurrentControlSynchronousReluctanceMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteCurrentControlSynchronousReluctanceMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="synrm/finite_sc_synrm.html">Finite Control Set Speed Control Synchronous Reluctance Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="synrm/finite_sc_synrm.html#gym_electric_motor.envs.FiniteSpeedControlSynchronousReluctanceMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteSpeedControlSynchronousReluctanceMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="synrm/finite_tc_synrm.html">Finite Control Set Torque Control Synchronous Reluctance Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="synrm/finite_tc_synrm.html#gym_electric_motor.envs.FiniteTorqueControlSynchronousReluctanceMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteTorqueControlSynchronousReluctanceMotorEnv</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scim/scim_envs.html">Squirrel Cage Induction Motor Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scim/abccont_cc_scim.html">Abc-Continuous Current Control Squirrel Cage Induction Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scim/abccont_cc_scim.html#gym_electric_motor.envs.ContCurrentControlSquirrelCageInductionMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContCurrentControlSquirrelCageInductionMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scim/abccont_sc_scim.html">Abc-Continuous Speed Control Squirrel Cage Induction Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scim/abccont_sc_scim.html#gym_electric_motor.envs.ContSpeedControlSquirrelCageInductionMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContSpeedControlSquirrelCageInductionMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scim/abccont_tc_scim.html">Abc-Continuous Torque Control Squirrel Cage Induction Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scim/abccont_tc_scim.html#gym_electric_motor.envs.ContTorqueControlSquirrelCageInductionMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContTorqueControlSquirrelCageInductionMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scim/dqcont_cc_scim.html">Dq-Continuous Current Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scim/dqcont_sc_scim.html">Dq-Continuous Speed Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scim/dqcont_tc_scim.html">Dq-Continuous Torque Control Squirrel Cage Induction Motor Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scim/finite_cc_scim.html">Finite Control Set Current Control Squirrel Cage Induction Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scim/finite_cc_scim.html#gym_electric_motor.envs.FiniteCurrentControlSquirrelCageInductionMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteCurrentControlSquirrelCageInductionMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scim/finite_sc_scim.html">Finite Control Set Speed Control Squirrel Cage Induction Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scim/finite_sc_scim.html#gym_electric_motor.envs.FiniteSpeedControlSquirrelCageInductionMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteSpeedControlSquirrelCageInductionMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scim/finite_tc_scim.html">Finite Control Set Torque Control Squirrel Cage Induction Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scim/finite_tc_scim.html#gym_electric_motor.envs.FiniteTorqueControlSquirrelCageInductionMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteTorqueControlSquirrelCageInductionMotorEnv</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dfim/dfim_envs.html">Doubly Fed Induction Motor Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="dfim/abccont_cc_dfim.html">Abc-Continuous Current Control Doubly Fed Induction Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dfim/abccont_cc_dfim.html#gym_electric_motor.envs.ContCurrentControlDoublyFedInductionMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContCurrentControlDoublyFedInductionMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dfim/abccont_sc_dfim.html">Abc-Continuous Speed Control Doubly Fed Induction Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dfim/abccont_sc_dfim.html#gym_electric_motor.envs.ContSpeedControlDoublyFedInductionMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContSpeedControlDoublyFedInductionMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dfim/abccont_tc_dfim.html">Abc-Continuous Torque Control Doubly Fed Induction Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dfim/abccont_tc_dfim.html#gym_electric_motor.envs.ContTorqueControlDoublyFedInductionMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContTorqueControlDoublyFedInductionMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dfim/dqcont_cc_dfim.html">Dq-Continuous Current Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dfim/dqcont_sc_dfim.html">Dq-Continuous Speed Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dfim/dqcont_tc_dfim.html">Dq-Continuous Torque Control Doubly Fed Induction Motor Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dfim/finite_cc_dfim.html">Finite Control Set Current Control Doubly Fed Induction Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dfim/finite_cc_dfim.html#gym_electric_motor.envs.FiniteCurrentControlDoublyFedInductionMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteCurrentControlDoublyFedInductionMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dfim/finite_sc_dfim.html">Finite Control Set Speed Control Doubly Fed Induction Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dfim/finite_sc_dfim.html#gym_electric_motor.envs.FiniteSpeedControlDoublyFedInductionMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteSpeedControlDoublyFedInductionMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="dfim/finite_tc_dfim.html">Finite Control Set Torque Control Doubly Fed Induction Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="dfim/finite_tc_dfim.html#gym_electric_motor.envs.FiniteTorqueControlDoublyFedInductionMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteTorqueControlDoublyFedInductionMotorEnv</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sixpmsm/sixpmsm_envs.html">Six Phase Permanent Magnet Synchronous Motor Environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="sixpmsm/cont_cc_sixpmsm.html">Current Control Six Phase Permanent Magnet Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sixpmsm/cont_cc_sixpmsm.html#gym_electric_motor.envs.ContCurrentControlSixPhasePermanentMagnetSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContCurrentControlSixPhasePermanentMagnetSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sixpmsm/cont_sc_sixpmsm.html">Speed Control Six Phase Permanent Magnet Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sixpmsm/cont_sc_sixpmsm.html#gym_electric_motor.envs.ContSpeedControlSixPhasePermanentMagnetSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContSpeedControlSixPhasePermanentMagnetSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sixpmsm/cont_tc_sixpmsm.html">Torque Control Six Phase Permanent Magnet Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sixpmsm/cont_tc_sixpmsm.html#gym_electric_motor.envs.ContTorqueControlSixPhasePermanentMagnetSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">ContTorqueControlSixPhasePermanentMagnetSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sixpmsm/finite_cc_sixpmsm.html">Finite Control Set Current Control Six Phase Permanent Magnet Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sixpmsm/finite_cc_sixpmsm.html#gym_electric_motor.envs.FiniteCurrentControlSixPhasePermanentMagnetSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteCurrentControlSixPhasePermanentMagnetSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sixpmsm/finite_sc_sixpmsm.html">Finite Control Set Speed Control Six Phase Permanent Magnet Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sixpmsm/finite_sc_sixpmsm.html#gym_electric_motor.envs.FiniteSpeedControlSixPhasePermanentMagnetSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteSpeedControlSixPhasePermanentMagnetSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="sixpmsm/finite_tc_sixpmsm.html">Finite Control Set Torque Control Six Phase Permanent Magnet Synchronous Motor Environment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sixpmsm/finite_tc_sixpmsm.html#gym_electric_motor.envs.FiniteTorqueControlSixPhasePermanentMagnetSynchronousMotorEnv"><code class="docutils literal notranslate"><span class="pre">FiniteTorqueControlSixPhasePermanentMagnetSynchronousMotorEnv</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<section id="electric-motor-base-environment">
+<h2>Electric Motor Base Environment<a class="headerlink" href="#electric-motor-base-environment" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">gym_electric_motor.core.</span></span><span class="sig-name descname"><span class="pre">ElectricMotorEnvironment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">physical_system</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference_generator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward_function</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visualization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_filter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callbacks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">physical_system_wrappers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_plots</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/core.html#ElectricMotorEnvironment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Env</span></code></p>
+<p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.core.ElectricMotorEnvironment</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+<p>API for <code class="docutils literal notranslate"><span class="pre">gym_electric_motor.core.ElectricMotorEnvironment</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original docstring is temporarily suppressed due to formatting issues
+upstream. Once it’s cleaned, we’ll restore the full text here.</p>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/core.html#ElectricMotorEnvironment.close"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.close" title="Link to this definition"></a></dt>
+<dd><p>Called when the environment is deleted. Closes all its modules.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.get_wrapper_attr">
+<span class="sig-name descname"><span class="pre">get_wrapper_attr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></span><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.get_wrapper_attr" title="Link to this definition"></a></dt>
+<dd><p>Gets the attribute <cite>name</cite> from the environment.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.has_wrapper_attr">
+<span class="sig-name descname"><span class="pre">has_wrapper_attr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.has_wrapper_attr" title="Link to this definition"></a></dt>
+<dd><p>Checks if the attribute <cite>name</cite> exists in the environment.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.make">
+<span class="sig-name descname"><span class="pre">make</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/core.html#ElectricMotorEnvironment.make"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.make" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/core.html#ElectricMotorEnvironment.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.render" title="Link to this definition"></a></dt>
+<dd><p>Update the visualization of the motor.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">_</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">__</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/core.html#ElectricMotorEnvironment.reset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.reset" title="Link to this definition"></a></dt>
+<dd><p>Reset of the environment and all its modules to an initial state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The initial observation consisting of the initial state and initial reference.
+info(dict): Auxiliary information (optional)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.set_wrapper_attr">
+<span class="sig-name descname"><span class="pre">set_wrapper_attr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.set_wrapper_attr" title="Link to this definition"></a></dt>
+<dd><p>Sets the attribute <cite>name</cite> on the environment with <cite>value</cite>, see <cite>Wrapper.set_wrapper_attr</cite> for more info.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.step">
+<span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">action</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/gym_electric_motor/core.html#ElectricMotorEnvironment.step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.step" title="Link to this definition"></a></dt>
+<dd><p>Perform one simulation step of the environment with an action of the action space.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>action</strong> – Action to play on the environment.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple of the new state and the next reference.
+reward(float): Amount of reward received for the last step.
+terminated(bool): Flag, indicating if a reset is required before new steps can be taken.
+info(dict): Auxiliary information (optional)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>observation(Tuple(ndarray(<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>),ndarray(<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)">float</a>))</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.action_space">
+<span class="sig-name descname"><span class="pre">action_space</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">spaces.Space</span><span class="p"><span class="pre">[</span></span><span class="pre">ActType</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.action_space" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.constraint_monitor">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">constraint_monitor</span></span><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.constraint_monitor" title="Link to this definition"></a></dt>
+<dd><p>The ConstraintMonitor of the environment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Returns(<a class="reference internal" href="../constraint_monitor.html#gym_electric_motor.core.ConstraintMonitor" title="gym_electric_motor.core.ConstraintMonitor">ConstraintMonitor</a>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.current_next_reference">
+<span class="sig-name descname"><span class="pre">current_next_reference</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.current_next_reference" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.current_reference">
+<span class="sig-name descname"><span class="pre">current_reference</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.current_reference" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.current_state">
+<span class="sig-name descname"><span class="pre">current_state</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.current_state" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.env_id">
+<span class="sig-name descname"><span class="pre">env_id</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.env_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.limits">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">limits</span></span><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.limits" title="Link to this definition"></a></dt>
+<dd><p>Returns a list of limits of all states in the observation (called in state_filter) in the same order</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.metadata">
+<span class="sig-name descname"><span class="pre">metadata</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'render_modes':</span> <span class="pre">[]}</span></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.metadata" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.nominal_state">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">nominal_state</span></span><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.nominal_state" title="Link to this definition"></a></dt>
+<dd><p>Returns a list of nominal values of all states in the observation (called in state_filter) in that order</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.np_random">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">np_random</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Generator</span></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.np_random" title="Link to this definition"></a></dt>
+<dd><p>Returns the environment’s internal <code class="xref py py-attr docutils literal notranslate"><span class="pre">_np_random</span></code> that if not set will initialise with a random seed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Instances of <cite>np.random.Generator</cite></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.np_random_seed">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">np_random_seed</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.np_random_seed" title="Link to this definition"></a></dt>
+<dd><p>Returns the environment’s internal <code class="xref py py-attr docutils literal notranslate"><span class="pre">_np_random_seed</span></code> that if not set will first initialise with a random int as seed.</p>
+<p>If <a class="reference internal" href="#gym_electric_motor.core.ElectricMotorEnvironment.np_random_seed" title="gym_electric_motor.core.ElectricMotorEnvironment.np_random_seed"><code class="xref py py-attr docutils literal notranslate"><span class="pre">np_random_seed</span></code></a> was set directly instead of through <a class="reference internal" href="#gym_electric_motor.core.ElectricMotorEnvironment.reset" title="gym_electric_motor.core.ElectricMotorEnvironment.reset"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset()</span></code></a> or <code class="xref py py-meth docutils literal notranslate"><span class="pre">set_np_random_through_seed()</span></code>,
+the seed will take the value -1.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the seed of the current <cite>np_random</cite> or -1, if the seed of the rng is unknown</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.observation_space">
+<span class="sig-name descname"><span class="pre">observation_space</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">spaces.Space</span><span class="p"><span class="pre">[</span></span><span class="pre">ObsType</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.observation_space" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.physical_system">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">physical_system</span></span><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.physical_system" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+PhysicalSystem: The Physical System of the Environment</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.reference_generator">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reference_generator</span></span><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.reference_generator" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+ReferenceGenerator: The ReferenceGenerator of the Environment</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.reference_names">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reference_names</span></span><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.reference_names" title="Link to this definition"></a></dt>
+<dd><p>Returns a list of state names of all states in the observation (called in state_filter) in the same order</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.render_mode">
+<span class="sig-name descname"><span class="pre">render_mode</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.render_mode" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.reward_function">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reward_function</span></span><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.reward_function" title="Link to this definition"></a></dt>
+<dd><p>Returns:
+RewardFunction: The RewardFunction of the environment</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.sim">
+<span class="sig-name descname"><span class="pre">sim</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SimulationEnvironment(tau=0.0,</span> <span class="pre">step=0)</span></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.sim" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.spec">
+<span class="sig-name descname"><span class="pre">spec</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">EnvSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.spec" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.state_names">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">state_names</span></span><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.state_names" title="Link to this definition"></a></dt>
+<dd><p>Returns a list of state names of all states in the observation (called in state_filter) in the same order</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.unwrapped">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">unwrapped</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Env</span><span class="p"><span class="pre">[</span></span><span class="pre">ObsType</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ActType</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.unwrapped" title="Link to this definition"></a></dt>
+<dd><p>Returns the base non-wrapped environment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The base non-wrapped <code class="xref py py-class docutils literal notranslate"><span class="pre">gymnasium.Env</span></code> instance</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Env</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.visualizations">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">visualizations</span></span><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.visualizations" title="Link to this definition"></a></dt>
+<dd><p>Returns a list of all active motor visualizations.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gym_electric_motor.core.ElectricMotorEnvironment.workspace">
+<span class="sig-name descname"><span class="pre">workspace</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Workspace()</span></em><a class="headerlink" href="#gym_electric_motor.core.ElectricMotorEnvironment.workspace" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<figure class="align-default">
+<img alt="../../_images/TopLevelStructure.svg" src="../../_images/TopLevelStructure.svg" /></figure>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../readme.html" class="btn btn-neutral float-left" title="Readme" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="permex_dc/permex_dc_envs.html" class="btn btn-neutral float-right" title="Permanently Excited DC Motor Environments" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2021, Praneeth Balakrishna, Gerrit Book, Felix Book, Darius Jakobeit, Wilhelm Kirchgässner, Maximilian Schenke, Arne Traue, Oliver Wallscheid.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
