@@ -57,6 +57,19 @@ jobs:
         ./build/cpp/test_gem_golden build/golden   # run directly: exit code 77 (skipped) fails this step
     - name: Run the example
       run: ./build/cpp/foc_bench | tail -3
+  cookbook:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install the package and the demo dependencies
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install --prefer-binary . mujoco
+    - name: Run the motor-cookbook demos (each checks its own claims)
+      run: python motor-cookbook/code/run_all.py
   build-doc:
     runs-on: ubuntu-latest
     permissions:

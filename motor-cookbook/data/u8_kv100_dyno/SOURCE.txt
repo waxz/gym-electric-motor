@@ -1,0 +1,3 @@
+Source: https://github.com/thhsieh/U8-Kv100-Dyno-Data (commit 757b14b), "Processed Data" only.
+Paper: T.-H. Hsieh, S. H. Yeon, H. Herr, Actuators 12(8):318, 2023, doi:10.3390/act12080318 (CC BY 4.0).
+T-motor U8Lite KV100, 21 pole pairs, delta; dyno at 24 V and 36 V; grid speed x current setpoint.
