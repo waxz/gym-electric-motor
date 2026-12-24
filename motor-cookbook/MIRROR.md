@@ -32,4 +32,5 @@ Check: `python code/run_all.py`. Overall state and open questions: [PROGRESS.md]
 | 19 identification | `pace_repro/` (robot_world, not published), [`real2sim/ident.py`](https://github.com/waxz/robot_world/blob/main/real2sim/ident.py) | `code/ch19` | in use; delay–armature trade seen in both |
 | 23 FOC simulator accuracy | motorsim, GEM fork `cpp/` | `code/ch23_accuracy.py`: U8 dyno (fit 24 V, test 36 V), Tytan current-loop chirp | current loop 1 dB; U8 at speed 19 % error held out, mechanism open |
 | 23 drive delays | `motorsim.Drive.encoder_delay/current_delay`; fork `cpp/` `SensorModel` delays | `code/ch23_delays.py` | U8 angle reproduced to 3–4 deg RMS; Tytan load-dependent lag unresolved |
+| 24 joint control stack | fork `cpp/include/gem/joint_control.hpp` | `code/ch24_joint_control.py`, `cpp/tests/test_joint_control.cpp` | all modes match theory; stiff-wall limit shown |
 | 20 sim-to-real | Isaac LSTM vs PACE comparisons in `pace_repro/` | `code/ch20` | demo only |

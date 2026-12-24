@@ -16,6 +16,8 @@ add_executable(foc_bench examples/foc_bench.cpp)
 target_link_libraries(foc_bench PRIVATE gem)
 add_executable(joint_control_demo examples/joint_control_demo.cpp)
 target_link_libraries(joint_control_demo PRIVATE gem)
+add_executable(joint_control_traces examples/joint_control_traces.cpp)
+target_link_libraries(joint_control_traces PRIVATE gem)
 
 enable_testing()
 foreach(t test_transforms test_gem_golden test_foc test_joint_control)

@@ -5,7 +5,7 @@ original is in [waxz/robot_world](https://github.com/waxz/robot_world/tree/main/
 the Mirror tables refer to. Data: [`data/README.md`](data/README.md).*
 
 How electric motors in robot joints work, how to drive them, and how to simulate them: electrical, mechanical and
-control, from "what is back-EMF?" to identifying actuators for sim-to-real. 23 chapters, beginner to PhD level.
+control, from "what is back-EMF?" to identifying actuators for sim-to-real. 24 chapters, beginner to PhD level.
 
 **How it differs from a textbook**
 - **Everything runs.** Every number quoted from the book's own code is printed by a program in [`code/`](code/), and
@@ -64,6 +64,7 @@ results and open questions: [PROGRESS.md](PROGRESS.md).
 | 21 | [Case studies: what went wrong here](21-case-studies.md) (29 cases) | all |
 | 22 | [Research directions](22-research.md) | PhD |
 | 23 | [How accurate is an FOC simulator, and how to build one](23-foc-simulator.md) | advanced + |
+| 24 | [The joint control stack: current, position, MIT mode, impedance, compliance, force](24-joint-control-stack.md) | intermediate + |
 | | [Reading list](READING.md) | |
 
 ## Paths

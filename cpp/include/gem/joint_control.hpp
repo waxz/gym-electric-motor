@@ -171,6 +171,7 @@ struct JointBenchConfig {
   int outer_divider = 20;   // control periods per joint-controller update (20 at 20 kHz -> 1 kHz)
   double i_max = 40.0;      // A
   double efficiency = 1.0;  // gearbox efficiency used for the torque -> current conversion
+  int log_divider = 0;      // control periods per logged sample (0: log at the joint-controller rate)
 };
 
 struct JointTrace {
@@ -193,7 +194,8 @@ class JointBench {
     const double N = sys_.load().joint.gear_ratio, kt = 1.5 * mot.p * mot.psi_p;
     const double tau_s = sys_.config().tau, dt_outer = cfg_.outer_divider * tau_s;
     const int steps = int(std::round(duration / tau_s));
-    double iq_ref = 0, tau_cmd = 0, q_cmd = 0;
+    double iq_ref = 0, tau_cmd = 0, q_cmd = 0, tau_c = 0, tau_e = 0, tau_int = 0;
+    const int log_div = cfg_.log_divider > 0 ? cfg_.log_divider : cfg_.outer_divider;
     JointTrace tr;
     for (int k = 0; k < steps; ++k) {
       const Measurement m = sens_.sample(sys_);
@@ -205,16 +207,18 @@ class JointBench {
         jm.dq = m.omega_m / N;
         jm.i_q = i_meas[1];
         const double q_true = sys_.theta_m_raw() / N, dq_true = sys_.omega_raw() / N;
-        const double tau_c = sys_.load().contact_torque(q_true, dq_true);
-        const double tau_e = sys_.load().external_torque(sys_.time());
-        double tau_int = js_.torque_sensor ? tau_c - tau_e : N * kt * cfg_.efficiency * i_meas[1];
+        tau_c = sys_.load().contact_torque(q_true, dq_true);
+        tau_e = sys_.load().external_torque(sys_.time());
+        tau_int = js_.torque_sensor ? tau_c - tau_e : N * kt * cfg_.efficiency * i_meas[1];
         tau_int += js_.torque_offset + (js_.torque_noise > 0 ? js_.torque_noise * normal_(rng_) : 0.0);
         jm.tau_interaction = tau_int;
         const JointCommand c = command(m.t);
         tau_cmd = ctrl.torque(jm, c, dt_outer);
         q_cmd = c.q;
         iq_ref = std::clamp(tau_cmd / (N * kt * cfg_.efficiency), -cfg_.i_max, cfg_.i_max);
-        // log at the joint-controller rate
+      }
+      if (k % log_div == 0) {
+        const double q_true = sys_.theta_m_raw() / N, dq_true = sys_.omega_raw() / N;
         tr.t.push_back(m.t);
         tr.q.push_back(q_true);
         tr.dq.push_back(dq_true);

@@ -12,6 +12,7 @@ every number is printed by a script in `code/` (`python code/run_all.py`: 29/29 
 | motorsim: FOC drive, dq PMSM, abc/dq voltage hold, sensor delays, gear; numpy or torch | `code/motorsim/` | adapters for MuJoCo, Isaac Lab (headless API tested), gym-electric-motor |
 | gym-electric-motor fork, `master` | [github.com/waxz/gym-electric-motor](https://github.com/waxz/gym-electric-motor) | 2 bug fixes, dependency cleanup, CI fixed, FOC test-bench example, C++ core with sensor delays; CI green on 42d1329 |
 | C++ core (header-only) for testing C++ FOC code | fork `cpp/` | matches GEM to 1e-9 (golden trajectories regenerated in CI); 68–82 ns per control period |
+| joint control stack (C++): MIT mode, cascade position, impedance, compliance, force | fork `cpp/include/gem/joint_control.hpp`; chapter 24 | checked against theory; figures in chapter 24 |
 | measured baselines | `data/pace/single_drive/` (Tytan), `data/u8_kv100_dyno/` (processed + 192 raw logs, 1.1 GB) | used in chapters 19 and 23 |
 
 ## Key results
@@ -25,6 +26,7 @@ every number is printed by a script in `code/` (`python code/run_all.py`: 29/29 
 | with identified parameters? | Tytan current loop within 1 dB / 6°; Tytan envelope 0 % violations; U8 ≤ 10 A within 13 % on held-out voltage | 19, 23 |
 | why does the U8 lose torque at speed? | the drive's current vector lags the q axis by a measured 0.39 ms (53° and 40 % of the torque at 1,000 rpm), plus about 0.12 N m losses; the lag is on the angle path | 23 |
 | which delays does a drive have? | computation/PWM (no steady-state effect), angle (lag), current sampling (lead, and loop delay), loop dynamics, command; only angle minus current delay is visible in steady state | 23 |
+| does the joint control stack behave as theory says? | yes: MIT renders kp (20.0/40.0/80.0), impedance yields 2/K, compliance 2/Ka, force holds 5.000 N m on 500–10,000 N m/rad walls with enough damping; sensorless force is biased by gravity | 24 |
 | GEM bugs found | shared initializer state between loads; finite converters interlocked for the whole step | 18, 21 |
 
 ## Open

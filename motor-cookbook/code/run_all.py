@@ -10,7 +10,7 @@ import sys
 import time
 
 here = os.path.dirname(os.path.abspath(__file__))
-special = {"ch18_gem.py": os.environ.get("GEM_PYTHON"), "ch08_foc_bench.py": os.environ.get("GEM_PYTHON"), "ch18_cpp.py": os.environ.get("GEM_PYTHON"), "ch03_plots.py": os.environ.get("GEM_PYTHON"), "ch23_accuracy.py": os.environ.get("GEM_PYTHON"), "ch18_isaac.py": os.environ.get("ISAAC_PYTHON")}
+special = {"ch18_gem.py": os.environ.get("GEM_PYTHON"), "ch08_foc_bench.py": os.environ.get("GEM_PYTHON"), "ch18_cpp.py": os.environ.get("GEM_PYTHON"), "ch03_plots.py": os.environ.get("GEM_PYTHON"), "ch23_accuracy.py": os.environ.get("GEM_PYTHON"), "ch24_joint_control.py": os.environ.get("GEM_PYTHON"), "ch18_isaac.py": os.environ.get("ISAAC_PYTHON")}
 failed, rows = [], []
 for path in sorted(glob.glob(os.path.join(here, "ch*.py"))):
     name = os.path.basename(path)
