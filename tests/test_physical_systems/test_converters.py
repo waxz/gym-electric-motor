@@ -1485,3 +1485,25 @@ class TestContB6BridgeConverter(TestContDynamicallyAveragedConverter):
 
 
 # endregion
+
+
+def test_synchronous_system_finite_interlocking_lasts_interlocking_time_only():
+    """Regression: with a finite B6 bridge and an interlocking time, the voltage after the interlocking interval must
+    be the commanded one. The system passed interval start times to convert(), so the converter stayed in its
+    interlocking state (both transistors off) for the whole step."""
+    import gym_electric_motor as gem
+    from gym_electric_motor.physical_systems.mechanical_loads import ConstantSpeedLoad
+
+    tau, t_il = 1e-5, 4e-6
+    env = gem.make("Finite-CC-PMSM-v0", tau=tau, constraints=(), load=ConstantSpeedLoad(omega_fixed=0.0),
+                   converter=dict(interlocking_time=t_il))
+    ps = env.unwrapped.physical_system
+    env.reset()
+    names = ps.state_names
+    ia = names.index("u_a")
+    # all lower (0), then leg a to upper (4 = [1, 2, 2]): an interlocked switching step on leg a
+    for action in (0, 0, 4):
+        (state, _), *_ = env.step(action)
+    u_a = state[ia] * ps.limits[ia]
+    u_sup = state[names.index("u_sup")] * ps.limits[names.index("u_sup")]
+    assert abs(u_a - 0.5 * u_sup) < 1e-9, f"u_a = {u_a}, expected +u_sup/2 after the interlocking interval"
