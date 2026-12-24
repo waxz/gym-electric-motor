@@ -8,12 +8,13 @@ controllers (FOC firmware code)** at the control rate: one `simulate()` call is 
 | `gem/transforms.hpp` | Clarke, Park (amplitude-invariant), angle wrapping | `ThreePhaseMotor.t_23/t_32/q/q_inv` |
 | `gem/motor.hpp` | PMSM in dq; SynRM as `psi_p = 0` | `PermanentMagnetSynchronousMotor`, `SynchronousReluctanceMotor` |
 | `gem/converter.hpp` | `ContB6Bridge` (averaged, interlocking time), `FiniteB6Bridge` (8 switching states, interlocking) | `ContB6BridgeConverter`, `FiniteB6BridgeConverter` |
-| `gem/load.hpp` | constant speed, polynomial static, external speed profile | `ConstantSpeedLoad`, `PolynomialStaticLoad`, `ExternalSpeedLoad` |
+| `gem/load.hpp` | constant speed, polynomial static, external speed profile; a robot joint (gear, link, gravity, friction, wall, external torque) | `ConstantSpeedLoad`, `PolynomialStaticLoad`, `ExternalSpeedLoad` |
 | `gem/system.hpp` | `SynchronousMotorSystem<Converter>`: ideal supply, step semantics, `DeadTimeProcessor` | `SynchronousMotorSystem`, `IdealVoltageSupply`, `DeadTimeProcessor` |
 | `gem/controller.hpp` | `CurrentController`, `Measurement`, `Duty`: the firmware-facing interface | – |
 | `gem/sensors.hpp` | encoder resolution and delay, current-sampling delay, offset, noise, quantization | – |
 | `gem/foc_pi.hpp` | a reference FOC (the algorithm of `examples/foc_test_bench`) | – |
 | `gem/bench.hpp` | runs a controller against the plant through the sensors, records a trace | – |
+| `gem/joint_control.hpp` | joint controllers (MIT mode, cascade position, impedance, compliance/admittance, force), joint sensing, `JointBench` (multi-rate) | – |
 
 **Beyond GEM.** `VoltageHold::Abc` holds the phase voltages over a period, as a real inverter does, so that the angle
 advance a firmware needs at high electrical speed (about 1.5 periods) can be tested; `VoltageHold::GemDq` (default)
@@ -36,6 +37,24 @@ auto trace = bench.run(foc, [](double t) { return gem::CurrentReference{0, t > 0
 Duties are in [-1, 1] per leg (leg voltage = duty · u_dc / 2, GEM's convention). The controller receives the sample
 of period k and its output acts in period k + 1 with `dead_time_steps = 1`. A C function can be wrapped in a
 `CurrentController` the same way. See `examples/foc_bench.cpp` and `tests/test_foc.cpp`.
+
+## Joint control: position, MIT mode, impedance, compliance, force
+
+```
+outer (1 kHz):  AdmittanceController (compliance) | ImpedanceController | ForceController   <- F/T sensor, encoder
+middle (1 kHz): CascadePositionController (P -> velocity PI) | MitController (kp, kd, q*, dq*, tau_ff)
+inner (20 kHz): any CurrentController (FocPi)                                               <- phase currents, angle
+plant:          ContPMSMSystem with Load::robot_joint (gear, link, gravity, friction, wall, external torque)
+```
+
+Joint controllers implement `gem::JointController::torque(measurement, command, dt)` and return a joint torque;
+`JointBench` converts it to $i_q^* = \tau/(N k_t \eta)$ for the current loop and runs the joint controller every
+`outer_divider` control periods. `tests/test_joint_control.cpp` checks each mode against theory: the cascade settles on
+target under gravity (0.2 mrad), MIT mode renders $k_p$ (deflection τ/kp within 2 %) and sags under gravity by
+$g\sin q/k_p$, impedance with gravity compensation renders K, compliance follows its virtual mass-spring-damper, force
+control holds 5 N m against walls of 500–10,000 N m/rad (with enough damping; too little damping chatters at 1 kHz and
+is stable at 4 kHz), and a current-based force estimate is biased by the gravity torque.
+`examples/joint_control_demo.cpp` runs all modes on one joint with a wall and a push.
 
 ## Sensor delays
 

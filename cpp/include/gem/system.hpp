@@ -49,7 +49,7 @@ class SynchronousMotorSystem {
 
   const State& reset() {
     conv_.reset();
-    x_ = {load_.initial_omega(), 0, 0, 0, 0};
+    x_ = {load_.initial_omega(), 0, 0, m_.p * load_.initial_theta(), load_.initial_theta()};
     t_ = 0;
     queue_.assign(cfg_.dead_time_steps, Action{});
     s_ = State{};
@@ -58,6 +58,7 @@ class SynchronousMotorSystem {
     const Vec3 r = conv_.reset_output();
     for (int k = 0; k < 3; ++k) s_.u_abc[k] = r[k] * cfg_.u_sup;
     s_.u_dq = abc_to_dq(s_.u_abc, 0.0);
+    s_.theta_m = x_[4];
     return s_;
   }
 
@@ -105,6 +106,10 @@ class SynchronousMotorSystem {
   Vec3 i_abc_end() const { return dq_to_abc({x_[1], x_[2]}, x_[3]); }
   double epsilon_raw() const { return x_[3]; }
   const SynchronousMotor& motor() const { return m_; }
+  const Load& load() const { return load_; }
+  double theta_m_raw() const { return x_[4]; }
+  double omega_raw() const { return x_[0]; }
+  double time() const { return t_; }
   const SystemConfig& config() const { return cfg_; }
 
  private:
@@ -116,7 +121,7 @@ class SynchronousMotorSystem {
     const Vec2 i{x[1], x[2]};
     const Vec2 u = cfg_.hold == VoltageHold::Abc ? abc_to_dq(u_in, x[3]) : u_dq;
     const Vec2 di = m_.di_dt(i, u, x[0]);
-    return {load_.domega_dt(t, x[0], m_.torque(i), m_.j_rotor), di[0], di[1], m_.p * x[0], x[0]};
+    return {load_.domega_dt(t, x[0], m_.torque(i), m_.j_rotor, x[4]), di[0], di[1], m_.p * x[0], x[0]};
   }
 
   void integrate(double t0, double t1, const Vec3& u_in, const Vec2& u_dq) {
