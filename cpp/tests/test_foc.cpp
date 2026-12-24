@@ -82,5 +82,36 @@ int main() {
     std::printf("  torque ripple %.3f N m peak-to-peak (an offset gives ripple at the electrical frequency)\n", hi - lo);
     CHECK(hi - lo > 0.01 && hi - lo < 0.2, "the offset shows up as a small torque ripple");
   }
+  std::printf("sensor delays (50 kHz control): the true current angle from the q axis at 1000 rpm, i_q* = 10 A\n");
+  {
+    // the U8Lite KV100 measured in motor-cookbook chapter 23: 21 pole pairs, 2.31 mWb, 24 V, 0.39 ms net angle lag
+    const SynchronousMotor u8{21, 0.093, 69e-6, 69e-6, 2.31e-3, 1e-4};
+    const double tau = 20e-6, w = 1000 * 2 * M_PI / 60, we = u8.p * w;
+    auto run_at = [&](int enc_steps, int cur_steps, double bw_hz) {
+      SystemConfig c;
+      c.tau = tau; c.u_sup = 24; c.dead_time_steps = 1; c.hold = VoltageHold::Abc;
+      SensorModel s;
+      s.encoder_delay_steps = enc_steps;
+      s.current_delay_steps = cur_steps;
+      Bench b(ContPMSMSystem(u8, ContB6Bridge(tau), Load::constant_speed(w), c), s);
+      FocPi foc(u8, {bw_hz, tau, 1.5});
+      return b.run(foc, [](double) { return CurrentReference{0, 10.0}; }, 5000);
+    };
+    auto angle = [](const Trace& tr) { return std::atan2(-tr.i_d.back(), tr.i_q.back()) * 180 / M_PI; };
+    const double e20 = -we * 20 * tau * 180 / M_PI, e5 = -we * 5 * tau * 180 / M_PI;
+    const double a0 = angle(run_at(0, 0, 3000)), ae = angle(run_at(20, 0, 3000));
+    std::printf("  3 kHz loop: no delay %.1f deg; encoder 0.4 ms %.1f deg (-we tau = %.1f)\n", a0, ae, e20);
+    CHECK(std::abs(a0) < 1.0, "no sensor delay: the current stays on the q axis");
+    CHECK(std::abs(ae - e20) < 2.0, "a late encoder makes the current lag by we * delay (and the loop stays stable)");
+    const double ai = angle(run_at(0, 5, 500)), ab = angle(run_at(5, 5, 500)), ae5 = angle(run_at(5, 0, 500));
+    std::printf("  500 Hz loop, 0.1 ms: encoder %.1f, current %.1f, both %.1f deg (we tau = %.1f)\n", ae5, ai, ab, -e5);
+    CHECK(std::abs(ae5 - e5) < 2.0 && std::abs(ai + e5) < 2.0, "late encoder: lag; late current sample: lead");
+    CHECK(std::abs(ab) < 1.0, "equal encoder and current delays cancel in steady state");
+    auto unstable = run_at(0, 20, 3000);
+    double spread = 0;
+    for (std::size_t k = 4000; k < 5000; ++k) spread = std::max(spread, std::abs(std::hypot(unstable.i_d[k], unstable.i_q[k]) - 10.0));
+    std::printf("  3 kHz loop with the current sample 0.4 ms late: |i| deviates by up to %.1f A from 10 A\n", spread);
+    CHECK(spread > 2.0, "a 0.4 ms current-sample delay destabilizes a 3 kHz current loop (so such a lag is not there)");
+  }
   return CHECK_DONE();
 }

@@ -11,7 +11,7 @@ controllers (FOC firmware code)** at the control rate: one `simulate()` call is 
 | `gem/load.hpp` | constant speed, polynomial static, external speed profile | `ConstantSpeedLoad`, `PolynomialStaticLoad`, `ExternalSpeedLoad` |
 | `gem/system.hpp` | `SynchronousMotorSystem<Converter>`: ideal supply, step semantics, `DeadTimeProcessor` | `SynchronousMotorSystem`, `IdealVoltageSupply`, `DeadTimeProcessor` |
 | `gem/controller.hpp` | `CurrentController`, `Measurement`, `Duty`: the firmware-facing interface | – |
-| `gem/sensors.hpp` | encoder resolution, current offset, noise, quantization | – |
+| `gem/sensors.hpp` | encoder resolution and delay, current-sampling delay, offset, noise, quantization | – |
 | `gem/foc_pi.hpp` | a reference FOC (the algorithm of `examples/foc_test_bench`) | – |
 | `gem/bench.hpp` | runs a controller against the plant through the sensors, records a trace | – |
 
@@ -36,6 +36,16 @@ auto trace = bench.run(foc, [](double t) { return gem::CurrentReference{0, t > 0
 Duties are in [-1, 1] per leg (leg voltage = duty · u_dc / 2, GEM's convention). The controller receives the sample
 of period k and its output acts in period k + 1 with `dead_time_steps = 1`. A C function can be wrapped in a
 `CurrentController` the same way. See `examples/foc_bench.cpp` and `tests/test_foc.cpp`.
+
+## Sensor delays
+
+`SensorModel::encoder_delay_steps` and `current_delay_steps` delay the angle (and speed) and the phase currents by
+whole control periods. At steady speed the controller sees its dq currents rotated by $\omega_e(\tau_\theta - \tau_i)$:
+a late encoder makes the true current vector lag the q axis (torque falls with speed), a late current sample makes it
+lead, and equal delays cancel in steady state. A late current sample also adds delay inside the current loop (0.4 ms
+destabilizes a 3 kHz loop), a late encoder does not. A T-motor U8Lite KV100 on its drive showed a net 0.39 ms lag,
+measured from dyno phase logs: at 1,000 rpm the current sits 53° off the q axis and 40 % of the torque is lost
+(`tests/test_foc.cpp` reproduces the angle).
 
 ## Build and test
 
