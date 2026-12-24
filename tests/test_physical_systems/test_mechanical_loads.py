@@ -359,3 +359,34 @@ class TestPolyStaticLoad(TestMechanicalLoad):
 
         assert result0[0] == result1[0] == expected[0]
         assert result0[1] == result1[1] == expected[1]
+
+
+class TestInitializerIsolation:
+    """Regression tests: loads must not share their initializer (a shallow copy of the class-level default did)."""
+
+    def test_constant_speed_load_zero_after_nonzero(self):
+        first = ConstantSpeedLoad(omega_fixed=300.0)
+        second = ConstantSpeedLoad(omega_fixed=0.0)
+        assert first.omega_fixed == 300.0
+        assert second.omega_fixed == 0.0
+        assert second.initializer["states"]["omega"] == 0.0
+
+    def test_default_initializer_unchanged(self):
+        ConstantSpeedLoad(omega_fixed=123.0)
+        assert ConstantSpeedLoad._default_initializer["states"]["omega"] == 0.0
+
+    def test_user_initializer_not_aliased(self):
+        user = {"states": {"omega": 5.0}}
+        load = ConstantSpeedLoad(omega_fixed=50.0, load_initializer=user)
+        assert user == {"states": {"omega": 5.0}}
+        assert load.initializer["states"] is not user["states"]
+
+    def test_random_initial_state_does_not_leak(self):
+        init = {"interval": [[10.0, 20.0]], "random_init": "uniform",  # default "states": the shared dict
+                "random_params": (None, None)}
+        load_a = PolynomialStaticLoad(load_parameter=dict(a=0.01, b=0.0, c=0.0, j_load=1e-3), load_initializer=init)
+        load_b = PolynomialStaticLoad(load_parameter=dict(a=0.01, b=0.0, c=0.0, j_load=1e-3))
+        load_a.reset(state_positions={"omega": 0}, nominal_state=np.array([100.0]),
+                     state_space=Box(low=-1.0, high=1.0, shape=(1,)))
+        assert load_b.initializer["states"]["omega"] == 0.0
+        assert PolynomialStaticLoad._default_initializer["states"]["omega"] == 0.0

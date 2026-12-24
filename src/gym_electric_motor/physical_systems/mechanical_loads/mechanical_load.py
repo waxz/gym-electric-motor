@@ -1,3 +1,4 @@
+import copy
 import warnings
 
 import numpy as np
@@ -93,8 +94,11 @@ class MechanicalLoad(RandomComponent):
         self._limits = {}
         self._nominal_values = {}
         load_initializer = load_initializer or {}
-        self._initializer = self._default_initializer.copy()
-        self._initializer.update(load_initializer)
+        # Deep copies: the class-level default initializer (and its nested "states" dict) must never be shared
+        # between instances. A shallow copy let ConstantSpeedLoad(omega_fixed=...) and random initial states of one
+        # load leak into every load of the same class created afterwards.
+        self._initializer = copy.deepcopy(self._default_initializer)
+        self._initializer.update(copy.deepcopy(load_initializer))
         self._initial_states = self._initializer.get("states", {state: 0.0 for state in self._state_names})
 
     def initialize(self, state_space, state_positions, nominal_state, **__):
