@@ -29,6 +29,7 @@ every number is printed by a script in `code/` (`python code/run_all.py`: 29/29 
 | does the joint control stack behave as theory says? | yes: MIT renders kp (20.0/40.0/80.0), impedance yields 2/K, compliance 2/Ka, force holds 5.000 N m on 500–10,000 N m/rad walls with enough damping; sensorless force is biased by gravity | 24 |
 | do robot-actuator datasheets agree with themselves? (15 sheets, C++ checker) | 19 of 57 checks off by > 15 %: RobStride Kt × I_peak 16–33 % above the peak torque (saturation), a ×1000 unit error on RobStride 00–02, CubeMars AK60-6 contradicts itself; RobStride 06 consistent, and GEM built from it alone reproduces no-load speed and rated torque within 4 % | 3 |
 | does the C++ core agree with a real motor? | U8 dyno map, held-out 36 V: 13 % RMSE (≤ 10 A) and 18 % (all currents) with the measured 0.39 ms angle lag; 55–68 % without it | 23 |
+| can GEM's parameters be identified automatically? (`gem/identify.hpp`) | from the U8 24 V map alone: held-out 36 V RMSE 11 % (≤ 10 A) and 14 % (all currents) in the full simulation, better than the hand-built chapter 23 model (13 %, 20 %); flux within 2 % of the phase-log value; datasheets reconciled (RobStride 06 27 % → 3 %) | 19, 23 |
 | GEM bugs found | shared initializer state between loads; finite converters interlocked for the whole step | 18, 21 |
 
 ## Open

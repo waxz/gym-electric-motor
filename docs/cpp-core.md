@@ -17,7 +17,8 @@ controllers (FOC firmware code)** at the control rate: one `simulate()` call is 
 | `gem/foc_pi.hpp` | a reference FOC (the algorithm of `examples/foc_test_bench`) | – |
 | `gem/bench.hpp` | runs a controller against the plant through the sensors, records a trace | – |
 | `gem/datasheet.hpp` | 15 robot-actuator datasheets as published (RobStride 00–06, CubeMars, MyActuator, T-motor, maxon, Unitree), conversion to motor parameters, consistency checks | – |
-| `gem/datasheet_sim.hpp` | a sheet's no-load speed and rated torque simulated with the FOC drive | – |
+| `gem/datasheet_sim.hpp` | a sheet's no-load speed, rated torque and held-speed torque simulated with the FOC drive | – |
+| `gem/identify.hpp` | parameter identification: datasheet reconciliation; R, L, flux, inertia/friction, and drive lag + saturation + losses from a torque map | – |
 | `gem/joint_control.hpp` | joint controllers (MIT mode, cascade position, impedance, compliance/admittance, force), joint sensing, `JointBench` (multi-rate) | – |
 
 **Beyond GEM.** `VoltageHold::Abc` holds the phase voltages over a period, as a real inverter does, so that the angle
@@ -59,6 +60,44 @@ $`g\sin q/k_p`$, impedance with gravity compensation renders K, compliance follo
 control holds 5 N m against walls of 500–10,000 N m/rad (with enough damping; too little damping chatters at 1 kHz and
 is stable at 4 kHz), and a current-based force estimate is biased by the gravity torque.
 `examples/joint_control_demo.cpp` runs all modes on one joint with a wall and a push.
+
+## Parameter identification
+
+A datasheet starts a model; measurements finish it. `gem/identify.hpp` does both, header-only, with a small
+Levenberg-Marquardt (`lsq_fit`) and linear least squares.
+
+| function | data | identifies |
+|---|---|---|
+| `fit_sheet(sheet)` | the datasheet itself | one consistent motor: flux and torque saturation (`SynchronousMotor::kt_sat`) fitted to Kt, Ke, no-load speed, rated and peak points at once; Ke convention chosen by fit when unstated |
+| `fit_rl(t, u, i)` | locked-rotor voltage step | R, L |
+| `fit_flux(w, u, p)` | drive voltage at zero current, several speeds | flux |
+| `fit_mechanics(t, w, T)` | acceleration and coast run | inertia, viscous and Coulomb friction |
+| `fit_torque_map(points, init)` | dyno map: torque at held speed × current setpoint | flux, saturation, the drive's current-vector lag, losses |
+
+`fit_torque_map` uses a closed-form steady state of the FOC drive (`steady_torque`). It equals the full simulation to
+0.01 N m wherever the drive holds its current. Near the voltage limit a lagging FocPi loses the current; the closed
+form then does not apply (`voltage_limited`, 90 % of the available voltage). `tests/test_identify.cpp` recovers every
+parameter from simulated data: R and L exactly, flux within 0.3 %, inertia within 0.2 %, and flux, saturation and a
+200 µs lag exactly from a 21-point map.
+
+**Datasheets reconciled** (`examples/identify_demo`): the largest disagreement between a sheet and the motor built
+from it drops, e.g. RobStride 06 26.7 % → 3.1 % (saturation 0.0037/A), CubeMars AK60-6 99.6 % → 13.3 % (its Ke is a
+line-to-line RMS value, not 1/Kv), RobStride 04 33.4 % → 16.1 % (still inconsistent: no single motor fits it).
+
+**A real motor** (U8Lite KV100 dyno; fit on 24 V, predict 36 V, RMSE as % of RMS torque):
+
+| model | ≤ 10 A, 36 V | all currents, 36 V |
+|---|---|---|
+| datasheet only | 105 % | 118 % |
+| fit: flux + losses | 30 % | 33 % |
+| fit: + drive lag | 13 % (lag 461 µs) | 22 % |
+| fit: + drive lag + saturation, full simulation | **11 %** | **14 %** |
+| motor cookbook chapter 23 (lag measured from phase logs, 390 µs) | 13 % | 20 % |
+
+Identified from the map alone, the flux (2.353 mWb at ≤ 10 A) is within 2 % of the value measured from the raw phase
+logs (2.31 mWb). The fitted lag (461 µs) is longer than the measured 390 µs: the fit puts part of an effect the model
+lacks into the lag. Fit on one condition, test on another, and compare fitted values with directly measured ones when
+you can.
 
 ## Robot-actuator datasheets
 

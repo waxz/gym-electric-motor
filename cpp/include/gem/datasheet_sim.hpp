@@ -54,4 +54,25 @@ inline double simulate_rated_torque(const ActuatorSheet& s) {
   return t * s.gear;
 }
 
+// Mean shaft torque (motor side, before losses) with the shaft held at w (rad/s) and i_q* = i_cmd, through the drive
+// with the encoder `encoder_delay_steps` periods late (the current-vector lag of a real drive). This is what a dyno
+// point measures; gem/identify.hpp fits its closed form to such points.
+inline double simulate_held_torque(const SynchronousMotor& m, double w, double i_cmd, double u_dc, int encoder_delay_steps = 0,
+                                   double tau = 50e-6) {
+  SystemConfig cfg;
+  cfg.tau = tau, cfg.u_sup = u_dc, cfg.hold = VoltageHold::Abc, cfg.dead_time_steps = 1;
+  ContPMSMSystem sys(m, ContB6Bridge(tau), Load::constant_speed(w), cfg);
+  SensorModel sm;
+  sm.encoder_delay_steps = encoder_delay_steps;
+  FocPi foc(m, {1000.0, tau, 1.5});
+  sys.reset(), sm.reset(), foc.reset();
+  const int n = int(0.1 / tau), avg = n / 2;
+  double t = 0;
+  for (int k = 0; k < n; ++k) {
+    sys.simulate(foc.update(sm.sample(sys), {0.0, i_cmd}));
+    if (k >= n - avg) t += sys.state().torque / avg;
+  }
+  return t;
+}
+
 }  // namespace gem
