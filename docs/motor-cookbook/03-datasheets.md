@@ -89,3 +89,36 @@ per DC ampere ($`K_t = K_e`$) while the simulator counts peak phase amperes ($`0
 is published, so only the voltage limit is drawn.* **No sheet publishes a measured
 voltage-limited torque-speed curve**, so the high-speed part of the model is only tested against real data
 (chapter 19: the Tytan drive).
+
+### More robot actuators, checked in C++ (2026-12-26)
+
+*Code: the C++ core's `gem/datasheet.hpp` and `examples/datasheet_check.cpp` in the gym-electric-motor fork
+([cpp-core](https://waxz.github.io/gym-electric-motor/cpp-core.html)). Sources: RobStride Product Specification
+Document 2025-06-26 (RobStride Dynamics, via Seeed Studio); CubeMars AK-series product drawings (2023).*
+
+The same checks on nine more sheets, plus a second test: build the GEM motor from the sheet alone and simulate the
+sheet's own operating points (FOC drive, i_d = 0, SVPWM voltage limit).
+
+| actuator (N) | Kt vs Ke | no-load speed vs Ke·V | Kt·I_peak vs T_peak | GEM from the sheet: no-load speed / rated torque |
+|---|---|---|---|---|
+| RobStride 00 (10) | +6.2 % | +13.4 % | +15.9 % | +11.6 % / +4.4 % |
+| RobStride 01 (7.75, 36 V) | +0.9 % | +8.6 % | +16.7 % | +8.1 % / +1.5 % |
+| RobStride 02 (7.75) | +0.9 % | +11.3 % | +16.7 % | +11.1 % / +1.5 % |
+| RobStride 03 (9) | +7.2 % | +13.8 % | +19.6 % | +14.3 % / +16.3 % |
+| RobStride 04 (9) | **+19.8 %** | +11.6 % | +11.4 % | +12.2 % / +20.1 % |
+| RobStride 05 (7.75) | +0.9 % | **+23.3 %** | **+32.9 %** | +22.1 % / +0.6 % |
+| RobStride 06 (9) | +2.8 % | +3.4 % | +23.2 % | **+3.9 % / +4.0 %** |
+| CubeMars AK60-6 V3.0 (6) | −23 % (Ke as peak) / +8 % (as RMS) | – | +0.8 % | – / **−96 %** (rated point unreachable with the stated Kt) |
+| CubeMars AK10-9 V3.0 (9) | −14 % / +22 % | – | −13.3 % | – / −14.4 % |
+
+- **Peak torque is not Kt × peak current.** Every RobStride sheet has Kt × I_peak 16–33 % above its peak torque: the
+  torque constant falls at high current (iron saturation). A linear motor model overestimates peak torque by that much.
+- **Units can be wrong by 1000.** RobStride 00–02 print the back-EMF constant as "0.095 Vrms/rpm". Only 9.5 V per
+  1000 *motor* rpm makes it agree with Kt (+1 to +6 %) and with the no-load speed.
+- **A sheet can contradict itself.** CubeMars AK60-6 V3.0: the stated electrical time constant is 65 % off L/R, Km
+  is 35 % off, and the motor built from the stated Kt cannot reach the stated rated point at 48 V (the flux implied by
+  Kt needs more voltage than the sheet's Kv allows).
+- **RobStride 06** (the reBot arm's shoulder motor) is the most consistent sheet: GEM built from it alone reproduces
+  its no-load speed and rated torque within 4 %.
+- 19 of 57 checks across 15 sheets disagree by more than 15 %. The rule of this chapter stands: a datasheet starts an
+  identification, it is not a model.

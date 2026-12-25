@@ -27,6 +27,8 @@ every number is printed by a script in `code/` (`python code/run_all.py`: 29/29 
 | why does the U8 lose torque at speed? | the drive's current vector lags the q axis by a measured 0.39 ms (53° and 40 % of the torque at 1,000 rpm), plus about 0.12 N m losses; the lag is on the angle path | 23 |
 | which delays does a drive have? | computation/PWM (no steady-state effect), angle (lag), current sampling (lead, and loop delay), loop dynamics, command; only angle minus current delay is visible in steady state | 23 |
 | does the joint control stack behave as theory says? | yes: MIT renders kp (20.0/40.0/80.0), impedance yields 2/K, compliance 2/Ka, force holds 5.000 N m on 500–10,000 N m/rad walls with enough damping; sensorless force is biased by gravity | 24 |
+| do robot-actuator datasheets agree with themselves? (15 sheets, C++ checker) | 19 of 57 checks off by > 15 %: RobStride Kt × I_peak 16–33 % above the peak torque (saturation), a ×1000 unit error on RobStride 00–02, CubeMars AK60-6 contradicts itself; RobStride 06 consistent, and GEM built from it alone reproduces no-load speed and rated torque within 4 % | 3 |
+| does the C++ core agree with a real motor? | U8 dyno map, held-out 36 V: 13 % RMSE (≤ 10 A) and 18 % (all currents) with the measured 0.39 ms angle lag; 55–68 % without it | 23 |
 | GEM bugs found | shared initializer state between loads; finite converters interlocked for the whole step | 18, 21 |
 
 ## Open

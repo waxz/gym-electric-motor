@@ -16,6 +16,8 @@ controllers (FOC firmware code)** at the control rate: one `simulate()` call is 
 | `gem/sensors.hpp` | encoder resolution and delay, current-sampling delay, offset, noise, quantization | – |
 | `gem/foc_pi.hpp` | a reference FOC (the algorithm of `examples/foc_test_bench`) | – |
 | `gem/bench.hpp` | runs a controller against the plant through the sensors, records a trace | – |
+| `gem/datasheet.hpp` | 15 robot-actuator datasheets as published (RobStride 00–06, CubeMars, MyActuator, T-motor, maxon, Unitree), conversion to motor parameters, consistency checks | – |
+| `gem/datasheet_sim.hpp` | a sheet's no-load speed and rated torque simulated with the FOC drive | – |
 | `gem/joint_control.hpp` | joint controllers (MIT mode, cascade position, impedance, compliance/admittance, force), joint sensing, `JointBench` (multi-rate) | – |
 
 **Beyond GEM.** `VoltageHold::Abc` holds the phase voltages over a period, as a real inverter does, so that the angle
@@ -57,6 +59,43 @@ $`g\sin q/k_p`$, impedance with gravity compensation renders K, compliance follo
 control holds 5 N m against walls of 500–10,000 N m/rad (with enough damping; too little damping chatters at 1 kHz and
 is stable at 4 kHz), and a current-based force estimate is biased by the gravity torque.
 `examples/joint_control_demo.cpp` runs all modes on one joint with a wall and a push.
+
+## Robot-actuator datasheets
+
+`datasheet_library()` holds 15 sheets with every value as printed, its source, and the conventions it states or that
+we had to assume (line-to-line or phase, RMS or peak, motor or output side). `to_motor(sheet)` gives the
+`SynchronousMotor` (R and L per phase are half the line-to-line values; the magnet flux comes from the back-EMF
+constant when the sheet states its convention, otherwise from the torque constant). `check_sheet(sheet)` compares
+stated values with what the rest of the same sheet implies; `examples/datasheet_check.cpp` prints all of it and
+simulates each sheet's no-load speed and rated torque.
+
+| finding (2026-12-26) | sheets |
+|---|---|
+| internally consistent within 5–10 %, and GEM from the sheet alone reproduces no-load speed and rated torque within 4 % | RobStride 06; MyActuator RMD-X8 PRO V2 (rated torque exact, no-load −4 %) |
+| Kt × peak current exceeds the peak torque by 16–33 %: torque constant falling at high current (saturation), so a linear model overestimates peak torque | all RobStride sheets |
+| a printed unit is off by 1000: "0.095 Vrms/rpm" must mean 9.5 V per 1000 motor rpm (only then do Kt and the no-load speed agree) | RobStride 00, 01, 02 |
+| no-load speed 23 % below what its back-EMF constant allows at 48 V | RobStride 05 |
+| stated L/R is 65 % off R and L; Km 35 % off; and with its stated Kt the motor cannot reach its own rated point (3 N m at 490 rpm on 48 V) | CubeMars AK60-6 V3.0 |
+| Ke matches neither the line-to-line peak nor the RMS reading within 15 % | CubeMars AK80-9 |
+| no R, L or pole pairs: not simulatable from the sheet | Unitree GO-M8010-6 |
+| block-commutation convention (Kt × Kv = 30000/π): sinusoidal FOC gives √3/2 of that Kt; no-load speed within 1.7 % | maxon EC 45 flat |
+
+19 of 57 checks disagree by more than 15 %. Use a sheet to start an identification, not as a model.
+
+## Validation against a real motor
+
+`examples/u8_dyno_validation.cpp` runs the T-motor U8Lite KV100 dyno map (Hsieh, Yeon & Herr 2023: torque at held
+speed × current setpoint, 24 V and 36 V) through the plant, the FOC drive and the sensor model. Motor parameters are
+identified on 24 V only; 36 V is held out.
+
+| GEM C++ core | 24 V (fit), ≤ 10 A | 36 V (held out), ≤ 10 A | 36 V, all currents (≤ 50 A) |
+|---|---|---|---|
+| ideal sensing | RMSE 0.164 N m (60 % of RMS) | 0.156 N m (55 %) | 0.813 N m (68 %) |
+| + the drive's measured 0.39 ms angle lag (`encoder_delay_steps = 8`) | 0.018 N m (**7 %**) | 0.037 N m (**13 %**) | 0.216 N m (18 %) |
+
+The core agrees with the real motor once the drive's angle lag is modelled, and matches the Python model of the motor
+cookbook (chapter 23) on the same data. Above 10 A the remaining 18–21 % comes from the drive's current angle at high
+current, which the logs do not resolve.
 
 ## Sensor delays
 
